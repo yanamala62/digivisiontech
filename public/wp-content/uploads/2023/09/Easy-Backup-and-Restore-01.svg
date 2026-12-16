@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Easy_Backup_and_Restore" data-name="Easy Backup and Restore" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-2{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75px;}.cls-1{stroke:#6c6d70;}.cls-2{stroke:#00a1ac;}</style>
+  </defs>
+  <path class="cls-1" d="M64.6,14.39,49.19,13.26a2.84,2.84,0,0,0-2.86,2.93V53.8a2.79,2.79,0,0,0,2.86,2.93L64.6,55.05a3,3,0,0,0,2.86-2.9V17.29a2.93,2.93,0,0,0-2.86-2.9Z"></path>
+  <path class="cls-1" d="M47.86,13.26l-7.19,1.38a3.12,3.12,0,0,0-3,2.9V52.29a3.16,3.16,0,0,0,3,2.93l7.19,1.51a3,3,0,0,1-3-2.93V16.19a3,3,0,0,1,3-2.93Z"></path>
+  <polygon class="cls-2" points="49.69 18.23 64.41 19.4 64.21 26.91 49.69 26.48 49.69 18.23"></polygon>
+  <path class="cls-2" d="M49.69,49.26c2.55-.12,5.05-.28,7.48-.39s4.66-.28,6.93-.39v1.8l-6.93.47-7.48.47v-2Z"></path>
+  <path class="cls-2" d="M49.69,46.28c2.55-.07,5.05-.19,7.48-.27s4.66-.19,6.93-.27v1.8l-6.93.35-7.48.35v-2Z"></path>
+  <path class="cls-2" d="M49.69,43.31c2.55,0,5.05-.12,7.48-.16S61.83,43,64.1,43V44.8L57.17,45l-7.48.24v-2Z"></path>
+  <path class="cls-2" d="M49.69,40.34c2.55,0,5.05,0,7.48,0s4.66,0,6.93-.08V42c-2.27,0-4.58.12-6.93.16l-7.48.11V40.34Z"></path>
+  <path class="cls-2" d="M49.69,37.36c2.55,0,5.05,0,7.48.08s4.66,0,6.93,0v1.8c-2.27,0-4.58,0-6.93,0H49.69v-2Z"></path>
+  <path class="cls-2" d="M49.69,34.39c2.55.08,5.05.12,7.48.19l6.93.12v1.84c-2.27,0-4.58-.08-6.93-.08l-7.48-.12v-2Z"></path>
+  <path class="cls-1" d="M4.77,15.6H20.54a2.27,2.27,0,0,1,2.27,2.27V54.46a2.23,2.23,0,0,1-2.27,2.23H4.77a2.23,2.23,0,0,1-2.23-2.23V17.87A2.27,2.27,0,0,1,4.77,15.6Z"></path>
+  <rect class="cls-2" x="5.71" y="21.79" width="13.58" height="1.13"></rect>
+  <rect class="cls-2" x="5.71" y="24.29" width="7.9" height="1.13"></rect>
+  <rect class="cls-2" x="5.71" y="26.84" width="7.9" height="1.1"></rect>
+  <rect class="cls-2" x="5.71" y="29.34" width="13.58" height="1.1"></rect>
+  <rect class="cls-2" x="5.71" y="31.84" width="13.58" height="1.1"></rect>
+  <rect class="cls-2" x="5.71" y="34.35" width="11.43" height="1.13"></rect>
+  <rect class="cls-2" x="5.71" y="36.85" width="11.43" height="1.13"></rect>
+  <rect class="cls-2" x="5.71" y="39.36" width="13.93" height="1.13"></rect>
+  <rect class="cls-2" x="5.71" y="41.86" width="13.93" height="1.13"></rect>
+  <rect class="cls-2" x="5.71" y="44.41" width="11.35" height="1.1"></rect>
+  <rect class="cls-2" x="5.71" y="46.91" width="11.35" height="1.1"></rect>
+  <rect class="cls-2" x="5.71" y="49.42" width="13.58" height="1.1"></rect>
+  <polygon class="cls-2" points="24.23 39.58 29.5 39.58 29.5 42.74 36.69 36.36 29.5 30.03 29.5 33.2 24.23 33.2 24.23 39.58"></polygon>
+</svg>

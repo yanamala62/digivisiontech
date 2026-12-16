@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Compact_Design" data-name="Compact Design" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-2{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.02px;}.cls-1{stroke:#6c6d70;}.cls-2{stroke:#00a1ac;}</style>
+  </defs>
+  <polyline class="cls-1" points="45.5 52.7 66.84 52.7 52.7 66.84 3.16 66.84 17.3 52.7 24.47 52.7"></polyline>
+  <polyline class="cls-1" points="45.56 52.7 66.84 52.7 66.84 3.16 17.3 3.16 17.3 52.7 24.5 52.7"></polyline>
+  <rect class="cls-1" x="3.16" y="17.3" width="49.54" height="49.54"></rect>
+  <polygon class="cls-1" points="66.84 52.7 52.7 66.84 52.7 17.3 66.84 3.16 66.84 52.7"></polygon>
+  <polygon class="cls-1" points="17.3 3.16 66.84 3.16 52.7 17.3 3.16 17.3 17.3 3.16"></polygon>
+  <polygon class="cls-2" points="29.2 57.52 45.44 57.52 40.8 62.16 24.56 62.16 29.2 57.52"></polygon>
+  <rect class="cls-2" x="29.2" y="41.28" width="16.24" height="16.24"></rect>
+  <rect class="cls-2" x="24.56" y="45.92" width="16.24" height="16.24"></rect>
+  <polygon class="cls-2" points="45.44 57.52 40.8 62.16 40.8 45.92 45.44 41.28 45.44 57.52"></polygon>
+  <polygon class="cls-2" points="29.2 41.28 45.44 41.28 40.8 45.92 24.56 45.92 29.2 41.28"></polygon>
+</svg>

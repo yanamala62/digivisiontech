@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Detailed_Field_Task_Creation" data-name="Detailed Field Task Creation" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1{fill:none;stroke:#6c6d70;stroke-miterlimit:10;stroke-width:2px;}.cls-2,.cls-4{fill:#6c6d70;}.cls-3{fill:#00a1ac;}.cls-3,.cls-4,.cls-5{fill-rule:evenodd;}.cls-5{fill:#fefefe;}</style>
+  </defs>
+  <rect class="cls-1" x="9.62" y="10.33" width="50.77" height="58.26"></rect>
+  <rect class="cls-2" x="28.94" y="23.93" width="24.4" height="2.66"></rect>
+  <path class="cls-3" d="M18.93,25.91l5.67-4.39,1.33,1.72c-3.2,2.52-4.14,3.21-7.34,5.77h0l-3.45-4.39,1.77-1.38Z"></path>
+  <rect class="cls-2" x="28.94" y="34.33" width="24.4" height="2.71"></rect>
+  <path class="cls-3" d="M18.93,36.36l5.67-4.44,1.33,1.77c-3.2,2.52-4.14,3.21-7.34,5.72h0l-3.45-4.34,1.77-1.38Z"></path>
+  <rect class="cls-2" x="28.94" y="44.78" width="24.4" height="2.66"></rect>
+  <path class="cls-3" d="M18.93,46.76l5.67-4.39,1.33,1.72c-3.2,2.57-4.14,3.26-7.34,5.77h0l-3.45-4.39,1.77-1.33Z"></path>
+  <rect class="cls-2" x="28.94" y="55.23" width="24.4" height="2.66"></rect>
+  <path class="cls-3" d="M18.93,57.2l5.67-4.38,1.33,1.72c-3.2,2.52-4.14,3.21-7.34,5.77h0l-3.45-4.39,1.77-1.33Z"></path>
+  <path class="cls-4" d="M20.71,7.13H49.29a2.46,2.46,0,0,1,2.47,2.41v2.17a2.47,2.47,0,0,1-2.47,2.42H20.71a2.43,2.43,0,0,1-2.42-2.42V9.54a2.42,2.42,0,0,1,2.42-2.41Z"></path>
+  <path class="cls-4" d="M35,10.73A4.71,4.71,0,0,0,39.68,6,4.66,4.66,0,1,0,35,10.73Z"></path>
+  <path class="cls-5" d="M35,8.06a2,2,0,1,0-2-2,2,2,0,0,0,2,2Z"></path>
+</svg>

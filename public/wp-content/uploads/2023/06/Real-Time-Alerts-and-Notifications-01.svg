@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Real-Time_Alerts_and_Notifications" data-name="Real-Time Alerts and Notifications" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-3{fill:#00a1ad;}.cls-1{fill-rule:evenodd;}.cls-2{fill:#fff;stroke:#676766;stroke-miterlimit:10;}.cls-3{font-size:21.46px;font-family:MyriadPro-Regular, Myriad Pro;}</style>
+  </defs>
+  <polygon class="cls-1" points="6.02 25.51 57.47 25.51 31.68 42.14 6.02 25.51"></polygon>
+  <polygon class="cls-1" points="57.33 62.15 6.02 62.15 31.68 44.82 57.33 62.15"></polygon>
+  <polygon class="cls-1" points="57.33 28.61 34.35 43.55 57.33 59.05 57.33 28.61"></polygon>
+  <polygon class="cls-1" points="29.14 43.55 6.02 28.61 6.02 59.05 29.14 43.55"></polygon>
+  <polygon class="cls-1" points="32.24 9.16 56.76 23.68 6.59 23.68 32.24 9.16"></polygon>
+  <circle class="cls-2" cx="53.31" cy="18.51" r="10.66"></circle>
+  <text class="cls-3" transform="translate(47.57 25.95)">1</text>
+</svg>

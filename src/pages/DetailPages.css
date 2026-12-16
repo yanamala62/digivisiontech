@@ -112,6 +112,16 @@
   box-shadow: var(--mx-shadow-sm);
 }
 
+.mx-offering-visual .mx-photo-frame {
+  height: auto;
+  min-height: 190px;
+}
+
+.mx-offering-visual .mx-card-img {
+  height: auto;
+  max-height: 280px;
+}
+
 .mx-bullet-list {
   list-style: none;
   padding: 0;

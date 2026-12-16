@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="PoE_Connectivity" data-name="PoE+ Connectivity" viewBox="0 0 54.71 44.18">
+  <defs>
+    <style>.cls-1{fill:#676766;}.cls-1,.cls-2{fill-rule:evenodd;}.cls-2{fill:#00a1ad;}</style>
+  </defs>
+  <path class="cls-1" d="M7.65,12.91h54.7V45H51.2v6.6h-6v5.54H24.78V51.55h-6V45H7.65Zm5.08,1.52h3.48V29.87H12.73Zm41.41,0h3.48V29.87H54.14Zm-5.89,0h3.48V29.87H48.25Zm-5.89,0h3.48V29.87H42.36Zm-6,0h3.48V29.87H36.38Zm-5.89,0H34V29.87H30.49Zm-5.89,0h3.48V29.87H24.6Zm-6,0H22.1V29.87H18.62Z" transform="translate(-7.65 -12.91)"></path>
+  <polygon class="cls-2" points="29.43 31 23.66 30.26 44.76 19.11 32.97 27.84 40.73 28.03 18.93 39.4 29.43 31"></polygon>
+</svg>

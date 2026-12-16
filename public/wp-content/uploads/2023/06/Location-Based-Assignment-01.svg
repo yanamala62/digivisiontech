@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Location_Based_Assignment" data-name="Location Based Assignment" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-2{fill:none;stroke-width:0.74px;}.cls-1,.cls-10,.cls-4,.cls-9{stroke:#676766;}.cls-1,.cls-10,.cls-2,.cls-4,.cls-9{stroke-miterlimit:10;}.cls-2{stroke:#00a7b3;}.cls-3,.cls-5{fill:#676766;}.cls-11,.cls-4{fill:#00a7b3;}.cls-10,.cls-4,.cls-9{stroke-width:0.57px;}.cls-10,.cls-11,.cls-12,.cls-4,.cls-9{fill-rule:evenodd;}.cls-5{font-size:10.91px;font-family:OpenSans-Bold, Open Sans;font-weight:700;}.cls-6{letter-spacing:-0.01em;}.cls-7{letter-spacing:0.04em;}.cls-8{letter-spacing:0em;}.cls-12,.cls-9{fill:#fefefe;}.cls-10{fill:#c3c4c4;}</style>
+  </defs>
+  <rect class="cls-1" x="7.68" y="15.83" width="45.35" height="52.06"></rect>
+  <rect class="cls-1" x="7.68" y="9.87" width="45.35" height="5.96"></rect>
+  <rect class="cls-2" x="11.9" y="31.15" width="3.94" height="4.41"></rect>
+  <rect class="cls-3" x="19.03" y="32.16" width="29.74" height="2.4"></rect>
+  <path class="cls-4" d="M12.09,14.47a1.63,1.63,0,0,0,0-3.25,1.63,1.63,0,1,0,0,3.25Z"></path>
+  <text class="cls-5" transform="translate(17.6 28.18)">
+    <tspan class="cls-6">T</tspan>
+    <tspan class="cls-7" x="6.24" y="0">a</tspan>
+    <tspan class="cls-8" x="13.25" y="0">s</tspan>
+    <tspan x="18.7" y="0">k</tspan>
+  </text>
+  <path class="cls-9" d="M16.5,14.47a1.63,1.63,0,0,0,0-3.25,1.63,1.63,0,1,0,0,3.25Z"></path>
+  <path class="cls-10" d="M20.92,14.47a1.63,1.63,0,0,0,0-3.25,1.63,1.63,0,1,0,0,3.25Z"></path>
+  <rect class="cls-2" x="11.9" y="38.28" width="3.94" height="4.41"></rect>
+  <rect class="cls-3" x="19.03" y="39.29" width="29.74" height="2.37"></rect>
+  <rect class="cls-2" x="11.9" y="45.37" width="3.94" height="4.41"></rect>
+  <rect class="cls-3" x="19.03" y="46.38" width="29.74" height="2.4"></rect>
+  <rect class="cls-2" x="11.9" y="52.5" width="3.94" height="4.41"></rect>
+  <rect class="cls-3" x="19.03" y="53.51" width="29.74" height="2.4"></rect>
+  <rect class="cls-2" x="11.9" y="59.63" width="3.94" height="4.41"></rect>
+  <rect class="cls-3" x="19.03" y="60.64" width="29.74" height="2.4"></rect>
+  <path class="cls-11" d="M53,29.54c-4.44-6.81-9.3-11.85-9.3-17.37S47.88,2.11,53,2.11s9.3,4.51,9.3,10.06-4.63,11-9.3,17.37Z"></path>
+  <path class="cls-12" d="M53,17.85a5.76,5.76,0,1,1,5.77-5.74A5.75,5.75,0,0,1,53,17.85Z"></path>
+</svg>

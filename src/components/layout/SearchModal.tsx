@@ -43,7 +43,7 @@ export const SearchModal: React.FC = () => {
           <input
             type="search"
             autoFocus
-            placeholder="Search COSEC ARGO FACE, Access Control, SATATYA VMS, ETERNITY..."
+            placeholder="Search Door Controllers, Access Control, IP Cameras, IP-PBXs..."
             value={searchQuery}
             onChange={(e) => dispatch(setSearchQuery(e.target.value))}
             data-testid="search-modal-input"

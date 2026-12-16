@@ -4,12 +4,13 @@ import { ArrowRight } from 'lucide-react';
 import { DomainKey } from '../types/site';
 import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg } from '../components/common/MatrixIllustrations';
+import { SOLUTION_MEDIA } from '../data/subpageMediaMap';
 import './DetailPages.css';
 
 const DOMAIN_META: Record<DomainKey, { title: string; subtitle: string }> = {
   'video-surveillance': {
     title: 'IP Video Surveillance Solutions & Products',
-    subtitle: 'Cyber-Secure SATATYA IP Cameras, NVRs & Enterprise VMS',
+    subtitle: 'Cyber-Secure IP Cameras, NVRs & Enterprise VMS',
   },
   'access-control': {
     title: 'Access Control Solutions & Products',
@@ -21,7 +22,7 @@ const DOMAIN_META: Record<DomainKey, { title: string; subtitle: string }> = {
   },
   telecom: {
     title: 'Enterprise Telecom Solutions & Products',
-    subtitle: 'ETERNITY IP-PBXs, Media Gateways, UC Servers & SPARSH Phones',
+    subtitle: 'Hybrid IP-PBXs, Media Gateways, UC Servers & IP Phones',
   },
 };
 
@@ -31,6 +32,7 @@ export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) =
 
   const domainSolutions = solutions.filter((s) => s.domain === domain);
   const domainProducts = products.filter((p) => p.domains.includes(domain));
+  const domainLeadMedia = domainSolutions[0] ? SOLUTION_MEDIA[domainSolutions[0].slug] : undefined;
 
   return (
     <div data-testid={`domain-page-${domain}`}>
@@ -49,7 +51,11 @@ export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) =
             </Link>
           </div>
           <div className="mx-offering-visual">
-            <CardIllustrationSvg variant={domain} label={meta.title} />
+            <CardIllustrationSvg
+              variant={domain}
+              imageSrc={domainLeadMedia?.hero}
+              label={meta.title}
+            />
           </div>
         </div>
       </section>
@@ -79,6 +85,7 @@ export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) =
             <ArchitectureDiagramSvg
               title={`${meta.title} Reference Architecture`}
               nodes={domainSolutions[0].diagramNodes}
+              imageSrc={domainLeadMedia?.overviewDiagram || domainLeadMedia?.diagrams[0]}
             />
           </div>
         </section>
