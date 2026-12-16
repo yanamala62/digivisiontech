@@ -85,7 +85,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="mx-home">
-      {/* 1. Original Matrix Hero Banner Carousel */}
+      {/* 1. Hero Banner Carousel */}
       <section className="mx-hero-banner-wrap" data-testid="hero-section">
         <Link
           to={currentHero.ctaPath}
@@ -266,10 +266,15 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="mx-center-cta">
-            <Link to="/resources/" className="mx-btn-primary">
+            <a
+              href="/Digivision_Technologies_Catalog.pdf"
+              download="Digivision_Technologies_Catalog.pdf"
+              className="mx-btn-primary"
+              data-testid="download-catalogue-btn"
+            >
               <Download size={16} />
               <span>Download Catalogue</span>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -434,12 +439,12 @@ export const HomePage: React.FC = () => {
                 Over 30+ Years of Experience in Delivering Reliable Security and Telecom Solutions
               </h2>
               <p>
-                Established in 1991, Matrix is a leader in Security and Telecom solutions for modern organizations. From advanced IP cameras to robust office phone systems and innovative biometric attendance solutions, Matrix offers a comprehensive range of solutions for IP Video Surveillance, Access Control, Time-Attendance, and Telecom applications.
+                Established in 1991, Digivision Technologies is a leader in Security and Telecom solutions for modern organizations. From advanced IP cameras to robust office phone systems and innovative biometric attendance solutions, Digivision Technologies offers a comprehensive range of solutions for IP Video Surveillance, Access Control, Time-Attendance, and Telecom applications.
               </p>
               <p>
-                With an extensive global clientele of over 1 million+ satisfied customers, Matrix has established an unwavering reputation for delivering exceptional solutions.
+                With an extensive global clientele of over 1 million+ satisfied customers, Digivision Technologies has established an unwavering reputation for delivering exceptional solutions.
               </p>
-              <Link to="/about-us/about-matrix/" className="mx-btn-primary">
+              <Link to="/about-us/about-digivision/" className="mx-btn-primary">
                 <span>Know More</span>
                 <ArrowRight size={16} />
               </Link>
@@ -448,7 +453,7 @@ export const HomePage: React.FC = () => {
             <Link to="/about-us/make-in-india/" className="mx-video-preview-card">
               <img
                 src={ORIGINAL_BRAND.manufacturingCenter}
-                alt="Matrix Manufacturing Center"
+                alt="Digivision Technologies Manufacturing Center"
                 width={460}
                 height={270}
                 className="mx-video-img"

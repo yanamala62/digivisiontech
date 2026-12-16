@@ -36,7 +36,7 @@ export const ContactPage: React.FC = () => {
             <span>»</span>
             <span>Contact Us</span>
           </nav>
-          <h1>Contact Matrix Comsec</h1>
+          <h1>Contact Digivision Technologies</h1>
           <p className="mx-detail-sub">
             Connect with our sales engineers, regional offices, and 24x7 support team.
           </p>
@@ -53,7 +53,7 @@ export const ContactPage: React.FC = () => {
             </p>
             <p className="mx-footer-contact-row">
               <Mail size={18} color="#00a0ab" />
-              <span>Inquiry@MatrixComSec.com</span>
+              <span>inquiry@digivisiontech.com</span>
             </p>
             <p className="mx-footer-contact-row">
               <Phone size={18} color="#00a0ab" />

@@ -52,7 +52,7 @@ export const SolutionDetailPage: React.FC = () => {
         <div className="mx-container">
           <ul className="mx-anchor-list">
             <li><a href="#Overview">Overview</a></li>
-            <li><a href="#WhatMatrixOffer">What Matrix Offers</a></li>
+            <li><a href="#WhatDigivisionOffers">What Digivision Technologies Offers</a></li>
             <li><a href="#Features">Features</a></li>
             <li><a href="#ProcessDiagram">Process Diagram</a></li>
             <li><a href="#Customers">Customers</a></li>
@@ -70,9 +70,9 @@ export const SolutionDetailPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="WhatMatrixOffer" className="mx-detail-section alt">
+      <section id="WhatDigivisionOffers" className="mx-detail-section alt">
         <div className="mx-container">
-          <h2>What Matrix Offers</h2>
+          <h2>What Digivision Technologies Offers</h2>
           <ArchitectureDiagramSvg
             title={`${solution.title} Overview`}
             nodes={solution.diagramNodes}
@@ -146,15 +146,27 @@ export const SolutionDetailPage: React.FC = () => {
                 <img src={resIcons[idx]} alt={res} width={44} height={44} />
                 <h3>{res}</h3>
                 <p>Download detailed specifications, architecture topology, and ROI overview for {solution.title}.</p>
-                <button
-                  type="button"
-                  className="mx-btn-outline"
-                  onClick={() => dispatch(openQuickInquiry(`Download ${res}: ${solution.title}`))}
-                >
-                  <CheckCircle2 size={15} />
-                  <span>Request Document</span>
-                  <ArrowRight size={15} />
-                </button>
+                {res === 'Technical Brochure' ? (
+                  <a
+                    href="/Digivision_Technologies_Catalog.pdf"
+                    download="Digivision_Technologies_Catalog.pdf"
+                    className="mx-btn-outline"
+                  >
+                    <CheckCircle2 size={15} />
+                    <span>Download Catalogue</span>
+                    <ArrowRight size={15} />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="mx-btn-outline"
+                    onClick={() => dispatch(openQuickInquiry(`Download ${res}: ${solution.title}`))}
+                  >
+                    <CheckCircle2 size={15} />
+                    <span>Request Document</span>
+                    <ArrowRight size={15} />
+                  </button>
+                )}
               </div>
             ))}
           </div>

@@ -10,9 +10,9 @@ import {
 export const MatrixLogoSvg: React.FC<{ compact?: boolean }> = ({ compact }) => (
   <img
     src={ORIGINAL_BRAND.logo}
-    alt="Matrix Comsec"
-    width={compact ? 140 : 172}
-    height={compact ? 36 : 44}
+    alt="Digivision Technologies"
+    width={compact ? 117 : 138}
+    height={compact ? 44 : 52}
     className="mx-brand-logo"
   />
 );

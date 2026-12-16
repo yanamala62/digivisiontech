@@ -24,7 +24,7 @@ export const IndustryDetailPage: React.FC = () => {
               <span>»</span>
               <span>{industry.title}</span>
             </nav>
-            <h1>Matrix Solutions for {industry.title}</h1>
+            <h1>Digivision Technologies Solutions for {industry.title}</h1>
             <p className="mx-detail-sub">{industry.summary}</p>
             <button
               type="button"
@@ -65,7 +65,7 @@ export const IndustryDetailPage: React.FC = () => {
             {industry.recommendedSolutions.map((rec) => (
               <Link key={rec.path} to={rec.path} className="mx-feature-box">
                 <h3>{rec.title}</h3>
-                <p>Recommended Matrix deployment module for {industry.title}.</p>
+                <p>Recommended Digivision Technologies deployment module for {industry.title}.</p>
                 <span className="mx-read-more" style={{ marginTop: 10 }}>
                   Explore <ArrowRight size={14} />
                 </span>

@@ -31,10 +31,10 @@ export const SearchModal: React.FC = () => {
   };
 
   return (
-    <div className="mx-modal-backdrop" role="dialog" aria-modal="true" aria-label="Search Matrix Comsec" data-testid="search-modal">
+    <div className="mx-modal-backdrop" role="dialog" aria-modal="true" aria-label="Search Digivision Technologies" data-testid="search-modal">
       <div className="mx-modal-card mx-search-card">
         <div className="mx-modal-header">
-          <h3>Search Matrix Products &amp; Solutions</h3>
+          <h3>Search Digivision Technologies Products &amp; Solutions</h3>
           <button type="button" className="mx-modal-close" aria-label="Close search" onClick={() => dispatch(closeSearch())}>
             <X size={20} />
           </button>

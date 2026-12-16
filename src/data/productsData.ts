@@ -337,7 +337,7 @@ const SEEDS: ProductSeed[] = [
     domains: ['video-surveillance'],
     diagramVariant: 'camera-vms',
     overview:
-      'Matrix Project Series Bullet IP Cameras combine Sony STARVIS low-light sensors, True WDR (120dB), motorized varifocal lenses, and STQC/IoTSCS-ER cybersecurity.',
+      'Digivision Technologies Project Series Bullet IP Cameras combine Sony STARVIS low-light sensors, True WDR (120dB), motorized varifocal lenses, and STQC/IoTSCS-ER cybersecurity.',
     usps: [
       {
         title: 'Crystal-Clear Day & Night Perimeter Imaging',
@@ -683,7 +683,7 @@ const SEEDS: ProductSeed[] = [
     category: 'telecom',
     domains: ['telecom'],
     diagramVariant: 'software-cloud',
-    overview: 'Deploy Matrix enterprise telephony on VMware, Hyper-V, KVM, or cloud servers with full SARVAM UCS features and high availability.',
+    overview: 'Deploy Digivision Technologies enterprise telephony on VMware, Hyper-V, KVM, or cloud servers with full SARVAM UCS features and high availability.',
     usps: [{ title: 'Cloud & Data-Center Ready UC', bullets: ['Runs on standard virtual machines', 'Supports up to 2,000+ SIP extensions'], visualKey: 'central' }],
     specs: [{ group: 'Deployment', rows: [{ label: 'Hypervisors', value: 'VMware, KVM, Hyper-V, Cloud' }] }],
   },
@@ -695,7 +695,7 @@ const DEFAULT_PROD_FEATURES = [
   { title: 'High Reliability Hardware', description: 'Designed and manufactured in India under strict ISO quality testing.' },
   { title: 'Centralized Management', description: 'Configure firmware, schedules, and policies remotely across distributed sites.' },
   { title: 'Open Integration APIs', description: 'Seamless REST API, ONVIF, and third-party HRMS/ERP compatibility.' },
-  { title: '24x7 Enterprise Support', description: 'Backed by Matrix 4,000+ partner network and global engineering support.' },
+  { title: '24x7 Enterprise Support', description: 'Backed by Digivision Technologies 4,000+ partner network and global engineering support.' },
 ];
 
 export const PRODUCTS_DATA: ProductItem[] = SEEDS.map((s, idx) => ({

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing & Responsive', () => {
+test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, Routing & Responsive', () => {
   test('renders homepage with zero console errors, loaded images, exact colors, and #AccessControTimeAttendance_Product anchor', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
@@ -42,6 +42,16 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
 
     const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(bodyFont.toLowerCase()).toContain('open sans');
+
+    await expect(page).toHaveTitle(/Digivision Technologies/i);
+    await expect(page.getByTestId('site-header').getByAltText('Digivision Technologies', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('site-footer')).toContainText('Digivision Technologies');
+    await expect(page.getByTestId('site-footer')).toContainText('inquiry@digivisiontech.com');
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByTestId('download-catalogue-btn').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('Digivision_Technologies_Catalog.pdf');
 
     expect(errors).toEqual([]);
   });
@@ -106,7 +116,7 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
     await expect(modal).toBeVisible();
     await modal.getByPlaceholder('First Name').fill('Siva');
     await modal.getByPlaceholder('Last Name').fill('Kumar');
-    await modal.getByPlaceholder('Company Name').fill('Matrix Test Corp');
+    await modal.getByPlaceholder('Company Name').fill('Digivision Test Corp');
     await modal.getByPlaceholder('Contact Number').fill('9876543210');
     await modal.getByPlaceholder('Business Email Address').fill('siva@example.com');
     await modal.getByPlaceholder('City').fill('Vadodara');
@@ -125,7 +135,7 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
       '/telecom/',
       '/industry/railway/',
       '/resources/case-studies/',
-      '/case-studies/prominent-ielts-exam-institute-enhances-trust-in-matrix-comsec/',
+      '/case-studies/prominent-ielts-exam-institute-enhances-trust-in-digivision-technologies/',
       '/about-us/make-in-india/',
       '/partner/become-a-partner/',
       '/support/support-center/',
@@ -142,10 +152,10 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
     await page.getByTestId('cookie-allow-btn').click();
     await expect(page.getByTestId('cookie-notice')).toBeHidden();
 
-    await page.getByTestId('newsletter-email-input').fill('alerts@matrixtest.com');
+    await page.getByTestId('newsletter-email-input').fill('alerts@digivisiontech.com');
     await page.getByTestId('newsletter-consent-checkbox').check();
     await page.getByTestId('newsletter-submit-btn').click();
-    await expect(page.getByTestId('newsletter-success')).toContainText('alerts@matrixtest.com');
+    await expect(page.getByTestId('newsletter-success')).toContainText('alerts@digivisiontech.com');
 
     await page.getByTestId('site-header').getByRole('link', { name: 'Contact Us' }).click();
     await expect(page).toHaveURL(/\/contact-us\//);

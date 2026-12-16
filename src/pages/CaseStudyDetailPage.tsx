@@ -85,7 +85,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               <p>{cs.challenge}</p>
             </div>
             <div className="mx-feature-box">
-              <h3>Matrix Solution</h3>
+              <h3>Digivision Technologies Solution</h3>
               <p>{cs.solution}</p>
             </div>
             <div className="mx-feature-box">

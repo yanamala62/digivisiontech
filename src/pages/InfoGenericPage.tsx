@@ -23,7 +23,7 @@ export const InfoGenericPage: React.FC = () => {
   const title = page ? page.title : prettifyPath(location.pathname);
   const subtitle = page
     ? page.subtitle
-    : 'Matrix Comsec Enterprise Documentation, Resources & Corporate Information';
+    : 'Digivision Technologies Enterprise Documentation, Resources & Corporate Information';
   const breadcrumb = page ? page.breadcrumb : `Resources » ${title}`;
 
   return (
@@ -82,11 +82,16 @@ export const InfoGenericPage: React.FC = () => {
           ) : (
             <div className="mx-features-grid">
               <div className="mx-feature-box">
-                <h3>Product Brochures &amp; Datasheets</h3>
-                <p>Complete specifications across COSEC, SATATYA, and ETERNITY product lines.</p>
-                <Link to="/product/cosec-argo-face-door-controllers/" className="mx-read-more">
-                  View COSEC ARGO FACE
-                </Link>
+                <h3>Digivision Technologies Product Catalogue</h3>
+                <p>Download the complete Digivision Technologies product catalogue PDF across COSEC, SATATYA, and ETERNITY lines.</p>
+                <a
+                  href="/Digivision_Technologies_Catalog.pdf"
+                  download="Digivision_Technologies_Catalog.pdf"
+                  className="mx-read-more"
+                  data-testid="resources-download-catalogue"
+                >
+                  Download Catalogue (PDF)
+                </a>
               </div>
               <div className="mx-feature-box">
                 <h3>Solution Architectures</h3>
@@ -97,7 +102,7 @@ export const InfoGenericPage: React.FC = () => {
               </div>
               <div className="mx-feature-box">
                 <h3>Need Assistance?</h3>
-                <p>Connect with Matrix technical experts or request a live product walkthrough.</p>
+                <p>Connect with Digivision Technologies technical experts or request a live product walkthrough.</p>
                 <Link to="/contact-us/" className="mx-read-more">
                   Contact Support
                 </Link>

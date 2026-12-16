@@ -104,7 +104,7 @@ export const QuickInquiryModal: React.FC = () => {
             <CheckCircle2 size={46} color="#00a0ab" />
             <h4>Inquiry Submitted Successfully</h4>
             <p>
-              Reference ID: <strong>{lastInquiryId}</strong>. Our Matrix Comsec solution specialist will contact you shortly.
+              Reference ID: <strong>{lastInquiryId}</strong>. Our Digivision Technologies solution specialist will contact you shortly.
             </p>
             <button type="button" className="mx-btn-primary" onClick={handleClose}>
               Done
@@ -239,7 +239,7 @@ export const QuickInquiryModal: React.FC = () => {
             <label className="mx-consent-row">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span>
-                I hereby authorize Matrix Comsec to send me communications and updates and I agree to the Terms of Use &amp; Privacy Policy.
+                I hereby authorize Digivision Technologies to send me communications and updates and I agree to the Terms of Use &amp; Privacy Policy.
               </span>
             </label>
 

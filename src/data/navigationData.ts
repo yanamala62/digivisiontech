@@ -181,10 +181,10 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
         key: 'knowledge-center',
         label: 'Knowledge Center',
         links: [
-          { label: 'Matrix LMS', path: '/support/matrix-lms/' },
+          { label: 'Digivision LMS', path: '/support/digivision-lms/' },
           { label: 'Video Surveillance Product Manuals', path: '/support/ipvs-product-manuals/' },
           { label: 'Telecom Product Manuals', path: '/support/telecom-product-manuals/' },
-          { label: 'Matrix Wiki', path: '/support/matrix-wiki/' },
+          { label: 'Digivision Wiki', path: '/support/digivision-wiki/' },
           { label: 'Access Control Product Manuals', path: '/support/acta-product-manuals/' },
           { label: 'Training Calendar', path: '/support/training-calander/' },
         ],
@@ -213,7 +213,7 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
     links: [
       { label: 'Meet the Team', path: '/about-us/meet-the-leadership-team/' },
       { label: 'Make in India', path: '/about-us/make-in-india/' },
-      { label: 'Company Profile', path: '/about-us/about-matrix/' },
+      { label: 'Company Profile', path: '/about-us/about-digivision/' },
       { label: 'Career', path: '/about-us/career/' },
     ],
   },
@@ -250,6 +250,6 @@ export const FOOTER_LEGAL_LINKS = [
   { label: 'Terms Of Use', path: '/terms-of-use/' },
   { label: 'Privacy Policy', path: '/privacy-policy/' },
   { label: 'GDPR', path: '/gdpr-privacy-policy/' },
-  { label: 'Matrix Policies', path: '/matrix-policies/' },
+  { label: 'Digivision Policies', path: '/digivision-policies/' },
   { label: 'Annual Report', path: '/annual-report/' },
 ];

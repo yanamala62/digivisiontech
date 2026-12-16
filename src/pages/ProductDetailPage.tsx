@@ -210,13 +210,23 @@ export const ProductDetailPage: React.FC = () => {
                 <img src={resIcons[idx]} alt={doc} width={44} height={44} />
                 <h3>{doc}</h3>
                 <p>Technical documentation for {product.shortTitle}.</p>
-                <button
-                  type="button"
-                  className="mx-btn-outline"
-                  onClick={() => dispatch(openQuickInquiry(`Download ${doc}: ${product.shortTitle}`))}
-                >
-                  Request Download
-                </button>
+                {doc === 'Product Brochure' ? (
+                  <a
+                    href="/Digivision_Technologies_Catalog.pdf"
+                    download="Digivision_Technologies_Catalog.pdf"
+                    className="mx-btn-outline"
+                  >
+                    Download Catalogue
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="mx-btn-outline"
+                    onClick={() => dispatch(openQuickInquiry(`Download ${doc}: ${product.shortTitle}`))}
+                  >
+                    Request Download
+                  </button>
+                )}
               </div>
             ))}
           </div>

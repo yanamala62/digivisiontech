@@ -36,9 +36,9 @@ export const Footer: React.FC = () => {
         <div className="mx-footer-grid">
           <div className="mx-footer-col">
             <h3>Contact Info</h3>
-            <a href="mailto:Inquiry@MatrixComSec.com" className="mx-footer-contact-row">
+            <a href="mailto:inquiry@digivisiontech.com" className="mx-footer-contact-row">
               <img src={ORIGINAL_BRAND.envelopeIcon} alt="Email" width={18} height={18} />
-              <span>Inquiry@MatrixComSec.com</span>
+              <span>inquiry@digivisiontech.com</span>
             </a>
             <a href="tel:18002587747" className="mx-footer-contact-row">
               <img src={ORIGINAL_BRAND.phoneIcon} alt="Phone" width={18} height={18} />
@@ -146,7 +146,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mx-footer-bottom">
-          <p>© 2026 Matrix Comsec. All Rights Reserved</p>
+          <p>© 2026 Digivision Technologies. All Rights Reserved</p>
           <ul className="mx-legal-links">
             {FOOTER_LEGAL_LINKS.map((item) => (
               <li key={item.path}>

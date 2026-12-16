@@ -1,5 +1,5 @@
 export const ORIGINAL_BRAND = {
-  logo: '/wp-content/uploads/2023/06/Matrix-ComSec_Logo.png',
+  logo: '/assets/digivision-logo.png',
   quoteIcon: '/wp-content/uploads/2023/07/quote-icon.svg',
   manufacturingCenter: '/wp-content/uploads/2023/10/Manufacturing-Center-1.webp',
   playIcon: '/wp-content/uploads/2023/07/play-icon.png',
@@ -148,15 +148,15 @@ export const INDUSTRY_ICON_IMAGES: Record<string, string> = {
 };
 
 export const CASE_STUDY_IMAGES: Record<string, string> = {
-  'prominent-ielts-exam-institute-enhances-trust-in-matrix-comsec':
+  'prominent-ielts-exam-institute-enhances-trust-in-digivision-technologies':
     '/wp-content/uploads/2025/01/prominent-ielts-exam-institute.webp',
-  'matrix-video-surveillance-earns-the-trust-of-the-department-that-is-responsible-for-securing-the-nation':
+  'digivision-video-surveillance-earns-the-trust-of-the-department-that-is-responsible-for-securing-the-nation':
     '/wp-content/uploads/2023/08/The-Public-Security-Department-Thumbnail_img.png',
   'security-video-surveillance-for-prison-department-case-study':
     '/wp-content/uploads/2024/10/Matrix-security-video-surveillance.webp',
   'surveillance-camera-system-for-diamond-marketplace':
     '/wp-content/uploads/2025/07/global-diamond-marketplace-image.webp',
-  'indias-largest-eyewear-chain-secures-1500-retail-outlets-with-matrix-ip-cameras-and-nvrs':
+  'indias-largest-eyewear-chain-secures-1500-retail-outlets-with-digivision-ip-cameras-and-nvrs':
     '/wp-content/uploads/2025/01/Lenskart-Case-Study-resize.webp',
   'enterprise-vms-for-pharmaceutical-case-study':
     '/wp-content/uploads/2023/09/Leading-Pharmaceutical-CS-Banner.webp',

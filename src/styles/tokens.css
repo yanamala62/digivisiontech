@@ -122,8 +122,9 @@ textarea {
 
 .mx-brand-logo {
   display: block;
-  height: 44px;
+  height: 50px;
   width: auto;
+  border-radius: 6px;
   object-fit: contain;
 }
 
