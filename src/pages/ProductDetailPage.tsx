@@ -1,0 +1,227 @@
+import React, { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { CardIllustrationSvg, ProductInterfaceDiagramSvg } from '../components/common/MatrixIllustrations';
+import { DETAIL_DIAGRAMS } from '../utils/illustrationUri';
+import './DetailPages.css';
+
+export const ProductDetailPage: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const dispatch = useAppDispatch();
+  const products = useAppSelector((s) => s.catalog.products);
+  const product = products.find((p) => p.slug === slug) || products[0];
+
+  const [diagramMode, setDiagramMode] = useState<'hardware' | 'topology'>('hardware');
+  const [openSpecGroup, setOpenSpecGroup] = useState<string>(product.specs[0]?.group || '');
+
+  const resIcons = [
+    DETAIL_DIAGRAMS.resources.brochure,
+    DETAIL_DIAGRAMS.resources.presentation,
+    DETAIL_DIAGRAMS.resources.caseStudy,
+  ];
+
+  return (
+    <div data-testid="product-detail-page">
+      <section className="mx-detail-hero">
+        <div className="mx-container mx-detail-hero-grid">
+          <div>
+            <nav className="mx-breadcrumb" aria-label="Breadcrumb">
+              <Link to="/">Home</Link>
+              <span>»</span>
+              <span>Products</span>
+              <span>»</span>
+              <span>{product.shortTitle}</span>
+            </nav>
+            <h1>{product.title}</h1>
+            <p className="mx-detail-sub">{product.subtitle}</p>
+            <button
+              type="button"
+              className="mx-btn-primary"
+              onClick={() => dispatch(openQuickInquiry(`Product Quote: ${product.shortTitle}`))}
+              data-testid="detail-request-quote"
+            >
+              Request a Quote
+            </button>
+          </div>
+          <div className="mx-offering-visual">
+            <CardIllustrationSvg variant={product.slug} label={product.shortTitle} />
+          </div>
+        </div>
+      </section>
+
+      <nav className="mx-anchor-bar" aria-label="Product sections">
+        <div className="mx-container">
+          <ul className="mx-anchor-list">
+            <li><a href="#Overview">Overview</a></li>
+            <li><a href="#USPs">USPs</a></li>
+            <li><a href="#Features">Features</a></li>
+            <li><a href="#Applications">Applications</a></li>
+            <li><a href="#Diagram">Diagram</a></li>
+            <li><a href="#Specifications">Specifications</a></li>
+            <li><a href="#Resources">Resources</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <section id="Overview" className="mx-detail-section">
+        <div className="mx-container">
+          <h2>Overview</h2>
+          <p>{product.overview}</p>
+        </div>
+      </section>
+
+      <section id="USPs" className="mx-detail-section alt">
+        <div className="mx-container">
+          <h2>USPs</h2>
+          {product.usps.map((usp, idx) => (
+            <div key={usp.title} className={`mx-offering-row ${idx % 2 === 1 ? 'reverse' : ''}`}>
+              <div>
+                <h3>{usp.title}</h3>
+                <ul className="mx-bullet-list">
+                  {usp.bullets.map((b) => (
+                    <li key={b}>
+                      <ChevronRight size={17} color="#00a0ab" style={{ marginTop: 4, flexShrink: 0 }} />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mx-offering-visual">
+                <CardIllustrationSvg variant={usp.visualKey} label={usp.title} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="Features" className="mx-detail-section">
+        <div className="mx-container">
+          <h2>Features</h2>
+          <div className="mx-features-grid">
+            {product.features.map((feat, idx) => (
+              <div key={feat.title} className="mx-feature-box">
+                <img
+                  src={DETAIL_DIAGRAMS.productFeatures[idx % DETAIL_DIAGRAMS.productFeatures.length]}
+                  alt={feat.title}
+                  width={46}
+                  height={46}
+                />
+                <h3>{feat.title}</h3>
+                <p>{feat.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="Applications" className="mx-detail-section alt">
+        <div className="mx-container">
+          <h2>Applications</h2>
+          <div className="mx-features-grid">
+            {product.applications.map((app) => (
+              <Link key={app.title} to={app.path} className="mx-feature-box">
+                <h3>{app.title}</h3>
+                <p>Explore how {product.shortTitle} powers {app.title} deployments.</p>
+                <span className="mx-read-more" style={{ marginTop: 10 }}>
+                  Explore Solution <ArrowRight size={14} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="Diagram" className="mx-detail-section">
+        <div className="mx-container">
+          <h2>Interface Diagram</h2>
+          <div className="mx-tabs-bar" style={{ justifyContent: 'flex-start' }}>
+            <button
+              type="button"
+              className={`mx-tab-btn ${diagramMode === 'hardware' ? 'is-active' : ''}`}
+              onClick={() => setDiagramMode('hardware')}
+              data-testid="diagram-tab-hardware"
+            >
+              Interface Diagram (Model 300)
+            </button>
+            <button
+              type="button"
+              className={`mx-tab-btn ${diagramMode === 'topology' ? 'is-active' : ''}`}
+              onClick={() => setDiagramMode('topology')}
+              data-testid="diagram-tab-topology"
+            >
+              Interface Diagram (Model 210)
+            </button>
+          </div>
+          <ProductInterfaceDiagramSvg
+            productTitle={product.shortTitle}
+            variant={product.diagramVariant}
+            mode={diagramMode}
+          />
+        </div>
+      </section>
+
+      <section id="Specifications" className="mx-detail-section alt">
+        <div className="mx-container">
+          <h2>Technical Specifications</h2>
+          {product.specs.map((grp) => {
+            const open = openSpecGroup === grp.group;
+            return (
+              <div key={grp.group} className="mx-spec-group">
+                <button
+                  type="button"
+                  className="mx-spec-group-header"
+                  onClick={() => setOpenSpecGroup(open ? '' : grp.group)}
+                >
+                  <span>{grp.group}</span>
+                  <ChevronDown size={18} />
+                </button>
+                {open && (
+                  <table className="mx-spec-table">
+                    <tbody>
+                      {grp.rows.map((r) => (
+                        <tr key={r.label}>
+                          <td>{r.label}</td>
+                          <td>{r.value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            );
+          })}
+
+          <div className="mx-compliance-strip">
+            {DETAIL_DIAGRAMS.compliance.map((c) => (
+              <img key={c.alt} src={c.src} alt={c.alt} className="mx-compliance-img" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="Resources" className="mx-detail-section">
+        <div className="mx-container">
+          <h2>Resources</h2>
+          <div className="mx-resources-grid">
+            {['Product Datasheet', 'Installation Manual', 'Product Brochure'].map((doc, idx) => (
+              <div key={doc} className="mx-resource-card">
+                <img src={resIcons[idx]} alt={doc} width={44} height={44} />
+                <h3>{doc}</h3>
+                <p>Technical documentation for {product.shortTitle}.</p>
+                <button
+                  type="button"
+                  className="mx-btn-outline"
+                  onClick={() => dispatch(openQuickInquiry(`Download ${doc}: ${product.shortTitle}`))}
+                >
+                  Request Download
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

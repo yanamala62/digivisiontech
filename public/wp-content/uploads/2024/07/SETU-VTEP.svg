@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 13">
+  <defs>
+    <style>.cls-1,.cls-2{fill:none;stroke-miterlimit:10;}.cls-1{stroke:#00a1ad;}.cls-2{stroke:#58595b;}</style>
+  </defs>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="SETU_VTEP" data-name="SETU VTEP">
+      <path class="cls-1" d="M29.5,8.18v2a1.37,1.37,0,0,1-1.37,1.37H18.36A1.37,1.37,0,0,1,17,10.13v-2"></path>
+      <path class="cls-1" d="M17,8.18a1.37,1.37,0,0,1,1.38-1.37h9.77A1.37,1.37,0,0,1,29.5,8.18"></path>
+      <path class="cls-2" d="M32.5,3.44V9.56c0,1.62-.32,2.94-1.94,2.94H2.44C.82,12.5.5,11.18.5,9.56V3.44"></path>
+      <path class="cls-2" d="M.5,3.44C.5,1.82.82.5,2.44.5H30.56c1.62,0,1.94,1.32,1.94,2.94"></path>
+    </g>
+  </g>
+</svg>

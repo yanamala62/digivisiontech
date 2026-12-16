@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Test & debug artifacts
+test-results/
+playwright-report/
+.playwright-mcp/
+
+# Environment & logs
+.env
+.env.local
+.env.*.local
+*.log

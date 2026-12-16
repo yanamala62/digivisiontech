@@ -1,0 +1,218 @@
+:root {
+  --mx-teal: #00a0ab;
+  --mx-teal-dark: #00828b;
+  --mx-teal-soft: rgba(0, 160, 171, 0.2);
+  --mx-teal-tint: rgba(0, 160, 171, 0.08);
+  --mx-navy: #24223e;
+  --mx-navy-light: #353259;
+  --mx-text: #363636;
+  --mx-black: #000000;
+  --mx-muted: #666666;
+  --mx-muted-light: #888888;
+  --mx-border: #e5e7eb;
+  --mx-surface-light: #f7f7f7;
+  --mx-footer-bg: #f2f2f2;
+  --mx-white: #ffffff;
+  --mx-linkedin: #0a66c2;
+  --mx-facebook: #1877f2;
+  --mx-youtube: #ff0000;
+  --mx-instagram: #e1306c;
+  --mx-twitter: #1da1f2;
+
+  --mx-font: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mx-shadow-sm: 0 2px 8px rgba(36, 34, 62, 0.08);
+  --mx-shadow-md: 0 10px 28px rgba(36, 34, 62, 0.12);
+  --mx-shadow-lg: 0 18px 42px rgba(36, 34, 62, 0.18);
+  --mx-radius-sm: 7px;
+  --mx-radius-md: 12px;
+  --mx-radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 86px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mx-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--mx-text);
+  background-color: var(--mx-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.mx-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mx-section-heading {
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--mx-black);
+  text-align: center;
+  margin: 0 0 28px;
+  line-height: 1.25;
+}
+
+.mx-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--mx-teal);
+  color: var(--mx-white);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.mx-btn-primary:hover {
+  background-color: var(--mx-teal-dark);
+}
+
+.mx-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--mx-teal);
+  border: 1.5px solid var(--mx-teal);
+  border-radius: 6px;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mx-btn-outline:hover {
+  background-color: var(--mx-teal);
+  color: var(--mx-white);
+}
+
+.mx-brand-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.mx-card-img {
+  display: block;
+  width: 100%;
+  height: 156px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.mx-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mx-photo-frame.is-svg-icon {
+  background: #f9fafb;
+}
+
+.mx-diagram-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.mx-client-logo-img {
+  display: block;
+  max-width: 100%;
+  max-height: 46px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.mx-mii-img {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.mx-logos-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .mx-logos-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mx-logos-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mx-logo-pill {
+  background: var(--mx-white);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 10px;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mx-logo-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mx-navy);
+}
+
+@media (max-width: 768px) {
+  .mx-section-heading {
+    font-size: 30px;
+  }
+}

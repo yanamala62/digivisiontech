@@ -1,0 +1,47 @@
+.mx-cookie-bar {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  max-width: 440px;
+  z-index: 150;
+  background: var(--mx-white);
+  color: var(--mx-text);
+  border: 1px solid #d1d5db;
+  border-top: 3px solid var(--mx-teal);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--mx-shadow-lg);
+}
+
+.mx-cookie-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+}
+
+.mx-cookie-inner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mx-text);
+}
+
+.mx-cookie-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mx-cookie-btn {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .mx-cookie-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}

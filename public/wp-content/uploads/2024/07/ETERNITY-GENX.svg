@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34.27 12.85">
+  <defs>
+    <style>.cls-1{fill:#00a1ad;}.cls-2{fill:#58595b;}</style>
+  </defs>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="ETERNITY_GENX" data-name="ETERNITY GENX">
+      <path class="cls-1" d="M7.21,1V11.79H1.05V1H7.21m1-1H.05V12.79H8.21V0Z"></path>
+      <path class="cls-1" d="M5,2.79V4h-.7V2.79H5m1-1H3.28V5H6V1.79Z"></path>
+      <path class="cls-1" d="M11.92,1V11.79H9.85V1h2.07m1-1H8.85V12.79h4.07V0Z"></path>
+      <path class="cls-1" d="M16.66,1V11.79H14.58V1h2.08m1-1H13.58V12.79h4.08V0Z"></path>
+      <path class="cls-1" d="M21.4,1V11.79H19.32V1H21.4m1-1H18.32V12.79H22.4V0Z"></path>
+      <path class="cls-1" d="M26.14,1V11.79H24.06V1h2.08m1-1H23.06V12.79h4.08V0Z"></path>
+      <path class="cls-1" d="M30.87,1V11.79H28.8V1h2.07m1-1H27.8V12.79h4.07V0Z"></path>
+      <path class="cls-2" d="M33.27,1V11.85H1V1H33.27m1-1H0V12.85H34.27V0Z"></path>
+    </g>
+  </g>
+</svg>

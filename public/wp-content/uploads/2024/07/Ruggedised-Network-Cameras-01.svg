@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Ruggedised_Network_Cameras" data-name="Ruggedised Network Cameras" viewBox="0 0 35 35">
+  <defs>
+    <style>.cls-1,.cls-2,.cls-3{fill:none;stroke-miterlimit:10;}.cls-1{stroke:#6d6e71;}.cls-1,.cls-2{stroke-width:0.99px;}.cls-2,.cls-3{stroke:#00a0ab;}.cls-4{fill:#6d6e71;}</style>
+  </defs>
+  <path class="cls-1" d="M1.13,11,.6,18.25s-1.17,12.5,17.22,12.1c3.48,0,16.27-.8,16.59-11.75-.72-7.92-.6-7.63-.6-7.63s.12-2.61-1.35-3.41A13.06,13.06,0,0,0,25.3,4.84c-3.2-.24-6.88-.2-6.88-.2H11.06S3.79,4.52,1.27,8.8C1.23,10,1.13,11,1.13,11Z"></path>
+  <path class="cls-2" d="M1.21,10s.6,17.14,16.56,16.3c4.72-.4,15.15.53,16-16.3"></path>
+  <path class="cls-3" d="M8.52,16.05s.17,2.53,8.55,3c3.15,0,8.24-1.11,9.37-3,0-.72.48-5.8-5.64-8.32C18.6,7,10.52,5.81,8.52,16.05Z"></path>
+  <path class="cls-4" d="M13,11.43S16,7.28,21.29,9.92A30.28,30.28,0,0,0,13,11.43Z"></path>
+</svg>

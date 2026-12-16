@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 9.11">
+  <defs>
+    <style>.cls-1,.cls-2{fill:none;stroke-miterlimit:10;}.cls-1{stroke:#58595b;}.cls-2{stroke:#00a1ad;}</style>
+  </defs>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="SETU_VFXTH" data-name="SETU VFXTH">
+      <path class="cls-1" d="M32.5,4V7.47a1.14,1.14,0,0,1-1.14,1.14H1.64A1.14,1.14,0,0,1,.5,7.47V4"></path>
+      <polyline class="cls-2" points="1.18 2.98 7.53 0.5 25.33 0.51 31.43 2.88"></polyline>
+      <path class="cls-1" d="M.5,4A1.14,1.14,0,0,1,1.64,2.9H31.36A1.14,1.14,0,0,1,32.5,4"></path>
+      <path class="cls-2" d="M30.84,4.94V6.43a.5.5,0,0,1-.51.49H16.91a.5.5,0,0,1-.52-.49V4.94"></path>
+      <path class="cls-2" d="M16.39,4.94a.5.5,0,0,1,.52-.49H30.33a.5.5,0,0,1,.51.49"></path>
+    </g>
+  </g>
+</svg>

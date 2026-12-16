@@ -1,0 +1,172 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing & Responsive', () => {
+  test('renders homepage with zero console errors, loaded images, exact colors, and #AccessControTimeAttendance_Product anchor', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto('/#AccessControTimeAttendance_Product', { waitUntil: 'networkidle' });
+
+    await expect(page.getByTestId('site-header')).toBeVisible();
+    await expect(page.getByTestId('hero-section')).toBeVisible();
+    await expect(page.getByTestId('solutions-section')).toBeVisible();
+    await expect(page.getByTestId('products-section')).toBeVisible();
+
+    const acProductTab = page.getByTestId('product-tab-access-control-time-attendance');
+    await expect(acProductTab).toHaveAttribute('aria-selected', 'true');
+
+    // Wait for all images to finish loading, then verify none are broken
+    const brokenImages = await page.evaluate(async () => {
+      const imgs = Array.from(document.querySelectorAll('img'));
+      await Promise.all(
+        imgs.map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              }),
+        ),
+      );
+      return imgs
+        .filter((img) => !img.complete || img.naturalWidth === 0)
+        .map((img) => img.alt || img.src.slice(0, 60));
+    });
+    expect(brokenImages).toEqual([]);
+
+    const footerBg = await page.getByTestId('site-footer').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(footerBg).toBe('rgb(242, 242, 242)');
+
+    const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    expect(bodyFont.toLowerCase()).toContain('open sans');
+
+    expect(errors).toEqual([]);
+  });
+
+  test('switches Solution and Product tabs and navigates carousels via Redux', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('button', { name: 'Next hero slide' }).click();
+    await expect(page.getByTestId('hero-section').locator('img')).toHaveAttribute('alt', /Make in India/i);
+
+    await page.getByTestId('solution-tab-access-control').click();
+    await expect(page.getByTestId('solution-tab-access-control')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('solution-card-access-control-solution')).toBeVisible();
+
+    await page.getByTestId('solution-tab-time-attendance').click();
+    await expect(page.getByTestId('solution-card-time-attendance-solution')).toBeVisible();
+
+    await page.getByTestId('solution-tab-telecom').click();
+    await expect(page.getByTestId('solution-card-fixed-media-gateways')).toBeVisible();
+
+    await page.getByTestId('product-tab-video-surveillance').click();
+    await expect(page.getByTestId('product-tab-video-surveillance')).toHaveAttribute('aria-selected', 'true');
+    await page.getByRole('button', { name: 'next product slide' }).click();
+
+    await page.getByTestId('product-tab-telecom').click();
+    await expect(page.getByTestId('product-card-simado-gfx11-gsm-fct-gateway')).toBeVisible();
+  });
+
+  test('navigates from cards to Solution and Product detail pages with SVG diagrams', async ({ page }) => {
+    await page.goto('/#AccessControTimeAttendance_Product');
+
+    await page.getByTestId('product-card-cosec-argo-face-door-controllers').click();
+    await expect(page).toHaveURL(/\/product\/cosec-argo-face-door-controllers\//);
+    await expect(page.getByTestId('product-detail-page')).toBeVisible();
+    await expect(page.getByTestId('product-interface-diagram')).toBeVisible();
+
+    await page.getByTestId('diagram-tab-topology').click();
+    await expect(page.getByTestId('product-interface-diagram')).toContainText('INTERFACE DIAGRAM (MODEL 210)');
+
+    await page.locator('#Applications a', { hasText: 'Access Control' }).first().click();
+    await expect(page).toHaveURL(/\/solution\/access-control-solution\//);
+    await expect(page.getByTestId('solution-detail-page')).toBeVisible();
+    await expect(page.getByTestId('architecture-diagram').first()).toBeVisible();
+  });
+
+  test('opens Header MegaMenu, Search modal, and submits QuickInquiry via Redux', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('button', { name: 'Solution', exact: true }).click();
+    await page.locator('.mx-mega-sidebar').getByRole('button', { name: 'Access Control' }).click();
+    await page.getByRole('button', { name: 'Elevator Access Control' }).click();
+    await expect(page).toHaveURL(/\/solution\/elevator-access-control-solution\//);
+
+    await page.getByTestId('nav-search-btn').click();
+    await expect(page.getByTestId('search-modal')).toBeVisible();
+    await page.getByTestId('search-modal-input').fill('ARGO FACE');
+    await page.locator('.mx-search-item', { hasText: 'COSEC ARGO FACE' }).first().click();
+    await expect(page).toHaveURL(/\/product\/cosec-argo-face-door-controllers\//);
+
+    await page.getByTestId('nav-quick-inquiry').click();
+    const modal = page.getByTestId('quick-inquiry-modal');
+    await expect(modal).toBeVisible();
+    await modal.getByPlaceholder('First Name').fill('Siva');
+    await modal.getByPlaceholder('Last Name').fill('Kumar');
+    await modal.getByPlaceholder('Company Name').fill('Matrix Test Corp');
+    await modal.getByPlaceholder('Contact Number').fill('9876543210');
+    await modal.getByPlaceholder('Business Email Address').fill('siva@example.com');
+    await modal.getByPlaceholder('City').fill('Vadodara');
+    await page.getByTestId('inquiry-submit-btn').click();
+
+    await expect(page.getByTestId('inquiry-success')).toContainText('INQ-');
+    await modal.getByRole('button', { name: 'Done' }).click();
+    await expect(modal).toBeHidden();
+  });
+
+  test('verifies all major routes, Footer links, Newsletter, Contact page, and Cookie banner', async ({ page }) => {
+    const routes = [
+      '/video-surveillance/',
+      '/access-control/',
+      '/time-attendance/',
+      '/telecom/',
+      '/industry/railway/',
+      '/resources/case-studies/',
+      '/case-studies/prominent-ielts-exam-institute-enhances-trust-in-matrix-comsec/',
+      '/about-us/make-in-india/',
+      '/partner/become-a-partner/',
+      '/support/support-center/',
+      '/privacy-policy/',
+    ];
+
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.locator('main h1').first()).toBeVisible();
+    }
+
+    await page.goto('/');
+    await expect(page.getByTestId('cookie-notice')).toBeVisible();
+    await page.getByTestId('cookie-allow-btn').click();
+    await expect(page.getByTestId('cookie-notice')).toBeHidden();
+
+    await page.getByTestId('newsletter-email-input').fill('alerts@matrixtest.com');
+    await page.getByTestId('newsletter-consent-checkbox').check();
+    await page.getByTestId('newsletter-submit-btn').click();
+    await expect(page.getByTestId('newsletter-success')).toContainText('alerts@matrixtest.com');
+
+    await page.getByTestId('site-header').getByRole('link', { name: 'Contact Us' }).click();
+    await expect(page).toHaveURL(/\/contact-us\//);
+    const contactPage = page.getByTestId('contact-page');
+    await contactPage.locator('input[type="text"]').first().fill('Anita Patel');
+    await contactPage.locator('input[type="email"]').fill('anita@example.com');
+    await contactPage.locator('input[type="tel"]').fill('9988776655');
+    await page.getByTestId('contact-submit-btn').click();
+    await expect(page.getByTestId('contact-success')).toContainText('CNT-');
+  });
+
+  test('verifies responsive mobile layout with drawer menu and zero horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+
+    const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(hasOverflow).toBe(false);
+
+    await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+    await expect(page.getByTestId('mobile-drawer')).toBeVisible();
+    await page.getByTestId('mobile-drawer').getByRole('button', { name: 'Contact Us' }).click();
+    await expect(page).toHaveURL(/\/contact-us\//);
+  });
+});
