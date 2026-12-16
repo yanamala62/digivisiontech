@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Integration_with_Printer" data-name="Integration with Printer" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1{fill:#4d4d4d;}.cls-2{fill:#fefefe;}.cls-3{fill:#00a7b3;}.cls-4{fill:#676766;fill-rule:evenodd;}</style>
+  </defs>
+  <path class="cls-1" d="M17.21,53.65H53.52a.59.59,0,0,0,.58-.57V16.23a.77.77,0,0,0-.16-.42L43.28,5.18A.65.65,0,0,0,42.85,5H17.21a.59.59,0,0,0-.57.58V53.08a.58.58,0,0,0,.57.57Z"></path>
+  <polygon class="cls-2" points="52.94 52.46 17.79 52.46 17.79 6.18 42.62 6.18 52.94 16.5 52.94 52.46"></polygon>
+  <path class="cls-1" d="M42.28,5.57V16.23a.57.57,0,0,0,.57.58H53.52a.57.57,0,0,0,.58-.58.77.77,0,0,0-.16-.42L43.28,5.18a.61.61,0,0,0-.85,0,.52.52,0,0,0-.15.39Zm1.15,10.08V7l8.66,8.66Z"></path>
+  <rect class="cls-3" x="21.45" y="12.5" width="17.13" height="1.85"></rect>
+  <rect class="cls-3" x="21.45" y="18.76" width="28.32" height="1.85"></rect>
+  <rect class="cls-3" x="21.45" y="23.44" width="28.32" height="1.85"></rect>
+  <rect class="cls-3" x="21.45" y="8.57" width="17.13" height="1.89"></rect>
+  <path class="cls-4" d="M10.67,28.82H59.33A4.73,4.73,0,0,1,64,33.56V60.28A4.75,4.75,0,0,1,59.33,65H10.67A4.75,4.75,0,0,1,6,60.28V33.56a4.73,4.73,0,0,1,4.7-4.74Z"></path>
+  <rect class="cls-2" x="11.86" y="34.44" width="6.16" height="1.89"></rect>
+  <rect class="cls-2" x="11.86" y="51.46" width="46.59" height="3.93"></rect>
+</svg>

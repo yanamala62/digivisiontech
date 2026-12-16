@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Flexible_Job_Assignment" data-name="Flexible Job Assignment" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1{fill:#00a1ac;}.cls-2{fill:#fefefe;}.cls-3,.cls-4{fill:#6c6d70;}.cls-4{fill-rule:evenodd;}</style>
+  </defs>
+  <path class="cls-1" d="M26.48,28.81H45.2a.3.3,0,0,0,.3-.31v-19a.27.27,0,0,0-.09-.21L39.92,3.8a.31.31,0,0,0-.22-.09H26.48a.32.32,0,0,0-.3.31V28.5a.32.32,0,0,0,.3.31Z"></path>
+  <polygon class="cls-2" points="44.89 28.2 26.79 28.2 26.79 4.32 39.58 4.32 44.89 9.63 44.89 28.2"></polygon>
+  <rect class="cls-1" x="28.8" y="9.3" width="8.85" height="0.98"></rect>
+  <rect class="cls-1" x="28.8" y="7.28" width="8.85" height="0.98"></rect>
+  <rect class="cls-1" x="28.8" y="13.33" width="14.08" height="0.98"></rect>
+  <rect class="cls-1" x="28.8" y="11.31" width="14.08" height="0.98"></rect>
+  <rect class="cls-1" x="28.8" y="17.36" width="14.08" height="0.98"></rect>
+  <rect class="cls-1" x="28.8" y="15.34" width="14.08" height="0.98"></rect>
+  <rect class="cls-1" x="28.8" y="21.45" width="14.08" height="0.95"></rect>
+  <rect class="cls-1" x="28.8" y="19.44" width="14.08" height="0.95"></rect>
+  <rect class="cls-1" x="28.8" y="25.48" width="14.08" height="0.95"></rect>
+  <rect class="cls-1" x="28.8" y="23.47" width="14.08" height="0.95"></rect>
+  <path class="cls-1" d="M39.4,4V9.51a.3.3,0,0,0,.3.31h5.5a.29.29,0,0,0,.3-.31.27.27,0,0,0-.09-.21L39.92,3.8a.3.3,0,0,0-.43,0A.29.29,0,0,0,39.4,4ZM40,9.21V4.75l4.46,4.46Z"></path>
+  <path class="cls-1" d="M6.05,55.37H38.42a.53.53,0,0,0,.52-.51V22a.5.5,0,0,0-.15-.36l-9.5-9.5a.56.56,0,0,0-.37-.15H6.05a.54.54,0,0,0-.52.52V54.86a.53.53,0,0,0,.52.51Z"></path>
+  <polygon class="cls-3" points="37.9 54.34 6.57 54.34 6.57 13.05 28.71 13.05 37.9 22.25 37.9 54.34"></polygon>
+  <rect class="cls-2" x="10.08" y="21.7" width="15.27" height="1.65"></rect>
+  <rect class="cls-2" x="10.08" y="18.18" width="15.27" height="1.68"></rect>
+  <rect class="cls-2" x="10.08" y="28.66" width="24.3" height="1.65"></rect>
+  <rect class="cls-2" x="10.08" y="25.18" width="24.3" height="1.65"></rect>
+  <rect class="cls-2" x="10.08" y="35.62" width="24.3" height="1.65"></rect>
+  <rect class="cls-2" x="10.08" y="32.14" width="24.3" height="1.65"></rect>
+  <rect class="cls-2" x="10.08" y="42.64" width="24.3" height="1.68"></rect>
+  <rect class="cls-2" x="10.08" y="39.16" width="24.3" height="1.68"></rect>
+  <rect class="cls-2" x="10.08" y="49.6" width="24.3" height="1.68"></rect>
+  <rect class="cls-2" x="10.08" y="46.12" width="24.3" height="1.68"></rect>
+  <path class="cls-1" d="M28.4,12.54V22a.5.5,0,0,0,.52.52h9.5a.52.52,0,0,0,.52-.52.5.5,0,0,0-.15-.36l-9.5-9.5a.5.5,0,0,0-.73,0,.45.45,0,0,0-.16.37Zm1,9V13.79l7.73,7.72Z"></path>
+  <path class="cls-4" d="M37.63,63.37c3.48,2.29,8,2.72,13.92,2.91A29.53,29.53,0,0,0,64.47,63.8c0-4-4.55-6-8.43-7.39-3.39-1.22-.52-4,0-4.73a9.23,9.23,0,0,0,1.68-6.14H44.34c0,6.26,3,6.66,3.24,8.46a1.92,1.92,0,0,1-1.47,2.32c-3.23,1.31-8.48,3.54-8.48,7Z"></path>
+  <path class="cls-4" d="M49.69,39.44c-.4-1.5-.8-3-1.19-4.46-2.63.24-5,3-5.16,6.47-1.44.46-1.71.86-1.78,2.72h19c-.06-1.92-.4-2.2-1.81-2.75,0-3.17-2.25-6.05-4.94-6.41L52.4,39.44c0-1.29.13-3.64,0-5.1s-2.29-1.22-2.59-.19-.06,2.66-.09,5.29Z"></path>
+</svg>

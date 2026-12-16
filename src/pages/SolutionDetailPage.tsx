@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg, ClientLogoBadge } from '../components/common/MatrixIllustrations';
 import { DETAIL_DIAGRAMS } from '../utils/illustrationUri';
+import { SOLUTION_MEDIA } from '../data/subpageMediaMap';
 import './DetailPages.css';
 
 export const SolutionDetailPage: React.FC = () => {
@@ -11,6 +12,7 @@ export const SolutionDetailPage: React.FC = () => {
   const { solutions, clientLogos } = useAppSelector((s) => s.catalog);
 
   const solution = solutions.find((s) => s.slug === slug) || solutions[0];
+  const media = SOLUTION_MEDIA[solution.slug];
   const resIcons = [
     DETAIL_DIAGRAMS.resources.presentation,
     DETAIL_DIAGRAMS.resources.brochure,
@@ -36,7 +38,11 @@ export const SolutionDetailPage: React.FC = () => {
             </Link>
           </div>
           <div className="mx-offering-visual">
-            <CardIllustrationSvg variant={solution.slug} label={solution.title} />
+            <CardIllustrationSvg
+              variant={solution.slug}
+              imageSrc={media?.hero}
+              label={solution.title}
+            />
           </div>
         </div>
       </section>
@@ -70,6 +76,7 @@ export const SolutionDetailPage: React.FC = () => {
             title={`${solution.title} Overview`}
             nodes={solution.diagramNodes}
             diagramKind="overview"
+            imageSrc={media?.overviewDiagram || media?.diagrams[0]}
           />
 
           {solution.offerings.map((off, idx) => (
@@ -81,7 +88,11 @@ export const SolutionDetailPage: React.FC = () => {
                 ))}
               </div>
               <div className="mx-offering-visual">
-                <CardIllustrationSvg variant={off.visualKey} label={off.title} />
+                <CardIllustrationSvg
+                  variant={off.visualKey}
+                  imageSrc={media?.usps[idx]}
+                  label={off.title}
+                />
               </div>
             </div>
           ))}
@@ -95,7 +106,10 @@ export const SolutionDetailPage: React.FC = () => {
             {solution.features.map((feat, idx) => (
               <div key={feat.title} className="mx-feature-box">
                 <img
-                  src={DETAIL_DIAGRAMS.solutionFeatures[idx % DETAIL_DIAGRAMS.solutionFeatures.length]}
+                  src={
+                    media?.features[idx] ||
+                    DETAIL_DIAGRAMS.solutionFeatures[idx % DETAIL_DIAGRAMS.solutionFeatures.length]
+                  }
                   alt={feat.title}
                   width={46}
                   height={46}
@@ -115,6 +129,7 @@ export const SolutionDetailPage: React.FC = () => {
             title={`${solution.title} End-to-End Flow`}
             nodes={solution.diagramNodes}
             diagramKind="process"
+            imageSrc={media?.diagrams[0] || media?.overviewDiagram}
           />
         </div>
       </section>

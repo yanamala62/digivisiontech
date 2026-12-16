@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Buzzer" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-2{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px;}.cls-1{stroke:#676766;}.cls-2{stroke:#00a7b3;}</style>
+  </defs>
+  <path class="cls-1" d="M21.14,54.13h28V32.23c-1.52-10.77-25.19-12.95-27.95,0Z"></path>
+  <path class="cls-1" d="M18.91,64.35h32.4a3,3,0,0,0,3-3V57.1a3,3,0,0,0-3-3H18.91a3,3,0,0,0-3,3v4.28a3,3,0,0,0,3,3Z"></path>
+  <path class="cls-1" d="M31.83,29.61a9.38,9.38,0,0,0-6.16,5.84"></path>
+  <line class="cls-2" x1="35.1" y1="5.65" x2="35.1" y2="15.72"></line>
+  <line class="cls-2" x1="18.1" y1="10.09" x2="23.14" y2="18.8"></line>
+  <line class="cls-2" x1="5.58" y1="22.43" x2="14.29" y2="27.48"></line>
+  <line class="cls-2" x1="52.07" y1="10.32" x2="47.03" y2="19.05"></line>
+  <line class="cls-2" x1="64.42" y1="22.83" x2="55.71" y2="27.88"></line>
+</svg>

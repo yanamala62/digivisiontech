@@ -20,8 +20,9 @@ export const MatrixLogoSvg: React.FC<{ compact?: boolean }> = ({ compact }) => (
 export const CardIllustrationSvg: React.FC<{
   variant: string;
   label?: string;
-}> = ({ variant, label }) => {
-  const src = getProductOrSolutionImage(variant);
+  imageSrc?: string;
+}> = ({ variant, label, imageSrc }) => {
+  const src = imageSrc || getProductOrSolutionImage(variant);
   const isSvg = src.toLowerCase().endsWith('.svg');
   return (
     <div className={`mx-photo-frame ${isSvg ? 'is-svg-icon' : 'is-product-photo'}`}>
@@ -40,11 +41,13 @@ export const ArchitectureDiagramSvg: React.FC<{
   title: string;
   nodes: SolutionItem['diagramNodes'];
   diagramKind?: 'overview' | 'process';
-}> = ({ title, diagramKind = 'process' }) => {
+  imageSrc?: string;
+}> = ({ title, diagramKind = 'process', imageSrc }) => {
   const src =
-    diagramKind === 'overview'
+    imageSrc ||
+    (diagramKind === 'overview'
       ? DETAIL_DIAGRAMS.accessOverview
-      : DETAIL_DIAGRAMS.accessProcess;
+      : DETAIL_DIAGRAMS.accessProcess);
 
   return (
     <div className="mx-diagram-box" data-testid="architecture-diagram">
@@ -67,18 +70,23 @@ export const ProductInterfaceDiagramSvg: React.FC<{
   productTitle: string;
   variant: ProductItem['diagramVariant'];
   mode: 'hardware' | 'topology';
-}> = ({ productTitle, mode }) => {
+  imageSrc?: string;
+  badgeLabel?: string;
+}> = ({ productTitle, mode, imageSrc, badgeLabel }) => {
   const src =
-    mode === 'hardware'
+    imageSrc ||
+    (mode === 'hardware'
       ? DETAIL_DIAGRAMS.argoFace300Interface
-      : DETAIL_DIAGRAMS.argoFace210Interface;
+      : DETAIL_DIAGRAMS.argoFace210Interface);
+
+  const label =
+    badgeLabel ||
+    (mode === 'hardware' ? 'INTERFACE DIAGRAM (MODEL 300)' : 'INTERFACE DIAGRAM (MODEL 210)');
 
   return (
     <div className="mx-diagram-box" data-testid="product-interface-diagram">
       <div className="mx-diagram-header">
-        <span className="mx-diagram-badge">
-          {mode === 'hardware' ? 'INTERFACE DIAGRAM (MODEL 300)' : 'INTERFACE DIAGRAM (MODEL 210)'}
-        </span>
+        <span className="mx-diagram-badge">{label}</span>
         <h4>{productTitle}</h4>
       </div>
       <img

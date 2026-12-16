@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Flexible_Holiday_Schedules" data-name="Flexible Holiday Schedules" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-2,.cls-3{fill:none;stroke-linecap:round;stroke-width:2px;}.cls-1{stroke:#00a7b3;}.cls-1,.cls-2{stroke-miterlimit:10;}.cls-2,.cls-3{stroke:#6d6e71;}.cls-3{stroke-linejoin:round;}</style>
+  </defs>
+  <line class="cls-1" x1="21.48" y1="7.84" x2="21.48" y2="19.44"></line>
+  <line class="cls-1" x1="30.95" y1="27.55" x2="9.14" y2="27.55"></line>
+  <line class="cls-1" x1="60.88" y1="27.55" x2="41.07" y2="27.55"></line>
+  <line class="cls-2" x1="36.07" y1="54.38" x2="36.07" y2="57.98"></line>
+  <line class="cls-1" x1="50.98" y1="8.41" x2="50.98" y2="20.01"></line>
+  <rect class="cls-1" x="9.12" y="13.38" width="51.62" height="48.78" rx="7.08"></rect>
+  <polygon class="cls-3" points="36.12 53.53 19.53 53.53 28.81 41.39 23.84 41.39 33.05 30.63 27.82 30.63 36.12 23.06 44.09 30.82 39.06 30.65 48.8 41.32 41.07 41.21 52.6 53.53 36.12 53.53"></polygon>
+</svg>

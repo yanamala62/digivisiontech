@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Higher_Uptime" data-name="Higher Uptime" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1{fill:none;stroke:#00a1ac;stroke-miterlimit:10;}.cls-2{font-size:15.42px;fill:#6c6d70;font-family:OpenSans-Bold, Open Sans;font-weight:700;}.cls-3{letter-spacing:-0.01em;}.cls-4{letter-spacing:-0.01em;}</style>
+  </defs>
+  <path class="cls-1" d="M57.79,31.17a17.85,17.85,0,0,0-33.45-8.1A9.78,9.78,0,0,0,10.2,30.32a13.43,13.43,0,0,0,5.24,25.8h40a12.59,12.59,0,0,0,2.38-24.95Z"></path>
+  <text class="cls-2" transform="translate(18.58 45.12)">
+    <tspan class="cls-3">A</tspan>
+    <tspan class="cls-4" x="10.51" y="0">W</tspan>
+    <tspan x="25.23" y="0">S</tspan>
+  </text>
+</svg>

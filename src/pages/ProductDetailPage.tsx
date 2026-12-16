@@ -4,12 +4,14 @@ import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { useAppSelector } from '../store/hooks';
 import { CardIllustrationSvg, ProductInterfaceDiagramSvg } from '../components/common/MatrixIllustrations';
 import { DETAIL_DIAGRAMS } from '../utils/illustrationUri';
+import { PRODUCT_MEDIA } from '../data/subpageMediaMap';
 import './DetailPages.css';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const products = useAppSelector((s) => s.catalog.products);
   const product = products.find((p) => p.slug === slug) || products[0];
+  const media = PRODUCT_MEDIA[product.slug];
 
   const [diagramMode, setDiagramMode] = useState<'hardware' | 'topology'>('hardware');
   const [openSpecGroup, setOpenSpecGroup] = useState<string>(product.specs[0]?.group || '');
@@ -39,7 +41,11 @@ export const ProductDetailPage: React.FC = () => {
             </Link>
           </div>
           <div className="mx-offering-visual">
-            <CardIllustrationSvg variant={product.slug} label={product.shortTitle} />
+            <CardIllustrationSvg
+              variant={product.slug}
+              imageSrc={media?.hero}
+              label={product.shortTitle}
+            />
           </div>
         </div>
       </section>
@@ -82,7 +88,11 @@ export const ProductDetailPage: React.FC = () => {
                 </ul>
               </div>
               <div className="mx-offering-visual">
-                <CardIllustrationSvg variant={usp.visualKey} label={usp.title} />
+                <CardIllustrationSvg
+                  variant={usp.visualKey}
+                  imageSrc={media?.usps[idx]}
+                  label={usp.title}
+                />
               </div>
             </div>
           ))}
@@ -96,7 +106,10 @@ export const ProductDetailPage: React.FC = () => {
             {product.features.map((feat, idx) => (
               <div key={feat.title} className="mx-feature-box">
                 <img
-                  src={DETAIL_DIAGRAMS.productFeatures[idx % DETAIL_DIAGRAMS.productFeatures.length]}
+                  src={
+                    media?.features[idx] ||
+                    DETAIL_DIAGRAMS.productFeatures[idx % DETAIL_DIAGRAMS.productFeatures.length]
+                  }
                   alt={feat.title}
                   width={46}
                   height={46}
@@ -129,28 +142,46 @@ export const ProductDetailPage: React.FC = () => {
       <section id="Diagram" className="mx-detail-section">
         <div className="mx-container">
           <h2>Interface Diagram</h2>
-          <div className="mx-tabs-bar" style={{ justifyContent: 'flex-start' }}>
-            <button
-              type="button"
-              className={`mx-tab-btn ${diagramMode === 'hardware' ? 'is-active' : ''}`}
-              onClick={() => setDiagramMode('hardware')}
-              data-testid="diagram-tab-hardware"
-            >
-              Interface Diagram (Model 300)
-            </button>
-            <button
-              type="button"
-              className={`mx-tab-btn ${diagramMode === 'topology' ? 'is-active' : ''}`}
-              onClick={() => setDiagramMode('topology')}
-              data-testid="diagram-tab-topology"
-            >
-              Interface Diagram (Model 210)
-            </button>
-          </div>
+          {(!media || media.diagrams.length >= 2 || media.diagrams.length === 0) && (
+            <div className="mx-tabs-bar" style={{ justifyContent: 'flex-start' }}>
+              <button
+                type="button"
+                className={`mx-tab-btn ${diagramMode === 'hardware' ? 'is-active' : ''}`}
+                onClick={() => setDiagramMode('hardware')}
+                data-testid="diagram-tab-hardware"
+              >
+                {product.slug === 'cosec-argo-face-door-controllers'
+                  ? 'Interface Diagram (Model 300)'
+                  : 'Architecture Diagram 1'}
+              </button>
+              <button
+                type="button"
+                className={`mx-tab-btn ${diagramMode === 'topology' ? 'is-active' : ''}`}
+                onClick={() => setDiagramMode('topology')}
+                data-testid="diagram-tab-topology"
+              >
+                {product.slug === 'cosec-argo-face-door-controllers'
+                  ? 'Interface Diagram (Model 210)'
+                  : 'Architecture Diagram 2'}
+              </button>
+            </div>
+          )}
           <ProductInterfaceDiagramSvg
             productTitle={product.shortTitle}
             variant={product.diagramVariant}
             mode={diagramMode}
+            imageSrc={
+              media?.diagrams.length
+                ? diagramMode === 'hardware'
+                  ? media.diagrams[0]
+                  : media.diagrams[1] || media.diagrams[0]
+                : undefined
+            }
+            badgeLabel={
+              product.slug === 'cosec-argo-face-door-controllers'
+                ? undefined
+                : 'ARCHITECTURE / INTERFACE DIAGRAM'
+            }
           />
         </div>
       </section>

@@ -158,7 +158,11 @@ export const Header: React.FC = () => {
                             className="mx-mega-link"
                             onClick={() => handleLinkClick(sub.path)}
                           >
-                            <ChevronRight size={13} className="mx-mega-link-icon" />
+                            {sub.icon ? (
+                              <img src={sub.icon} alt="" width={28} height={28} className="mx-nav-item-icon" />
+                            ) : (
+                              <ChevronRight size={13} className="mx-mega-link-icon" />
+                            )}
                             <span>{sub.label}</span>
                           </button>
                         ))}
@@ -167,7 +171,7 @@ export const Header: React.FC = () => {
                   )}
 
                   {isOpen && item.links && (
-                    <div className="mx-simple-dropdown">
+                    <div className={`mx-simple-dropdown ${item.links.length > 6 ? 'is-wide' : ''}`}>
                       {item.links.map((sub) => (
                         <button
                           key={`${sub.path}-${sub.label}`}
@@ -175,7 +179,10 @@ export const Header: React.FC = () => {
                           className="mx-dropdown-link"
                           onClick={() => handleLinkClick(sub.path)}
                         >
-                          {sub.label}
+                          {sub.icon && (
+                            <img src={sub.icon} alt="" width={24} height={24} className="mx-nav-item-icon" />
+                          )}
+                          <span>{sub.label}</span>
                         </button>
                       ))}
                     </div>
@@ -268,7 +275,10 @@ export const Header: React.FC = () => {
                         className="mx-mobile-sublink"
                         onClick={() => handleLinkClick(sub.path)}
                       >
-                        {sub.label}
+                        {sub.icon && (
+                          <img src={sub.icon} alt="" width={22} height={22} className="mx-nav-item-icon" />
+                        )}
+                        <span>{sub.label}</span>
                       </button>
                     ))}
                   </div>

@@ -74,6 +74,7 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
   test('switches Solution and Product tabs and navigates carousels via Redux', async ({ page }) => {
     await page.goto('/');
 
+    await page.getByRole('button', { name: 'Go to slide 1' }).click();
     await page.getByRole('button', { name: 'Next hero slide' }).click();
     await expect(page.getByTestId('hero-section').locator('img')).toHaveAttribute('alt', /Make in India/i);
 
@@ -124,20 +125,56 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page).toHaveURL(/\/solution\/access-control-solution\//);
     await expect(page.getByTestId('solution-detail-page')).toBeVisible();
     await expect(page.getByTestId('architecture-diagram').first()).toBeVisible();
+
+    await page.goto('/solution/centralized-video-surveillance-solution/', { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('solution-detail-page')).toBeVisible();
+    const cvsDiagSrc = await page.getByTestId('architecture-diagram').first().locator('img').getAttribute('src');
+    expect(cvsDiagSrc).toContain('Centralized-IP-based-Video-Surveillance-Solutions-1.webp');
+    const cvsBroken = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('img')).filter((i) => !i.complete || i.naturalWidth === 0).length,
+    );
+    expect(cvsBroken).toBe(0);
+
+    await page.goto('/product/project-series-bullet-ip-cameras/', { waitUntil: 'networkidle' });
+    const bulletDiagSrc = await page.getByTestId('product-interface-diagram').locator('img').getAttribute('src');
+    expect(bulletDiagSrc).toContain('Architure-Diagram-4.webp');
+    const bulletBroken = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('img')).filter((i) => !i.complete || i.naturalWidth === 0).length,
+    );
+    expect(bulletBroken).toBe(0);
   });
 
   test('opens Header MegaMenu, Search modal, and submits QuickInquiry via Redux', async ({ page }) => {
     await page.goto('/');
 
+    await page.getByRole('button', { name: 'Industries', exact: true }).click();
+    await page.waitForFunction(() => {
+      const imgs = Array.from(document.querySelectorAll('.mx-dropdown-link img'));
+      return imgs.length > 0 && imgs.every((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0);
+    });
+
     await page.getByRole('button', { name: 'Solution', exact: true }).click();
+    await expect(page.locator('.mx-mega-link img').first()).toBeVisible();
+    await page.waitForFunction(() => {
+      const imgs = Array.from(document.querySelectorAll('.mx-mega-link img'));
+      return imgs.length > 0 && imgs.every((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0);
+    });
+    const navIconsBroken = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.mx-mega-link img')).filter((i) => !i.complete || i.naturalWidth === 0).length,
+    );
+    expect(navIconsBroken).toBe(0);
     await page.locator('.mx-mega-sidebar').getByRole('button', { name: 'Access Control' }).click();
     await page.getByRole('button', { name: 'Elevator Access Control' }).click();
     await expect(page).toHaveURL(/\/solution\/elevator-access-control-solution\//);
 
+    await page.getByRole('button', { name: 'Products', exact: true }).click();
+    await page.locator('.mx-mega-sidebar').getByRole('button', { name: 'Access Control' }).click();
+    await expect(page.locator('.mx-mega-links-grid')).not.toContainText(/COSEC|ETERNITY|SIMADO|SPARSH|VISIONPRO/);
+
     await page.getByTestId('nav-search-btn').click();
     await expect(page.getByTestId('search-modal')).toBeVisible();
-    await page.getByTestId('search-modal-input').fill('ARGO FACE');
-    await page.locator('.mx-search-item', { hasText: 'COSEC ARGO FACE' }).first().click();
+    await page.getByTestId('search-modal-input').fill('Face and RFID');
+    await page.locator('.mx-search-item', { hasText: 'Face and RFID Card-based Smart Door Controller' }).first().click();
     await expect(page).toHaveURL(/\/product\/cosec-argo-face-door-controllers\//);
 
     await page.getByTestId('nav-quick-inquiry').click();

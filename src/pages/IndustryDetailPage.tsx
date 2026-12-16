@@ -3,12 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg } from '../components/common/MatrixIllustrations';
+import { INDUSTRY_MEDIA } from '../data/subpageMediaMap';
 import './DetailPages.css';
 
 export const IndustryDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { industries, solutions } = useAppSelector((s) => s.catalog);
   const industry = industries.find((i) => i.slug === slug) || industries[0];
+  const media = INDUSTRY_MEDIA[industry.slug];
 
   return (
     <div data-testid="industry-detail-page">
@@ -29,7 +31,11 @@ export const IndustryDetailPage: React.FC = () => {
             </Link>
           </div>
           <div className="mx-offering-visual">
-            <CardIllustrationSvg variant="central" label={industry.title} />
+            <CardIllustrationSvg
+              variant="central"
+              imageSrc={media?.hero}
+              label={industry.title}
+            />
           </div>
         </div>
       </section>
@@ -54,6 +60,7 @@ export const IndustryDetailPage: React.FC = () => {
           <ArchitectureDiagramSvg
             title={`${industry.title} Integrated Deployment`}
             nodes={solutions[0].diagramNodes}
+            imageSrc={media?.overviewDiagram || media?.diagrams[0]}
           />
           <div className="mx-features-grid" style={{ marginTop: 28 }}>
             {industry.recommendedSolutions.map((rec) => (

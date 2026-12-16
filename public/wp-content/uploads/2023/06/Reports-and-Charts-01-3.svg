@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Reports_and_Charts" data-name="Reports and Charts" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-2{fill:none;stroke:#6d6e71;}.cls-1{stroke-miterlimit:10;}.cls-2{stroke-linejoin:round;}.cls-3{fill:#6d6e71;}.cls-4{fill:#00a1ac;fill-rule:evenodd;}</style>
+  </defs>
+  <polygon class="cls-1" points="10.53 2.98 59.47 2.98 59.47 52.6 45.11 67.02 10.53 67.02 10.53 2.98"></polygon>
+  <polygon class="cls-2" points="45.11 67.02 45.11 52.6 59.47 52.6 45.11 67.02"></polygon>
+  <rect class="cls-3" x="17.06" y="51.37" width="21.39" height="2.53"></rect>
+  <polygon class="cls-4" points="41.23 23.57 41.23 44.22 51.89 44.22 51.89 18.08 41.23 23.57"></polygon>
+  <polygon class="cls-4" points="27.73 20.42 27.73 44.22 17.06 44.22 17.06 27.33 27.73 20.42"></polygon>
+  <polygon class="cls-4" points="29.14 19.93 29.14 44.22 39.81 44.22 39.81 23.63 29.14 19.93"></polygon>
+  <rect class="cls-3" x="17.06" y="56.6" width="21.39" height="2.53"></rect>
+  <polygon class="cls-4" points="49.3 11.98 56.63 11.86 53.18 18.33 51.83 16.11 41.04 21.59 40.61 21.84 40.18 21.66 28.71 17.71 17.06 25.29 17.06 22.58 27.91 15.49 28.41 15.18 28.9 15.37 40.49 19.38 50.66 14.13 49.3 11.98"></polygon>
+</svg>

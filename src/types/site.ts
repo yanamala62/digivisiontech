@@ -5,6 +5,7 @@ export type ProductTabKey = 'video-surveillance' | 'access-control-time-attendan
 export interface NavLinkItem {
   label: string;
   path: string;
+  icon?: string;
   badge?: string;
 }
 

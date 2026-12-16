@@ -77,7 +77,7 @@ export const InfoGenericPage: React.FC = () => {
             <div className="mx-features-grid">
               <div className="mx-feature-box">
                 <h3>Digivision Technologies Product Catalogue</h3>
-                <p>Download the complete Digivision Technologies product catalogue PDF across COSEC, SATATYA, and ETERNITY lines.</p>
+                <p>Download the complete Digivision Technologies product catalogue PDF across Access Control, Surveillance, and Telecom lines.</p>
                 <a
                   href="/Digivision_Technologies_Catalog.pdf"
                   download="Digivision_Technologies_Catalog.pdf"

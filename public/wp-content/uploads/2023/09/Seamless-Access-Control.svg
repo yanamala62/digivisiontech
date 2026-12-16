@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Seamless_Access_Control" data-name="Seamless Access Control" viewBox="0 0 70 70">
+  <defs>
+    <style>.cls-1,.cls-2,.cls-4,.cls-5{fill:none;}.cls-1,.cls-2{stroke:#676766;}.cls-1,.cls-4{stroke-linecap:round;stroke-linejoin:round;}.cls-1,.cls-5{stroke-width:2px;}.cls-2,.cls-5{stroke-miterlimit:10;}.cls-2{stroke-width:2.32px;}.cls-3{fill:#fefefe;fill-rule:evenodd;}.cls-4,.cls-5{stroke:#00a7b3;}.cls-4{stroke-width:3px;}</style>
+  </defs>
+  <path class="cls-1" d="M41.7,22.37V11C40,2.68,26.59.66,23.48,11V22.37"></path>
+  <path class="cls-1" d="M15.49,26.2V62.67A3.37,3.37,0,0,0,18.86,66H46.15a3.39,3.39,0,0,0,3.37-3.36V26.2a3.37,3.37,0,0,0-3.37-3.34H18.86a3.35,3.35,0,0,0-3.37,3.34Z"></path>
+  <path class="cls-2" d="M49.9,48.63A10.61,10.61,0,1,0,39.3,38a10.63,10.63,0,0,0,10.6,10.6Z"></path>
+  <path class="cls-3" d="M49.9,48.63A10.61,10.61,0,1,0,39.3,38a10.63,10.63,0,0,0,10.6,10.6Z"></path>
+  <line class="cls-4" x1="56.52" y1="38.03" x2="43.2" y2="38.03"></line>
+  <line class="cls-4" x1="50.95" y1="44.86" x2="56.61" y2="38.03"></line>
+  <line class="cls-4" x1="50.95" y1="31.17" x2="56.61" y2="38.03"></line>
+  <path class="cls-5" d="M35,55.75a4.58,4.58,0,1,0-5,0V60a.5.5,0,0,0,.49.49h4A.48.48,0,0,0,35,60Z"></path>
+</svg>
