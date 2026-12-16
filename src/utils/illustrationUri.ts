@@ -15,10 +15,10 @@ export const ORIGINAL_BRAND = {
 };
 
 export const HERO_BANNER_IMAGES: Record<string, string> = {
-  'slide-1': '/wp-content/uploads/2025/06/Empowering-End-to-End-1536x560.webp',
-  'slide-2': '/wp-content/uploads/2025/06/Make-in-India.webp',
-  'slide-3': '/wp-content/uploads/2026/09/Web-Banner-New-Brand-1536x561.webp',
-  'slide-4': '/wp-content/uploads/2025/03/STQC-ER-1536x560.webp',
+  'slide-1': '/assets/hero-slide-1.jpg',
+  'slide-2': '/assets/hero-slide-2.webp',
+  'slide-3': '/assets/digivision-brand-banner.jpg',
+  'slide-4': '/assets/hero-slide-4.webp',
 };
 
 const EXACT_SLUG_IMAGES: Record<string, string> = {

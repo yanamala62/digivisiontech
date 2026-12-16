@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" id="Government" viewBox="0 0 70 70">
   <defs>
-    <style>.cls-1,.cls-2{fill:#fff;stroke-miterlimit:10;stroke-width:0.6px;}.cls-1{stroke:#00a1ad;}.cls-2{stroke:#6d6e71;}</style>
+    <style>.cls-1,.cls-2{fill:#fff;stroke-miterlimit:10;stroke-width:0.6px;}.cls-1{stroke:#0A6BD6;}.cls-2{stroke:#6d6e71;}</style>
   </defs>
   <path class="cls-1" d="M35.57,8.62c2.37,1.17,3.64-1.55,6.08-.12V4.4c-2.52-1.48-3.79,1.48-6.31,0l-.63,11.47H36Z"></path>
   <rect class="cls-2" x="33.17" y="16.51" width="4.35" height="1.42"></rect>

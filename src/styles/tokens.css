@@ -1,17 +1,26 @@
 :root {
-  --mx-teal: #00a0ab;
-  --mx-teal-dark: #00828b;
-  --mx-teal-soft: rgba(0, 160, 171, 0.2);
-  --mx-teal-tint: rgba(0, 160, 171, 0.08);
-  --mx-navy: #24223e;
-  --mx-navy-light: #353259;
-  --mx-text: #363636;
-  --mx-black: #000000;
-  --mx-muted: #666666;
-  --mx-muted-light: #888888;
-  --mx-border: #e5e7eb;
-  --mx-surface-light: #f7f7f7;
-  --mx-footer-bg: #f2f2f2;
+  --navy: #0F1E36;
+  --navy-dark: #0A1424;
+  --blue: #0A6BD6;
+  --cyan: #00C8F5;
+  --green: #6CC24A;
+  --gold: #E0B65A;
+  --bg-light: #F2F5F9;
+  --text: #1B2A41;
+
+  --mx-teal: var(--blue);
+  --mx-teal-dark: #0856ad;
+  --mx-teal-soft: rgba(10, 107, 214, 0.12);
+  --mx-teal-tint: rgba(10, 107, 214, 0.08);
+  --mx-navy: var(--navy);
+  --mx-navy-light: #16305A;
+  --mx-text: var(--text);
+  --mx-black: var(--navy);
+  --mx-muted: #52627a;
+  --mx-muted-light: #94a3b8;
+  --mx-border: #dce3ec;
+  --mx-surface-light: var(--bg-light);
+  --mx-footer-bg: var(--navy-dark);
   --mx-white: #ffffff;
   --mx-linkedin: #0a66c2;
   --mx-facebook: #1877f2;
@@ -20,9 +29,9 @@
   --mx-twitter: #1da1f2;
 
   --mx-font: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --mx-shadow-sm: 0 2px 8px rgba(36, 34, 62, 0.08);
-  --mx-shadow-md: 0 10px 28px rgba(36, 34, 62, 0.12);
-  --mx-shadow-lg: 0 18px 42px rgba(36, 34, 62, 0.18);
+  --mx-shadow-sm: 0 4px 14px rgba(15, 30, 54, 0.07);
+  --mx-shadow-md: 0 10px 28px rgba(15, 30, 54, 0.12);
+  --mx-shadow-lg: 0 18px 42px rgba(15, 30, 54, 0.2);
   --mx-radius-sm: 7px;
   --mx-radius-md: 12px;
   --mx-radius-lg: 16px;
@@ -72,8 +81,8 @@ textarea {
 
 .mx-section-heading {
   font-size: 38px;
-  font-weight: 300;
-  color: var(--mx-black);
+  font-weight: 400;
+  color: var(--navy);
   text-align: center;
   margin: 0 0 28px;
   line-height: 1.25;
@@ -84,7 +93,27 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: var(--mx-teal);
+  background-color: var(--green);
+  color: var(--navy);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.mx-btn-primary:hover {
+  background-color: #5bb03b;
+}
+
+.mx-btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--blue);
   color: var(--mx-white);
   border: none;
   border-radius: 6px;
@@ -95,8 +124,8 @@ textarea {
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.mx-btn-primary:hover {
-  background-color: var(--mx-teal-dark);
+.mx-btn-blue:hover {
+  background-color: #0856ad;
 }
 
 .mx-btn-outline {
@@ -105,8 +134,8 @@ textarea {
   justify-content: center;
   gap: 8px;
   background-color: transparent;
-  color: var(--mx-teal);
-  border: 1.5px solid var(--mx-teal);
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
   border-radius: 6px;
   padding: 10px 22px;
   font-size: 15px;
@@ -116,7 +145,7 @@ textarea {
 }
 
 .mx-btn-outline:hover {
-  background-color: var(--mx-teal);
+  background-color: var(--blue);
   color: var(--mx-white);
 }
 
@@ -142,6 +171,8 @@ textarea {
   border-radius: 8px;
   background: #ffffff;
   padding: 10px;
+  width: 100%;
+  height: 176px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -199,7 +230,7 @@ textarea {
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   padding: 12px 10px;
-  min-height: 70px;
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,19 +1,101 @@
 .mx-hero-banner-wrap {
   position: relative;
   width: 100%;
-  background: #24223e;
+  background: linear-gradient(135deg, #0F1E36 0%, #16305A 100%);
+  color: var(--mx-white);
+  padding: 52px 0 60px;
   overflow: hidden;
+}
+
+.mx-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+  min-height: 310px;
+}
+
+.mx-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.mx-hero-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--cyan);
+  background: rgba(0, 200, 245, 0.12);
+  border: 1px solid rgba(0, 200, 245, 0.35);
+}
+
+.mx-hero-headline {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mx-white);
+}
+
+.mx-hero-cyan {
+  color: var(--cyan);
+}
+
+.mx-hero-sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 560px;
+}
+
+.mx-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.mx-btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  border: 1.5px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mx-btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .mx-hero-banner-link {
   display: block;
   width: 100%;
+  height: 290px;
+  border-radius: var(--mx-radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: var(--mx-shadow-lg);
 }
 
 .mx-hero-banner-img {
   display: block;
   width: 100%;
-  max-height: 520px;
+  height: 100%;
+  background: #0F1E36;
   object-fit: cover;
 }
 
@@ -57,7 +139,7 @@
 
 .mx-dot.is-active {
   width: 26px;
-  background: var(--mx-teal);
+  background: var(--cyan);
 }
 
 .mx-dot.dark {
@@ -65,7 +147,7 @@
 }
 
 .mx-dot.dark.is-active {
-  background: var(--mx-teal);
+  background: var(--blue);
 }
 
 .mx-section {
@@ -79,14 +161,14 @@
 .mx-main-h1 {
   font-size: 46px;
   font-weight: 700;
-  color: var(--mx-navy);
+  color: var(--navy);
   text-align: center;
   margin: 0 0 14px;
   line-height: 1.2;
 }
 
 .mx-main-h1 span {
-  color: var(--mx-teal);
+  color: var(--navy);
   display: block;
 }
 
@@ -107,9 +189,9 @@
 }
 
 .mx-tab-btn {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #d1d5db;
   background: var(--mx-white);
-  color: var(--mx-text);
+  color: var(--text);
   font-size: 15px;
   font-weight: 600;
   padding: 11px 22px;
@@ -119,9 +201,9 @@
 }
 
 .mx-tab-btn.is-active {
-  background-color: var(--mx-teal-soft);
-  color: var(--mx-navy);
-  border-color: var(--mx-teal);
+  background-color: var(--blue);
+  color: var(--mx-white);
+  border-color: var(--blue);
 }
 
 .mx-carousel-wrap {
@@ -167,12 +249,12 @@
 .mx-feature-card,
 .mx-product-card {
   background: var(--mx-white);
-  border: 1px solid #e5e7eb;
+  border: 1px solid #eef2f6;
   border-radius: var(--mx-radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--mx-shadow-sm);
+  box-shadow: 0 4px 18px rgba(15, 30, 54, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -181,7 +263,7 @@
 .mx-case-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--mx-shadow-md);
-  border-color: var(--mx-teal);
+  border-color: var(--blue);
 }
 
 .mx-card-thumb {
@@ -220,6 +302,10 @@
 .mx-center-cta {
   margin-top: 32px;
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
 }
 
 .mx-industries-grid {
@@ -284,6 +370,7 @@
 }
 
 .mx-case-photo-wrap {
+  height: 190px;
   overflow: hidden;
   background: #f1f5f9;
 }
@@ -388,8 +475,8 @@
 .mx-exp-heading {
   margin: 0 0 16px;
   font-size: 32px;
-  font-weight: 300;
-  color: var(--mx-black);
+  font-weight: 400;
+  color: var(--navy);
   line-height: 1.3;
 }
 
@@ -507,6 +594,12 @@
 }
 
 @media (max-width: 1024px) {
+  .mx-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .mx-hero-headline {
+    font-size: 32px;
+  }
   .mx-cards-grid-4,
   .mx-industries-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -530,6 +623,9 @@
 }
 
 @media (max-width: 640px) {
+  .mx-hero-banner-link {
+    height: 200px;
+  }
   .mx-section {
     padding: 44px 0;
   }

@@ -6,8 +6,8 @@
   z-index: 150;
   background: var(--mx-white);
   color: var(--mx-text);
-  border: 1px solid #d1d5db;
-  border-top: 3px solid var(--mx-teal);
+  border: 1px solid var(--mx-border);
+  border-top: 3px solid var(--blue);
   border-radius: 12px;
   padding: 16px 18px;
   box-shadow: var(--mx-shadow-lg);

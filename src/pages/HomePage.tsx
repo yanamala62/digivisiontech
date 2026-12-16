@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
@@ -35,6 +35,19 @@ function windowSlice<T>(items: T[], offset: number, count: number): T[] {
     out.push(items[(offset + i) % items.length]);
   }
   return out;
+}
+
+function renderHeroHighlighted(text: string): React.ReactNode {
+  const parts = text.split(/(Security|Telecom|Surveillance|Access)/gi);
+  return parts.map((part, i) =>
+    /^(Security|Telecom|Surveillance|Access)$/i.test(part) ? (
+      <span key={i} className="mx-hero-cyan">
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    ),
+  );
 }
 
 export const HomePage: React.FC = () => {
@@ -83,21 +96,116 @@ export const HomePage: React.FC = () => {
   const visibleLogos = windowSlice(clientLogos, clientLogoOffset, 6);
   const activeTestimonial = testimonials[testimonialIndex] || testimonials[0];
 
+  const pausedRef = useRef({
+    hero: false,
+    solutions: false,
+    products: false,
+    cases: false,
+    testimonials: false,
+    logos: false,
+  });
+
+  useEffect(() => {
+    const heroTimer = window.setInterval(() => {
+      if (!pausedRef.current.hero && heroSlides.length > 1) {
+        dispatch(nextHeroSlide(heroSlides.length));
+      }
+    }, 5000);
+
+    const solTimer = window.setInterval(() => {
+      if (!pausedRef.current.solutions && filteredSolutions.length > 4) {
+        dispatch(shiftSolutionCarousel({ delta: 1, total: filteredSolutions.length }));
+      }
+    }, 4500);
+
+    const prodTimer = window.setInterval(() => {
+      if (!pausedRef.current.products && filteredProducts.length > 4) {
+        dispatch(shiftProductCarousel({ delta: 1, total: filteredProducts.length }));
+      }
+    }, 5000);
+
+    const caseTimer = window.setInterval(() => {
+      if (!pausedRef.current.cases && caseStudies.length > 3) {
+        dispatch(shiftCaseStudies({ delta: 1, total: caseStudies.length }));
+      }
+    }, 5500);
+
+    const testTimer = window.setInterval(() => {
+      if (!pausedRef.current.testimonials && testimonials.length > 1) {
+        dispatch(shiftTestimonials({ delta: 1, total: testimonials.length }));
+      }
+    }, 6000);
+
+    const logoTimer = window.setInterval(() => {
+      if (!pausedRef.current.logos && clientLogos.length > 6) {
+        dispatch(shiftClientLogos({ delta: 1, total: clientLogos.length }));
+      }
+    }, 4000);
+
+    return () => {
+      window.clearInterval(heroTimer);
+      window.clearInterval(solTimer);
+      window.clearInterval(prodTimer);
+      window.clearInterval(caseTimer);
+      window.clearInterval(testTimer);
+      window.clearInterval(logoTimer);
+    };
+  }, [
+    dispatch,
+    heroSlides.length,
+    filteredSolutions.length,
+    filteredProducts.length,
+    caseStudies.length,
+    testimonials.length,
+    clientLogos.length,
+  ]);
+  const activeProductDomainPath =
+    activeProductTab === 'video-surveillance'
+      ? '/video-surveillance/'
+      : activeProductTab === 'telecom'
+        ? '/telecom/'
+        : '/access-control/';
+
   return (
     <div className="mx-home">
       {/* 1. Hero Banner Carousel */}
-      <section className="mx-hero-banner-wrap" data-testid="hero-section">
-        <Link
-          to={currentHero.ctaPath}
-          className="mx-hero-banner-link"
-          aria-label={`${currentHero.title} ${currentHero.highlight}`}
-        >
-          <img
-            src={getHeroSlideImage(currentHero.id)}
-            alt={`${currentHero.title} ${currentHero.highlight}`}
-            className="mx-hero-banner-img"
-          />
-        </Link>
+      <section
+        className="mx-hero-banner-wrap"
+        data-testid="hero-section"
+        onMouseEnter={() => { pausedRef.current.hero = true; }}
+        onMouseLeave={() => { pausedRef.current.hero = false; }}
+      >
+        <div className="mx-container mx-hero-grid">
+          <div className="mx-hero-copy">
+            <span className="mx-hero-badge">{currentHero.badge}</span>
+            <h2 className="mx-hero-headline">
+              {renderHeroHighlighted(currentHero.title)}{' '}
+              {renderHeroHighlighted(currentHero.highlight)}
+            </h2>
+            <p className="mx-hero-sub">{currentHero.subtitle}</p>
+            <div className="mx-hero-actions">
+              <Link to={currentHero.ctaPath} className="mx-btn-primary">
+                <span>{currentHero.ctaLabel}</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link to="/contact-us/" className="mx-btn-hero-secondary">
+                <span>Contact Us</span>
+              </Link>
+            </div>
+          </div>
+
+          <Link
+            to={currentHero.ctaPath}
+            className="mx-hero-banner-link"
+            aria-label={`${currentHero.title} ${currentHero.highlight}`}
+          >
+            <img
+              src={getHeroSlideImage(currentHero.id)}
+              alt={`${currentHero.title} ${currentHero.highlight}`}
+              className="mx-hero-banner-img"
+            />
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -158,7 +266,11 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          <div className="mx-carousel-wrap">
+          <div
+            className="mx-carousel-wrap"
+            onMouseEnter={() => { pausedRef.current.solutions = true; }}
+            onMouseLeave={() => { pausedRef.current.solutions = false; }}
+          >
             <button
               type="button"
               className="mx-carousel-nav prev"
@@ -228,7 +340,11 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          <div className="mx-carousel-wrap">
+          <div
+            className="mx-carousel-wrap"
+            onMouseEnter={() => { pausedRef.current.products = true; }}
+            onMouseLeave={() => { pausedRef.current.products = false; }}
+          >
             <button
               type="button"
               className="mx-carousel-nav prev"
@@ -266,6 +382,14 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="mx-center-cta">
+            <Link
+              to={activeProductDomainPath}
+              className="mx-btn-blue"
+              data-testid="view-all-products-btn"
+            >
+              <span>View All Products</span>
+              <ArrowRight size={16} />
+            </Link>
             <a
               href="/Digivision_Technologies_Catalog.pdf"
               download="Digivision_Technologies_Catalog.pdf"
@@ -311,7 +435,11 @@ export const HomePage: React.FC = () => {
       <section className="mx-section mx-bg-light" data-testid="case-studies-section">
         <div className="mx-container">
           <h2 className="mx-section-heading">Case Studies</h2>
-          <div className="mx-carousel-wrap">
+          <div
+            className="mx-carousel-wrap"
+            onMouseEnter={() => { pausedRef.current.cases = true; }}
+            onMouseLeave={() => { pausedRef.current.cases = false; }}
+          >
             <button
               type="button"
               className="mx-carousel-nav prev"
@@ -362,7 +490,11 @@ export const HomePage: React.FC = () => {
       {/* 6. Testimonials + Client Logos */}
       <section className="mx-section" data-testid="testimonials-section">
         <div className="mx-container">
-          <div className="mx-testimonial-box">
+          <div
+            className="mx-testimonial-box"
+            onMouseEnter={() => { pausedRef.current.testimonials = true; }}
+            onMouseLeave={() => { pausedRef.current.testimonials = false; }}
+          >
             <img src={ORIGINAL_BRAND.quoteIcon} alt="Quote" width={36} height={36} className="mx-quote-img" />
             <div className="mx-testimonial-controls">
               <button
@@ -404,7 +536,11 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mx-logos-strip">
+          <div
+            className="mx-logos-strip"
+            onMouseEnter={() => { pausedRef.current.logos = true; }}
+            onMouseLeave={() => { pausedRef.current.logos = false; }}
+          >
             <button
               type="button"
               className="mx-carousel-nav prev"

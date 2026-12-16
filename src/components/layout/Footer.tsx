@@ -69,7 +69,7 @@ export const Footer: React.FC = () => {
               {FOOTER_DOMAINS.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path}>
-                    <ArrowRight size={13} color="#00a0ab" />
+                    <ArrowRight size={13} color="#6CC24A" />
                     <span>{item.label}</span>
                   </Link>
                 </li>
@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
               {FOOTER_QUICK_LINKS.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path}>
-                    <ArrowRight size={13} color="#00a0ab" />
+                    <ArrowRight size={13} color="#6CC24A" />
                     <span>{item.label}</span>
                   </Link>
                 </li>

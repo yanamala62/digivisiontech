@@ -82,7 +82,7 @@ export const ProductDetailPage: React.FC = () => {
                 <ul className="mx-bullet-list">
                   {usp.bullets.map((b) => (
                     <li key={b}>
-                      <ChevronRight size={17} color="#00a0ab" style={{ marginTop: 4, flexShrink: 0 }} />
+                      <ChevronRight size={17} color="#0A6BD6" style={{ marginTop: 4, flexShrink: 0 }} />
                       <span>{b}</span>
                     </li>
                   ))}

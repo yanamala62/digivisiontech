@@ -1,8 +1,8 @@
 .mx-footer {
-  background-color: var(--mx-footer-bg);
-  color: var(--mx-text);
+  background-color: var(--navy-dark);
+  color: #cbd5e1;
   padding: 52px 0 24px;
-  border-top: 1px solid #e2e5ea;
+  border-top: 1px solid #162642;
 }
 
 .mx-footer-grid {
@@ -15,7 +15,7 @@
   margin: 0 0 16px;
   font-size: 18px;
   font-weight: 700;
-  color: var(--mx-navy);
+  color: var(--mx-white);
 }
 
 .mx-footer-contact-row {
@@ -24,11 +24,11 @@
   gap: 10px;
   margin-bottom: 10px;
   font-size: 14.5px;
-  color: var(--mx-text);
+  color: #cbd5e1;
 }
 
 .mx-footer-contact-row:hover {
-  color: var(--mx-teal);
+  color: var(--green);
 }
 
 .mx-social-row {
@@ -69,11 +69,12 @@
   align-items: center;
   gap: 8px;
   font-size: 14.5px;
-  color: var(--mx-text);
+  color: var(--green);
 }
 
 .mx-footer-list a:hover {
-  color: var(--mx-teal);
+  color: #8ce06c;
+  text-decoration: underline;
 }
 
 .mx-newsletter-form {
@@ -88,20 +89,25 @@
   gap: 6px;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--mx-navy);
+  color: #e2e8f0;
 }
 
 .mx-req {
-  color: #dc2626;
+  color: #f87171;
   font-weight: 400;
 }
 
 .mx-nl-label input {
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #263b5e;
   border-radius: 6px;
-  background: var(--mx-white);
+  background: #13223b;
+  color: var(--mx-white);
   font-size: 14px;
+}
+
+.mx-nl-label input::placeholder {
+  color: #94a3b8;
 }
 
 .mx-nl-consent {
@@ -109,24 +115,24 @@
   align-items: flex-start;
   gap: 8px;
   font-size: 12.5px;
-  color: var(--mx-muted);
+  color: #cbd5e1;
 }
 
 .mx-teal-link {
-  color: var(--mx-teal);
+  color: var(--green);
   font-weight: 600;
 }
 
 .mx-nl-error {
   margin: 0;
   font-size: 12.5px;
-  color: #b91c1c;
+  color: #fca5a5;
 }
 
 .mx-nl-success {
   margin: 0;
   font-size: 12.5px;
-  color: #047857;
+  color: var(--green);
   font-weight: 600;
 }
 
@@ -138,8 +144,8 @@
 .mx-footer-badges {
   margin: 30px 0 20px;
   padding: 18px 0;
-  border-top: 1px solid #dcdfe4;
-  border-bottom: 1px solid #dcdfe4;
+  border-top: 1px solid #1e3150;
+  border-bottom: 1px solid #1e3150;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -201,7 +207,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 13.5px;
-  color: var(--mx-muted);
+  color: #94a3b8;
 }
 
 .mx-footer-bottom p {
@@ -217,8 +223,13 @@
   gap: 16px;
 }
 
+.mx-legal-links a {
+  color: var(--green);
+}
+
 .mx-legal-links a:hover {
-  color: var(--mx-teal);
+  color: #8ce06c;
+  text-decoration: underline;
 }
 
 @media (max-width: 960px) {

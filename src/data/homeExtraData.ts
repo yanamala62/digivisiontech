@@ -25,14 +25,14 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-3',
-    title: 'Digivision Technologies COSEC',
-    highlight: 'Smart Access & Workforce Management',
+    title: 'Brand Identity',
+    highlight: 'Has Evolved',
     subtitle:
-      'Touchless Face Recognition, Mobile BLE, Cloud VYOM, and On-Premise CENTRA scaling up to 65,000 doors and 1,000,000 users.',
-    ctaLabel: 'View COSEC ARGO FACE',
-    ctaPath: '/product/cosec-argo-face-door-controllers/',
+      'Built on purposeful innovation and engineering excellence, our evolved Digivision Technologies identity reflects who we are today and the future we are shaping.',
+    ctaLabel: 'About Digivision Technologies',
+    ctaPath: '/about-us/about-digivision/',
     theme: 'slate',
-    badge: 'Access Control | Time-Attendance',
+    badge: 'Digivision Technologies',
   },
   {
     id: 'slide-4',

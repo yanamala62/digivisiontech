@@ -40,7 +40,7 @@ export const SearchModal: React.FC = () => {
           </button>
         </div>
         <div className="mx-search-input-wrap">
-          <Search size={18} color="#00a0ab" />
+          <Search size={18} color="#0A6BD6" />
           <input
             type="search"
             autoFocus
@@ -61,7 +61,7 @@ export const SearchModal: React.FC = () => {
                   <strong>{item.title}</strong>
                   <p>{item.subtitle}</p>
                 </div>
-                <ArrowRight size={16} color="#00a0ab" />
+                <ArrowRight size={16} color="#0A6BD6" />
               </button>
             ))
           )}

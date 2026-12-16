@@ -38,7 +38,19 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     expect(brokenImages).toEqual([]);
 
     const footerBg = await page.getByTestId('site-footer').evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(footerBg).toBe('rgb(242, 242, 242)');
+    expect(footerBg).toBe('rgb(10, 20, 36)');
+
+    const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
+    expect(bodyColor).toBe('rgb(27, 42, 65)');
+
+    const navQuoteBg = await page.getByTestId('nav-quick-inquiry').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(navQuoteBg).toBe('rgb(108, 194, 74)');
+
+    const viewAllBg = await page.getByTestId('view-all-products-btn').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(viewAllBg).toBe('rgb(10, 107, 214)');
+
+    const cookieBtnBg = await page.getByTestId('cookie-allow-btn').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(cookieBtnBg).toBe('rgb(10, 107, 214)');
 
     const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(bodyFont.toLowerCase()).toContain('open sans');
@@ -61,6 +73,20 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
 
     await page.getByRole('button', { name: 'Next hero slide' }).click();
     await expect(page.getByTestId('hero-section').locator('img')).toHaveAttribute('alt', /Make in India/i);
+
+    // Verify all 4 hero slides render at the exact same image height
+    const heroHeights: number[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      await page.getByRole('button', { name: `Go to slide ${i + 1}` }).click();
+      const box = await page.getByTestId('hero-section').locator('img').boundingBox();
+      heroHeights.push(Math.round(box?.height || 0));
+    }
+    expect(new Set(heroHeights).size).toBe(1);
+
+    // Verify hero auto-rotation advances off slide 1 when not hovered
+    await page.getByRole('button', { name: 'Go to slide 1' }).click();
+    await page.mouse.move(0, 0);
+    await expect(page.getByRole('button', { name: 'Go to slide 2' })).toHaveClass(/is-active/, { timeout: 7000 });
 
     await page.getByTestId('solution-tab-access-control').click();
     await expect(page.getByTestId('solution-tab-access-control')).toHaveAttribute('aria-selected', 'true');

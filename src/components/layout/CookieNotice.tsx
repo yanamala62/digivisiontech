@@ -23,7 +23,7 @@ export const CookieNotice: React.FC = () => {
         <div className="mx-cookie-actions">
           <button
             type="button"
-            className="mx-btn-primary mx-cookie-btn"
+            className="mx-btn-blue mx-cookie-btn"
             onClick={() => dispatch(setCookieStatus('accepted'))}
             data-testid="cookie-allow-btn"
           >

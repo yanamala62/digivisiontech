@@ -224,7 +224,7 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
   },
   {
     id: 'quick-inquiry',
-    label: 'QuickInquiry',
+    label: 'Get a Quote',
     action: 'quick-inquiry',
   },
 ];

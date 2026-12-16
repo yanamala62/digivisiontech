@@ -101,7 +101,7 @@ export const QuickInquiryModal: React.FC = () => {
 
         {lastInquiryId ? (
           <div className="mx-modal-success" data-testid="inquiry-success">
-            <CheckCircle2 size={46} color="#00a0ab" />
+            <CheckCircle2 size={46} color="#6CC24A" />
             <h4>Inquiry Submitted Successfully</h4>
             <p>
               Reference ID: <strong>{lastInquiryId}</strong>. Our Digivision Technologies solution specialist will contact you shortly.

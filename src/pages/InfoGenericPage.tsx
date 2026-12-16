@@ -59,7 +59,7 @@ export const InfoGenericPage: React.FC = () => {
                     <ul className="mx-bullet-list">
                       {sec.bullets.map((b) => (
                         <li key={b}>
-                          <CheckCircle2 size={18} color="#00a0ab" style={{ marginTop: 3, flexShrink: 0 }} />
+                          <CheckCircle2 size={18} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
                           <span>{b}</span>
                         </li>
                       ))}

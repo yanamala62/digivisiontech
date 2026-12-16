@@ -48,15 +48,15 @@ export const ContactPage: React.FC = () => {
           <div className="mx-contact-info-card">
             <h2>Headquarters &amp; Helpline</h2>
             <p className="mx-footer-contact-row">
-              <MapPin size={18} color="#00a0ab" />
+              <MapPin size={18} color="#0A6BD6" />
               <span>394-GIDC, Makarpura, Vadodara - 390010, Gujarat, India</span>
             </p>
             <p className="mx-footer-contact-row">
-              <Mail size={18} color="#00a0ab" />
+              <Mail size={18} color="#0A6BD6" />
               <span>inquiry@digivisiontech.com</span>
             </p>
             <p className="mx-footer-contact-row">
-              <Phone size={18} color="#00a0ab" />
+              <Phone size={18} color="#0A6BD6" />
               <span>1800-258-7747 (Ext. 1)</span>
             </p>
             <hr style={{ border: 0, borderTop: '1px solid #e5e7eb', margin: '18px 0' }} />
@@ -67,7 +67,7 @@ export const ContactPage: React.FC = () => {
           <div className="mx-contact-form-card">
             {lastContactId ? (
               <div className="mx-modal-success" data-testid="contact-success">
-                <CheckCircle2 size={44} color="#00a0ab" />
+                <CheckCircle2 size={44} color="#6CC24A" />
                 <h4>Message Received</h4>
                 <p>Ticket ID: <strong>{lastContactId}</strong>. Our regional manager will reply shortly.</p>
                 <button type="button" className="mx-btn-outline" onClick={() => dispatch(resetContactStatus())}>
