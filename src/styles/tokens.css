@@ -104,8 +104,13 @@ textarea {
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.mx-btn-primary:hover {
+.mx-btn-primary:hover:not(:disabled) {
   background-color: #5bb03b;
+}
+
+.mx-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .mx-btn-blue {

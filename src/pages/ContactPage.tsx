@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { resetContactStatus, submitContactForm } from '../store/slices/formsSlice';
+import { sendFormEmail } from '../utils/sendFormEmail';
 import './DetailPages.css';
 
 export const ContactPage: React.FC = () => {
@@ -16,15 +17,50 @@ export const ContactPage: React.FC = () => {
   const [domain, setDomain] = useState('Access Control & Time-Attendance');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError('Name, Email, and Phone are required.');
       return;
     }
     setError('');
-    dispatch(submitContactForm({ name, email, phone, company, domain, message }));
+    setSubmitting(true);
+    try {
+      await sendFormEmail({
+        subject: `New Website Inquiry (${domain}) - ${name.trim()}`,
+        replyTo: email.trim(),
+        fields: {
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          company: company.trim() || 'Not provided',
+          domain,
+          message: message.trim() || 'No additional requirements specified',
+        },
+      });
+      dispatch(
+        submitContactForm({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          company: company.trim(),
+          domain,
+          message: message.trim(),
+        }),
+      );
+      setName('');
+      setEmail('');
+      setPhone('');
+      setCompany('');
+      setMessage('');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to send inquiry right now.';
+      setError(`${msg} You can also email us directly at digivisiontech786@gmail.com.`);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -118,8 +154,13 @@ export const ContactPage: React.FC = () => {
                   <textarea rows={4} value={message} onChange={(e) => setMessage(e.target.value)} />
                 </label>
                 <div className="mx-modal-actions">
-                  <button type="submit" className="mx-btn-primary" data-testid="contact-submit-btn">
-                    Submit Message
+                  <button
+                    type="submit"
+                    className="mx-btn-primary"
+                    disabled={submitting}
+                    data-testid="contact-submit-btn"
+                  >
+                    {submitting ? 'Sending...' : 'Submit Message'}
                   </button>
                 </div>
               </form>

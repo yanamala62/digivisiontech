@@ -173,17 +173,27 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page.locator('.mx-legal-links a')).toHaveCount(0);
     await expect(page.locator('.mx-legal-links span')).toHaveCount(5);
     await expect(page.locator('.mx-footer-badges')).toHaveCount(0);
-    await expect(page.getByTestId('testimonials-section').getByAltText('CP Plus')).toBeVisible();
-    await expect(page.getByTestId('testimonials-section').getByAltText('Hikvision')).toBeVisible();
+    await expect(page.getByTestId('testimonials-section').locator('.mx-logo-pill img')).toHaveCount(6);
 
     await expect(page.getByTestId('cookie-notice')).toBeVisible();
     await page.getByTestId('cookie-allow-btn').click();
     await expect(page.getByTestId('cookie-notice')).toBeHidden();
 
+    const sentPayloads: string[] = [];
+    await page.route(/formspree\.io\/f\/|api\.web3forms\.com\/submit/, async (route) => {
+      sentPayloads.push(route.request().postData() || '');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, success: true, message: 'The form was submitted successfully.' }),
+      });
+    });
+
     await page.getByTestId('newsletter-email-input').fill('alerts@digivisiontech.com');
     await page.getByTestId('newsletter-consent-checkbox').check();
     await page.getByTestId('newsletter-submit-btn').click();
     await expect(page.getByTestId('newsletter-success')).toContainText('alerts@digivisiontech.com');
+    expect(sentPayloads[0]).toContain('alerts@digivisiontech.com');
 
     await page.getByTestId('site-header').getByRole('link', { name: 'Contact Us' }).click();
     await expect(page).toHaveURL(/\/contact-us\//);
@@ -197,6 +207,9 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await contactPage.locator('input[type="tel"]').fill('9988776655');
     await page.getByTestId('contact-submit-btn').click();
     await expect(page.getByTestId('contact-success')).toContainText('CNT-');
+    expect(sentPayloads[1]).toContain('Anita Patel');
+    expect(sentPayloads[1]).toContain('anita@example.com');
+    expect(sentPayloads[1]).toContain('9988776655');
   });
 
   test('verifies responsive mobile layout with drawer menu and zero horizontal overflow', async ({ page }) => {

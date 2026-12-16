@@ -5,6 +5,7 @@ import { FOOTER_DOMAINS, FOOTER_LEGAL_LINKS, FOOTER_QUICK_LINKS } from '../../da
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { subscribeNewsletter } from '../../store/slices/formsSlice';
 import { ORIGINAL_BRAND } from '../../utils/illustrationUri';
+import { sendFormEmail } from '../../utils/sendFormEmail';
 import './Footer.css';
 
 export const Footer: React.FC = () => {
@@ -13,8 +14,9 @@ export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !email.includes('@')) {
       setError('Please enter a valid email address.');
@@ -25,8 +27,24 @@ export const Footer: React.FC = () => {
       return;
     }
     setError('');
-    dispatch(subscribeNewsletter(email));
-    setEmail('');
+    setSubmitting(true);
+    try {
+      await sendFormEmail({
+        subject: `New Newsletter Subscriber - ${email.trim()}`,
+        replyTo: email.trim(),
+        fields: {
+          subscriberEmail: email.trim(),
+          source: 'Footer Newsletter',
+        },
+      });
+      dispatch(subscribeNewsletter(email));
+      setEmail('');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Subscription failed.';
+      setError(msg);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -110,8 +128,13 @@ export const Footer: React.FC = () => {
                   {newsletterMessage}
                 </p>
               )}
-              <button type="submit" className="mx-btn-primary mx-nl-btn" data-testid="newsletter-submit-btn">
-                Subscribe
+              <button
+                type="submit"
+                className="mx-btn-primary mx-nl-btn"
+                disabled={submitting}
+                data-testid="newsletter-submit-btn"
+              >
+                {submitting ? 'Subscribing...' : 'Subscribe'}
               </button>
             </form>
           </div>
