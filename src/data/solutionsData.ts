@@ -21,7 +21,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Automated Entry, Exit & Bay Occupancy Monitoring',
     iconKey: 'parking',
     summary:
-      'Matrix Parking Management Solution combines ANPR cameras, boom barriers, and centralized SATATYA VMS analytics to automate vehicle verification, eliminate congestion at gates, and maintain auditable entry/exit logs.',
+      'Digivision Technologies Parking Management Solution combines ANPR cameras, boom barriers, and centralized SATATYA VMS analytics to automate vehicle verification, eliminate congestion at gates, and maintain auditable entry/exit logs.',
     extraParagraph:
       'Administrators gain real-time occupancy dashboards, instant VIP/whitelist gate opening, and seamless integration with COSEC Access Control credentials.',
     offerings: [
@@ -50,7 +50,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Tamper-Proof Weight Stamp & Video Evidence',
     iconKey: 'weighbridge',
     summary:
-      'Matrix Weighbridge Monitoring links industrial weight indicators directly with IP cameras and NVR channels to overlay exact weight, vehicle number, and timestamp directly onto recorded footage.',
+      'Digivision Technologies Weighbridge Monitoring links industrial weight indicators directly with IP cameras and NVR channels to overlay exact weight, vehicle number, and timestamp directly onto recorded footage.',
     extraParagraph:
       'Prevent pilferage and billing discrepancies across mines, cement plants, logistics hubs, and manufacturing gates with automated snapshot audit trails.',
     offerings: [
@@ -79,7 +79,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Proactive Intrusion Detection for Critical Boundaries',
     iconKey: 'perimeter',
     summary:
-      'Matrix Perimeter Security protects expansive industrial campuses, substations, and defense facilities using intelligent tripwire, intrusion, and loitering analytics paired with automated hooter and lighting triggers.',
+      'Digivision Technologies Perimeter Security protects expansive industrial campuses, substations, and defense facilities using intelligent tripwire, intrusion, and loitering analytics paired with automated hooter and lighting triggers.',
     extraParagraph:
       'Reduce false alarms caused by weather or animals while empowering guard posts with instant event popups and PTZ auto-tracking.',
     offerings: [
@@ -108,7 +108,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Unified Video & Door Event Verification',
     iconKey: 'integration',
     summary:
-      'Link Matrix Video Surveillance with COSEC Access Control to pair every door punch, forced-entry alert, or tailgating event with synchronized video playback.',
+      'Link Digivision Technologies Video Surveillance with COSEC Access Control to pair every door punch, forced-entry alert, or tailgating event with synchronized video playback.',
     extraParagraph:
       'Operators verify cardholder identity visually from one unified screen and trigger remote door overrides during emergencies.',
     offerings: [
@@ -137,7 +137,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'High-Accuracy License Plate Capture & Watchlists',
     iconKey: 'anpr',
     summary:
-      'Matrix ANPR automatically captures, parses, and indexes vehicle number plates in real time across highways, toll plazas, campuses, and corporate gates.',
+      'Digivision Technologies ANPR automatically captures, parses, and indexes vehicle number plates in real time across highways, toll plazas, campuses, and corporate gates.',
     extraParagraph:
       'Search historical vehicle movements in seconds and trigger instant blacklist or VIP notifications via SMS, email, and VMS alerts.',
     offerings: [
@@ -168,7 +168,7 @@ const SEEDS: SolutionSeed[] = [
     summary:
       'Monitor thousands of IP cameras and distributed NVRs across branches, warehouses, and retail stores from one resilient, failover-ready centralized VMS.',
     extraParagraph:
-      'Built on adaptive streaming and role-based access control, Matrix SAMAS optimizes WAN bandwidth while guaranteeing zero video loss.',
+      'Built on adaptive streaming and role-based access control, Digivision Technologies SAMAS optimizes WAN bandwidth while guaranteeing zero video loss.',
     offerings: [
       {
         title: 'Multi-Site Federation & N+1 Failover',
@@ -197,9 +197,9 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'for Enterprises',
     iconKey: 'access',
     summary:
-      'Available as an on-premise as well as an on-cloud solution, Matrix offers an adaptive, modular, and scalable Access Control solution designed to meet the access control needs of organizations of any size, location, layout, and operating hours. With features like Anti-Passback, 2-Person rule, First-In User, Blocked Users, Door Auto Re-lock, Guard Tour, Man-Trap, and Smart Card-based Identification, Matrix Access Control Solution ensures foolproof security for physical assets and personnel safety.',
+      'Available as an on-premise as well as an on-cloud solution, Digivision Technologies offers an adaptive, modular, and scalable Access Control solution designed to meet the access control needs of organizations of any size, location, layout, and operating hours. With features like Anti-Passback, 2-Person rule, First-In User, Blocked Users, Door Auto Re-lock, Guard Tour, Man-Trap, and Smart Card-based Identification, Digivision Technologies Access Control Solution ensures foolproof security for physical assets and personnel safety.',
     extraParagraph:
-      'Matrix’s comprehensive access control solution combines flexible software and durable hardware, ensuring flawless authentication and authorization across up to 65,000 devices and 1,000,000 users.',
+      'Digivision Technologies’ comprehensive access control solution combines flexible software and durable hardware, ensuring flawless authentication and authorization across up to 65,000 devices and 1,000,000 users.',
     offerings: [
       {
         title: 'User, Zone, and Time-based Access Control',
@@ -388,7 +388,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Automated Workforce Tracking & Payroll Integration',
     iconKey: 'attendance',
     summary:
-      'Matrix COSEC Time-Attendance automates shift scheduling, overtime calculation, leave workflows, and biometric attendance capture across distributed branches.',
+      'Digivision Technologies COSEC Time-Attendance automates shift scheduling, overtime calculation, leave workflows, and biometric attendance capture across distributed branches.',
     extraParagraph:
       'Eliminate manual timesheet errors and export clean attendance data directly to SAP, Tally, PeopleSoft, and custom HRMS/payroll platforms.',
     offerings: [
@@ -593,7 +593,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Seamless Legacy PSTN, PRI & FXS/FXO to VoIP Bridging',
     iconKey: 'gateway',
     summary:
-      'Matrix SETU Fixed Media Gateways connect legacy analog trunks, phones, and PRI lines to modern IP-PBXs and SIP trunks without replacing existing cabling.',
+      'Digivision Technologies SETU Fixed Media Gateways connect legacy analog trunks, phones, and PRI lines to modern IP-PBXs and SIP trunks without replacing existing cabling.',
     extraParagraph:
       'Designed for high voice clarity, least-cost routing, and survivability across corporate offices and service providers.',
     offerings: [
@@ -610,7 +610,7 @@ const SEEDS: SolutionSeed[] = [
     ],
     diagramNodes: [
       { id: 'n1', label: 'PSTN / PRI / Analog', sublabel: 'Legacy Trunks & Phones', layer: 'edge' },
-      { id: 'n2', label: 'Matrix SETU Gateway', sublabel: 'SIP <-> TDM Media Bridge', layer: 'controller' },
+      { id: 'n2', label: 'Digivision SETU Gateway', sublabel: 'SIP <-> TDM Media Bridge', layer: 'controller' },
       { id: 'n3', label: 'IP-PBX / SIP Trunk', sublabel: 'Core Call Routing', layer: 'server' },
       { id: 'n4', label: 'Enterprise Endpoints', sublabel: 'IP Phones & Softphones', layer: 'client' },
     ],
@@ -622,7 +622,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Blend Analog, TDM, GSM & IP Telephony in One System',
     iconKey: 'hybrid',
     summary:
-      'Matrix ETERNITY Hybrid IP-PBX platforms let organizations transition to IP telephony at their own pace while preserving existing analog and digital desk phones.',
+      'Digivision Technologies ETERNITY Hybrid IP-PBX platforms let organizations transition to IP telephony at their own pace while preserving existing analog and digital desk phones.',
     extraParagraph:
       'Unified dial plans, voicemail-to-email, and mobile softphone extensions run concurrently on a single modular chassis.',
     offerings: [
@@ -738,7 +738,7 @@ const SEEDS: SolutionSeed[] = [
     subtitle: 'Take Your Office Extension Anywhere with VARTA',
     iconKey: 'mobility',
     summary:
-      'Matrix Enterprise Mobility turns smartphones and laptops into full-featured office extensions over Wi-Fi and 4G/5G networks.',
+      'Digivision Technologies Enterprise Mobility turns smartphones and laptops into full-featured office extensions over Wi-Fi and 4G/5G networks.',
     extraParagraph:
       'Remote employees make and receive business calls displaying the corporate caller ID while keeping personal numbers private.',
     offerings: [

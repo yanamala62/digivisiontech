@@ -1,5 +1,5 @@
 export const ORIGINAL_BRAND = {
-  logo: '/wp-content/uploads/2023/06/Matrix-ComSec_Logo.png',
+  logo: '/assets/digivision-logo.png',
   quoteIcon: '/wp-content/uploads/2023/07/quote-icon.svg',
   manufacturingCenter: '/wp-content/uploads/2023/10/Manufacturing-Center-1.webp',
   playIcon: '/wp-content/uploads/2023/07/play-icon.png',
@@ -15,10 +15,10 @@ export const ORIGINAL_BRAND = {
 };
 
 export const HERO_BANNER_IMAGES: Record<string, string> = {
-  'slide-1': '/wp-content/uploads/2025/06/Empowering-End-to-End-1536x560.webp',
-  'slide-2': '/wp-content/uploads/2025/06/Make-in-India.webp',
-  'slide-3': '/wp-content/uploads/2026/09/Web-Banner-New-Brand-1536x561.webp',
-  'slide-4': '/wp-content/uploads/2025/03/STQC-ER-1536x560.webp',
+  'slide-1': '/assets/hero-slide-1.jpg',
+  'slide-2': '/assets/hero-slide-2.webp',
+  'slide-3': '/assets/digivision-brand-banner.jpg',
+  'slide-4': '/assets/hero-slide-4.webp',
 };
 
 const EXACT_SLUG_IMAGES: Record<string, string> = {
@@ -148,15 +148,15 @@ export const INDUSTRY_ICON_IMAGES: Record<string, string> = {
 };
 
 export const CASE_STUDY_IMAGES: Record<string, string> = {
-  'prominent-ielts-exam-institute-enhances-trust-in-matrix-comsec':
+  'prominent-ielts-exam-institute-enhances-trust-in-digivision-technologies':
     '/wp-content/uploads/2025/01/prominent-ielts-exam-institute.webp',
-  'matrix-video-surveillance-earns-the-trust-of-the-department-that-is-responsible-for-securing-the-nation':
+  'digivision-video-surveillance-earns-the-trust-of-the-department-that-is-responsible-for-securing-the-nation':
     '/wp-content/uploads/2023/08/The-Public-Security-Department-Thumbnail_img.png',
   'security-video-surveillance-for-prison-department-case-study':
     '/wp-content/uploads/2024/10/Matrix-security-video-surveillance.webp',
   'surveillance-camera-system-for-diamond-marketplace':
     '/wp-content/uploads/2025/07/global-diamond-marketplace-image.webp',
-  'indias-largest-eyewear-chain-secures-1500-retail-outlets-with-matrix-ip-cameras-and-nvrs':
+  'indias-largest-eyewear-chain-secures-1500-retail-outlets-with-digivision-ip-cameras-and-nvrs':
     '/wp-content/uploads/2025/01/Lenskart-Case-Study-resize.webp',
   'enterprise-vms-for-pharmaceutical-case-study':
     '/wp-content/uploads/2023/09/Leading-Pharmaceutical-CS-Banner.webp',
@@ -167,20 +167,15 @@ export function getCaseStudyImage(slug: string): string {
 }
 
 export const CLIENT_LOGO_IMAGES: Record<string, string> = {
-  ISRO: '/wp-content/uploads/2023/07/ISRO.webp',
-  'Jigme Dorji National Hospital': '/wp-content/uploads/2023/07/Jigme_Dorji_Wangchuk_National_Referral_Hospital.webp',
-  'National Bank of Umm Al Qaiwain': '/wp-content/uploads/2023/07/NBQ.webp',
-  'Saint-Gobain': '/wp-content/uploads/2023/07/SAINT-GOBAIN.webp',
-  'Schneider Electric': '/wp-content/uploads/2023/07/Schneider_Electric.webp',
-  'Shapoorji Pallonji': '/wp-content/uploads/2023/07/Shapoorji-Pallonji.webp',
-  'Tata Steel': '/wp-content/uploads/2023/07/TATA-Steel.webp',
-  TISS: '/wp-content/uploads/2023/07/TISS.webp',
-  'Adani Enterprises': '/wp-content/uploads/2023/07/Adani_Enterprises.webp',
-  'Coca-Cola': '/wp-content/uploads/2023/07/Coca-Cola.webp',
-  'GAIL India': '/wp-content/uploads/2023/07/GAIL.webp',
-  Godrej: '/wp-content/uploads/2023/07/Godrej.webp',
-  HP: '/wp-content/uploads/2023/07/HP.webp',
-  'ICICI Bank': '/wp-content/uploads/2023/07/ICICI-Bank.webp',
+  'CP Plus': '/assets/brands/cpplus.png',
+  Hikvision: '/assets/brands/hikvision.svg',
+  Prama: '/assets/brands/prama.png',
+  Matrix: '/assets/brands/matrix.png',
+  Honeywell: '/assets/brands/honeywell.svg',
+  UniFi: '/assets/brands/unifi.svg',
+  'TP-Link': '/assets/brands/tplink.svg',
+  'D-Link': '/assets/brands/dlink.svg',
+  CommScope: '/assets/brands/commscope.png',
 };
 
 export const STATS_ICON_IMAGES: Record<string, string> = {

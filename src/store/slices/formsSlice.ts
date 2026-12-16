@@ -57,7 +57,7 @@ const formsSlice = createSlice({
       if (!exists) {
         state.newsletterSubscribers.push({ email, subscribedAt: new Date().toISOString() });
       }
-      state.newsletterMessage = `Thank you for subscribing (${email}) to Matrix Comsec updates.`;
+      state.newsletterMessage = `Thank you for subscribing (${email}) to Digivision Technologies updates.`;
     },
     clearNewsletterMessage(state) {
       state.newsletterMessage = null;

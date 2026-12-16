@@ -1,14 +1,12 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg } from '../components/common/MatrixIllustrations';
 import './DetailPages.css';
 
 export const IndustryDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const dispatch = useAppDispatch();
   const { industries, solutions } = useAppSelector((s) => s.catalog);
   const industry = industries.find((i) => i.slug === slug) || industries[0];
 
@@ -24,15 +22,11 @@ export const IndustryDetailPage: React.FC = () => {
               <span>»</span>
               <span>{industry.title}</span>
             </nav>
-            <h1>Matrix Solutions for {industry.title}</h1>
+            <h1>Digivision Technologies Solutions for {industry.title}</h1>
             <p className="mx-detail-sub">{industry.summary}</p>
-            <button
-              type="button"
-              className="mx-btn-primary"
-              onClick={() => dispatch(openQuickInquiry(`Industry Inquiry: ${industry.title}`))}
-            >
-              Request Industry Consultation
-            </button>
+            <Link to="/contact-us/" className="mx-btn-primary">
+              Contact Us
+            </Link>
           </div>
           <div className="mx-offering-visual">
             <CardIllustrationSvg variant="central" label={industry.title} />
@@ -46,7 +40,7 @@ export const IndustryDetailPage: React.FC = () => {
           <ul className="mx-bullet-list">
             {industry.challenges.map((ch) => (
               <li key={ch}>
-                <CheckCircle2 size={18} color="#00a0ab" style={{ marginTop: 3, flexShrink: 0 }} />
+                <CheckCircle2 size={18} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
                 <span>{ch}</span>
               </li>
             ))}
@@ -65,7 +59,7 @@ export const IndustryDetailPage: React.FC = () => {
             {industry.recommendedSolutions.map((rec) => (
               <Link key={rec.path} to={rec.path} className="mx-feature-box">
                 <h3>{rec.title}</h3>
-                <p>Recommended Matrix deployment module for {industry.title}.</p>
+                <p>Recommended Digivision Technologies deployment module for {industry.title}.</p>
                 <span className="mx-read-more" style={{ marginTop: 10 }}>
                   Explore <ArrowRight size={14} />
                 </span>

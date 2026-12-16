@@ -85,7 +85,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               <p>{cs.challenge}</p>
             </div>
             <div className="mx-feature-box">
-              <h3>Matrix Solution</h3>
+              <h3>Digivision Technologies Solution</h3>
               <p>{cs.solution}</p>
             </div>
             <div className="mx-feature-box">
@@ -93,7 +93,7 @@ export const CaseStudyDetailPage: React.FC = () => {
               <ul className="mx-bullet-list">
                 {cs.impact.map((item) => (
                   <li key={item}>
-                    <CheckCircle2 size={16} color="#00a0ab" style={{ marginTop: 3, flexShrink: 0 }} />
+                    <CheckCircle2 size={16} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
                     <span>{item}</span>
                   </li>
                 ))}

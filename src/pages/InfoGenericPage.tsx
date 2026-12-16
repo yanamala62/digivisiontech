@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { useAppSelector } from '../store/hooks';
 import './DetailPages.css';
 
 function prettifyPath(pathname: string): string {
@@ -15,7 +14,6 @@ function prettifyPath(pathname: string): string {
 
 export const InfoGenericPage: React.FC = () => {
   const location = useLocation();
-  const dispatch = useAppDispatch();
   const infoPages = useAppSelector((s) => s.catalog.infoPages);
   const normalized = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
   const page = infoPages[normalized];
@@ -23,7 +21,7 @@ export const InfoGenericPage: React.FC = () => {
   const title = page ? page.title : prettifyPath(location.pathname);
   const subtitle = page
     ? page.subtitle
-    : 'Matrix Comsec Enterprise Documentation, Resources & Corporate Information';
+    : 'Digivision Technologies Enterprise Documentation, Resources & Corporate Information';
   const breadcrumb = page ? page.breadcrumb : `Resources » ${title}`;
 
   return (
@@ -37,13 +35,9 @@ export const InfoGenericPage: React.FC = () => {
           </nav>
           <h1>{title}</h1>
           <p className="mx-detail-sub">{subtitle}</p>
-          <button
-            type="button"
-            className="mx-btn-primary"
-            onClick={() => dispatch(openQuickInquiry(`Inquiry: ${title}`))}
-          >
-            Request Information
-          </button>
+          <Link to="/contact-us/" className="mx-btn-primary">
+            Contact Us
+          </Link>
         </div>
       </section>
 
@@ -59,7 +53,7 @@ export const InfoGenericPage: React.FC = () => {
                     <ul className="mx-bullet-list">
                       {sec.bullets.map((b) => (
                         <li key={b}>
-                          <CheckCircle2 size={18} color="#00a0ab" style={{ marginTop: 3, flexShrink: 0 }} />
+                          <CheckCircle2 size={18} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -82,11 +76,16 @@ export const InfoGenericPage: React.FC = () => {
           ) : (
             <div className="mx-features-grid">
               <div className="mx-feature-box">
-                <h3>Product Brochures &amp; Datasheets</h3>
-                <p>Complete specifications across COSEC, SATATYA, and ETERNITY product lines.</p>
-                <Link to="/product/cosec-argo-face-door-controllers/" className="mx-read-more">
-                  View COSEC ARGO FACE
-                </Link>
+                <h3>Digivision Technologies Product Catalogue</h3>
+                <p>Download the complete Digivision Technologies product catalogue PDF across COSEC, SATATYA, and ETERNITY lines.</p>
+                <a
+                  href="/Digivision_Technologies_Catalog.pdf"
+                  download="Digivision_Technologies_Catalog.pdf"
+                  className="mx-read-more"
+                  data-testid="resources-download-catalogue"
+                >
+                  Download Catalogue (PDF)
+                </a>
               </div>
               <div className="mx-feature-box">
                 <h3>Solution Architectures</h3>
@@ -97,7 +96,7 @@ export const InfoGenericPage: React.FC = () => {
               </div>
               <div className="mx-feature-box">
                 <h3>Need Assistance?</h3>
-                <p>Connect with Matrix technical experts or request a live product walkthrough.</p>
+                <p>Connect with Digivision Technologies technical experts or request a live product walkthrough.</p>
                 <Link to="/contact-us/" className="mx-read-more">
                   Contact Support
                 </Link>

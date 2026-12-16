@@ -46,7 +46,7 @@
   gap: 4px;
   background: transparent;
   border: none;
-  color: var(--mx-black);
+  color: var(--navy);
   font-size: 14.5px;
   font-weight: 700;
   padding: 10px 9px;
@@ -56,13 +56,14 @@
 }
 
 .mx-nav-link:hover,
+.mx-nav-link.is-active,
 .mx-nav-item.is-open .mx-nav-link {
-  color: var(--mx-teal);
+  color: var(--blue);
 }
 
 .mx-nav-quick-btn {
-  background-color: var(--mx-teal);
-  color: var(--mx-white);
+  background-color: var(--green);
+  color: var(--navy);
   border: none;
   border-radius: 6px;
   padding: 8px 14px;
@@ -74,7 +75,7 @@
 }
 
 .mx-nav-quick-btn:hover {
-  background-color: var(--mx-teal-dark);
+  background-color: #5bb03b;
 }
 
 .mx-search-icon-btn {
@@ -279,8 +280,8 @@
 
 .mx-mobile-quick-btn {
   margin-top: 8px;
-  background: var(--mx-teal);
-  color: var(--mx-white);
+  background: var(--green);
+  color: var(--navy);
   border: none;
   border-radius: 6px;
   padding: 12px;

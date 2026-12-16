@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" id="Education" viewBox="0 0 70 70">
   <defs>
-    <style>.cls-1{fill:#6d6e71;}.cls-2{fill:#00a1ad;}.cls-3{fill:#fff;}</style>
+    <style>.cls-1{fill:#6d6e71;}.cls-2{fill:#0A6BD6;}.cls-3{fill:#fff;}</style>
   </defs>
   <path class="cls-1" d="M49.19,45H9.9a.27.27,0,0,1-.27-.27V19a.28.28,0,0,1,.27-.28H49.19a.29.29,0,0,1,.28.28V44.77A.28.28,0,0,1,49.19,45Zm-39-.55H48.91V19.31H10.18Z"></path>
   <rect class="cls-2" x="43.95" y="19.04" width="5.24" height="25.73"></rect>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { resetContactStatus, submitContactForm } from '../store/slices/formsSlice';
+import { sendFormEmail } from '../utils/sendFormEmail';
 import './DetailPages.css';
 
 export const ContactPage: React.FC = () => {
@@ -16,15 +17,50 @@ export const ContactPage: React.FC = () => {
   const [domain, setDomain] = useState('Access Control & Time-Attendance');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError('Name, Email, and Phone are required.');
       return;
     }
     setError('');
-    dispatch(submitContactForm({ name, email, phone, company, domain, message }));
+    setSubmitting(true);
+    try {
+      await sendFormEmail({
+        subject: `New Website Inquiry (${domain}) - ${name.trim()}`,
+        replyTo: email.trim(),
+        fields: {
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          company: company.trim() || 'Not provided',
+          domain,
+          message: message.trim() || 'No additional requirements specified',
+        },
+      });
+      dispatch(
+        submitContactForm({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          company: company.trim(),
+          domain,
+          message: message.trim(),
+        }),
+      );
+      setName('');
+      setEmail('');
+      setPhone('');
+      setCompany('');
+      setMessage('');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to send inquiry right now.';
+      setError(`${msg} You can also email us directly at digivisiontech786@gmail.com.`);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -36,7 +72,7 @@ export const ContactPage: React.FC = () => {
             <span>»</span>
             <span>Contact Us</span>
           </nav>
-          <h1>Contact Matrix Comsec</h1>
+          <h1>Contact Digivision Technologies</h1>
           <p className="mx-detail-sub">
             Connect with our sales engineers, regional offices, and 24x7 support team.
           </p>
@@ -46,28 +82,36 @@ export const ContactPage: React.FC = () => {
       <section className="mx-detail-section">
         <div className="mx-container mx-contact-grid">
           <div className="mx-contact-info-card">
-            <h2>Headquarters &amp; Helpline</h2>
+            <h2>Offices &amp; Contact</h2>
             <p className="mx-footer-contact-row">
-              <MapPin size={18} color="#00a0ab" />
-              <span>394-GIDC, Makarpura, Vadodara - 390010, Gujarat, India</span>
+              <MapPin size={18} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
+              <span>
+                <strong>Telangana:</strong> IG B-90, As Rao Nagar, Hyderabad, State: 36, Telangana
+              </span>
             </p>
             <p className="mx-footer-contact-row">
-              <Mail size={18} color="#00a0ab" />
-              <span>Inquiry@MatrixComSec.com</span>
+              <MapPin size={18} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
+              <span>
+                <strong>Andhra Pradesh:</strong> 1-41, Podalada, Razole Mandal, East Godavari - 533249, Andhra Pradesh
+              </span>
             </p>
-            <p className="mx-footer-contact-row">
-              <Phone size={18} color="#00a0ab" />
-              <span>1800-258-7747 (Ext. 1)</span>
-            </p>
+            <a href="mailto:digivisiontech786@gmail.com" className="mx-footer-contact-row">
+              <Mail size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />
+              <span>digivisiontech786@gmail.com</span>
+            </a>
+            <a href="tel:+919494994834" className="mx-footer-contact-row">
+              <Phone size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />
+              <span>+91 94949 94834</span>
+            </a>
             <hr style={{ border: 0, borderTop: '1px solid #e5e7eb', margin: '18px 0' }} />
-            <h3>Global Support</h3>
-            <p>Serving 1M+ customers across 50+ countries through 4,000+ certified partners.</p>
+            <h3>Our Reach</h3>
+            <p>Delivering 1,000+ projects across 60+ security and telecom products for thousands of customers.</p>
           </div>
 
           <div className="mx-contact-form-card">
             {lastContactId ? (
               <div className="mx-modal-success" data-testid="contact-success">
-                <CheckCircle2 size={44} color="#00a0ab" />
+                <CheckCircle2 size={44} color="#6CC24A" />
                 <h4>Message Received</h4>
                 <p>Ticket ID: <strong>{lastContactId}</strong>. Our regional manager will reply shortly.</p>
                 <button type="button" className="mx-btn-outline" onClick={() => dispatch(resetContactStatus())}>
@@ -110,8 +154,13 @@ export const ContactPage: React.FC = () => {
                   <textarea rows={4} value={message} onChange={(e) => setMessage(e.target.value)} />
                 </label>
                 <div className="mx-modal-actions">
-                  <button type="submit" className="mx-btn-primary" data-testid="contact-submit-btn">
-                    Submit Message
+                  <button
+                    type="submit"
+                    className="mx-btn-primary"
+                    disabled={submitting}
+                    data-testid="contact-submit-btn"
+                  >
+                    {submitting ? 'Sending...' : 'Submit Message'}
                   </button>
                 </div>
               </form>

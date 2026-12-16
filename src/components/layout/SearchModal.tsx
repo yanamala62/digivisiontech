@@ -9,7 +9,7 @@ export const SearchModal: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { searchOpen, searchQuery } = useAppSelector((s) => s.navigation);
-  const { solutions, products, industries, caseStudies } = useAppSelector((s) => s.catalog);
+  const { solutions, products, industries } = useAppSelector((s) => s.catalog);
 
   if (!searchOpen) return null;
 
@@ -18,7 +18,6 @@ export const SearchModal: React.FC = () => {
     ...products.map((p) => ({ type: 'Product', title: p.title, subtitle: p.subtitle, path: p.path })),
     ...solutions.map((s) => ({ type: 'Solution', title: s.title, subtitle: s.subtitle, path: s.path })),
     ...industries.filter((i) => i.clickable).map((i) => ({ type: 'Industry', title: i.title, subtitle: i.summary, path: i.path })),
-    ...caseStudies.map((c) => ({ type: 'Case Study', title: c.title, subtitle: c.industry, path: c.path })),
   ];
 
   const filtered = q
@@ -31,16 +30,16 @@ export const SearchModal: React.FC = () => {
   };
 
   return (
-    <div className="mx-modal-backdrop" role="dialog" aria-modal="true" aria-label="Search Matrix Comsec" data-testid="search-modal">
+    <div className="mx-modal-backdrop" role="dialog" aria-modal="true" aria-label="Search Digivision Technologies" data-testid="search-modal">
       <div className="mx-modal-card mx-search-card">
         <div className="mx-modal-header">
-          <h3>Search Matrix Products &amp; Solutions</h3>
+          <h3>Search Digivision Technologies Products &amp; Solutions</h3>
           <button type="button" className="mx-modal-close" aria-label="Close search" onClick={() => dispatch(closeSearch())}>
             <X size={20} />
           </button>
         </div>
         <div className="mx-search-input-wrap">
-          <Search size={18} color="#00a0ab" />
+          <Search size={18} color="#0A6BD6" />
           <input
             type="search"
             autoFocus
@@ -61,7 +60,7 @@ export const SearchModal: React.FC = () => {
                   <strong>{item.title}</strong>
                   <p>{item.subtitle}</p>
                 </div>
-                <ArrowRight size={16} color="#00a0ab" />
+                <ArrowRight size={16} color="#0A6BD6" />
               </button>
             ))
           )}

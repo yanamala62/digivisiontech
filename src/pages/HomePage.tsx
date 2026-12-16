@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
@@ -9,7 +9,6 @@ import {
   setActiveSolutionTab,
   setHeroSlide,
   setTestimonialIndex,
-  shiftCaseStudies,
   shiftClientLogos,
   shiftProductCarousel,
   shiftSolutionCarousel,
@@ -21,9 +20,7 @@ import { CardIllustrationSvg, ClientLogoBadge } from '../components/common/Matri
 import {
   INDUSTRY_ICON_IMAGES,
   MEDIA_CARD_IMAGES,
-  ORIGINAL_BRAND,
   STATS_ICON_IMAGES,
-  getCaseStudyImage,
   getHeroSlideImage,
 } from '../utils/illustrationUri';
 import './HomePage.css';
@@ -37,6 +34,19 @@ function windowSlice<T>(items: T[], offset: number, count: number): T[] {
   return out;
 }
 
+function renderHeroHighlighted(text: string): React.ReactNode {
+  const parts = text.split(/(Security|Telecom|Surveillance|Access)/gi);
+  return parts.map((part, i) =>
+    /^(Security|Telecom|Surveillance|Access)$/i.test(part) ? (
+      <span key={i} className="mx-hero-cyan">
+        {part}
+      </span>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    ),
+  );
+}
+
 export const HomePage: React.FC = () => {
   const dispatch = useAppDispatch();
   const location = useLocation();
@@ -45,7 +55,6 @@ export const HomePage: React.FC = () => {
     solutions,
     products,
     industries,
-    caseStudies,
     testimonials,
     clientLogos,
     stats,
@@ -57,7 +66,6 @@ export const HomePage: React.FC = () => {
     solutionCarouselOffset,
     activeProductTab,
     productCarouselOffset,
-    caseStudyOffset,
     testimonialIndex,
     clientLogoOffset,
   } = useAppSelector((s) => s.home);
@@ -79,25 +87,110 @@ export const HomePage: React.FC = () => {
   const filteredProducts = products.filter((p) => p.category === activeProductTab);
   const visibleProducts = windowSlice(filteredProducts, productCarouselOffset, 4);
 
-  const visibleCaseStudies = windowSlice(caseStudies, caseStudyOffset, 3);
   const visibleLogos = windowSlice(clientLogos, clientLogoOffset, 6);
   const activeTestimonial = testimonials[testimonialIndex] || testimonials[0];
 
+  const pausedRef = useRef({
+    hero: false,
+    solutions: false,
+    products: false,
+    testimonials: false,
+    logos: false,
+  });
+
+  useEffect(() => {
+    const heroTimer = window.setInterval(() => {
+      if (!pausedRef.current.hero && heroSlides.length > 1) {
+        dispatch(nextHeroSlide(heroSlides.length));
+      }
+    }, 5000);
+
+    const solTimer = window.setInterval(() => {
+      if (!pausedRef.current.solutions && filteredSolutions.length > 4) {
+        dispatch(shiftSolutionCarousel({ delta: 1, total: filteredSolutions.length }));
+      }
+    }, 4500);
+
+    const prodTimer = window.setInterval(() => {
+      if (!pausedRef.current.products && filteredProducts.length > 4) {
+        dispatch(shiftProductCarousel({ delta: 1, total: filteredProducts.length }));
+      }
+    }, 5000);
+
+    const testTimer = window.setInterval(() => {
+      if (!pausedRef.current.testimonials && testimonials.length > 1) {
+        dispatch(shiftTestimonials({ delta: 1, total: testimonials.length }));
+      }
+    }, 6000);
+
+    const logoTimer = window.setInterval(() => {
+      if (!pausedRef.current.logos && clientLogos.length > 6) {
+        dispatch(shiftClientLogos({ delta: 1, total: clientLogos.length }));
+      }
+    }, 4000);
+
+    return () => {
+      window.clearInterval(heroTimer);
+      window.clearInterval(solTimer);
+      window.clearInterval(prodTimer);
+      window.clearInterval(testTimer);
+      window.clearInterval(logoTimer);
+    };
+  }, [
+    dispatch,
+    heroSlides.length,
+    filteredSolutions.length,
+    filteredProducts.length,
+    testimonials.length,
+    clientLogos.length,
+  ]);
+  const activeProductDomainPath =
+    activeProductTab === 'video-surveillance'
+      ? '/video-surveillance/'
+      : activeProductTab === 'telecom'
+        ? '/telecom/'
+        : '/access-control/';
+
   return (
     <div className="mx-home">
-      {/* 1. Original Matrix Hero Banner Carousel */}
-      <section className="mx-hero-banner-wrap" data-testid="hero-section">
-        <Link
-          to={currentHero.ctaPath}
-          className="mx-hero-banner-link"
-          aria-label={`${currentHero.title} ${currentHero.highlight}`}
-        >
-          <img
-            src={getHeroSlideImage(currentHero.id)}
-            alt={`${currentHero.title} ${currentHero.highlight}`}
-            className="mx-hero-banner-img"
-          />
-        </Link>
+      {/* 1. Hero Banner Carousel */}
+      <section
+        className="mx-hero-banner-wrap"
+        data-testid="hero-section"
+        onMouseEnter={() => { pausedRef.current.hero = true; }}
+        onMouseLeave={() => { pausedRef.current.hero = false; }}
+      >
+        <div className="mx-container mx-hero-grid">
+          <div className="mx-hero-copy">
+            <span className="mx-hero-badge">{currentHero.badge}</span>
+            <h2 className="mx-hero-headline">
+              {renderHeroHighlighted(currentHero.title)}{' '}
+              {renderHeroHighlighted(currentHero.highlight)}
+            </h2>
+            <p className="mx-hero-sub">{currentHero.subtitle}</p>
+            <div className="mx-hero-actions">
+              <Link to={currentHero.ctaPath} className="mx-btn-primary">
+                <span>{currentHero.ctaLabel}</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link to="/contact-us/" className="mx-btn-hero-secondary">
+                <span>Contact Us</span>
+              </Link>
+            </div>
+          </div>
+
+          <Link
+            to={currentHero.ctaPath}
+            className="mx-hero-banner-link"
+            aria-label={`${currentHero.title} ${currentHero.highlight}`}
+          >
+            <img
+              src={getHeroSlideImage(currentHero.id)}
+              alt={`${currentHero.title} ${currentHero.highlight}`}
+              className="mx-hero-banner-img"
+            />
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -158,7 +251,11 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          <div className="mx-carousel-wrap">
+          <div
+            className="mx-carousel-wrap"
+            onMouseEnter={() => { pausedRef.current.solutions = true; }}
+            onMouseLeave={() => { pausedRef.current.solutions = false; }}
+          >
             <button
               type="button"
               className="mx-carousel-nav prev"
@@ -228,7 +325,11 @@ export const HomePage: React.FC = () => {
             })}
           </div>
 
-          <div className="mx-carousel-wrap">
+          <div
+            className="mx-carousel-wrap"
+            onMouseEnter={() => { pausedRef.current.products = true; }}
+            onMouseLeave={() => { pausedRef.current.products = false; }}
+          >
             <button
               type="button"
               className="mx-carousel-nav prev"
@@ -266,10 +367,23 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="mx-center-cta">
-            <Link to="/resources/" className="mx-btn-primary">
+            <Link
+              to={activeProductDomainPath}
+              className="mx-btn-blue"
+              data-testid="view-all-products-btn"
+            >
+              <span>View All Products</span>
+              <ArrowRight size={16} />
+            </Link>
+            <a
+              href="/Digivision_Technologies_Catalog.pdf"
+              download="Digivision_Technologies_Catalog.pdf"
+              className="mx-btn-primary"
+              data-testid="download-catalogue-btn"
+            >
               <Download size={16} />
               <span>Download Catalogue</span>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -302,63 +416,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Case Studies */}
-      <section className="mx-section mx-bg-light" data-testid="case-studies-section">
+      {/* 5. Testimonials + Client Logos */}
+      <section className="mx-section mx-bg-light" data-testid="testimonials-section">
         <div className="mx-container">
-          <h2 className="mx-section-heading">Case Studies</h2>
-          <div className="mx-carousel-wrap">
-            <button
-              type="button"
-              className="mx-carousel-nav prev"
-              aria-label="Previous case study"
-              onClick={() =>
-                dispatch(shiftCaseStudies({ delta: -1, total: caseStudies.length }))
-              }
-            >
-              <ChevronLeft size={20} />
-            </button>
-
-            <div className="mx-cards-grid-3">
-              {visibleCaseStudies.map((cs) => (
-                <Link key={cs.id} to={cs.path} className="mx-case-card" data-testid={`case-study-card-${cs.slug}`}>
-                  <div className="mx-case-photo-wrap">
-                    <img
-                      src={getCaseStudyImage(cs.slug)}
-                      alt={cs.title}
-                      width={400}
-                      height={190}
-                      className="mx-case-img"
-                    />
-                  </div>
-                  <div className="mx-case-body">
-                    <h3>{cs.title}</h3>
-                    <span className="mx-read-more">
-                      Read Case Study <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="mx-carousel-nav next"
-              aria-label="Next case study"
-              onClick={() =>
-                dispatch(shiftCaseStudies({ delta: 1, total: caseStudies.length }))
-              }
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Testimonials + Client Logos */}
-      <section className="mx-section" data-testid="testimonials-section">
-        <div className="mx-container">
-          <div className="mx-testimonial-box">
-            <img src={ORIGINAL_BRAND.quoteIcon} alt="Quote" width={36} height={36} className="mx-quote-img" />
+          <div
+            className="mx-testimonial-box"
+            onMouseEnter={() => { pausedRef.current.testimonials = true; }}
+            onMouseLeave={() => { pausedRef.current.testimonials = false; }}
+          >
+            <img src="/wp-content/uploads/2023/07/quote-icon.svg" alt="Quote" width={36} height={36} className="mx-quote-img" />
             <div className="mx-testimonial-controls">
               <button
                 type="button"
@@ -399,7 +465,12 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mx-logos-strip">
+          <h3 className="mx-brands-heading">Our Partner Brands</h3>
+          <div
+            className="mx-logos-strip"
+            onMouseEnter={() => { pausedRef.current.logos = true; }}
+            onMouseLeave={() => { pausedRef.current.logos = false; }}
+          >
             <button
               type="button"
               className="mx-carousel-nav prev"
@@ -425,44 +496,9 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. 30+ Years Experience + Stats */}
-      <section className="mx-section mx-bg-light" data-testid="experience-section">
+      {/* 6. Stats & Media Highlights */}
+      <section className="mx-section" data-testid="stats-media-section">
         <div className="mx-container">
-          <div className="mx-experience-grid">
-            <div>
-              <h2 className="mx-exp-heading">
-                Over 30+ Years of Experience in Delivering Reliable Security and Telecom Solutions
-              </h2>
-              <p>
-                Established in 1991, Matrix is a leader in Security and Telecom solutions for modern organizations. From advanced IP cameras to robust office phone systems and innovative biometric attendance solutions, Matrix offers a comprehensive range of solutions for IP Video Surveillance, Access Control, Time-Attendance, and Telecom applications.
-              </p>
-              <p>
-                With an extensive global clientele of over 1 million+ satisfied customers, Matrix has established an unwavering reputation for delivering exceptional solutions.
-              </p>
-              <Link to="/about-us/about-matrix/" className="mx-btn-primary">
-                <span>Know More</span>
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <Link to="/about-us/make-in-india/" className="mx-video-preview-card">
-              <img
-                src={ORIGINAL_BRAND.manufacturingCenter}
-                alt="Matrix Manufacturing Center"
-                width={460}
-                height={270}
-                className="mx-video-img"
-              />
-              <img
-                src={ORIGINAL_BRAND.playIcon}
-                alt="Play video"
-                width={64}
-                height={64}
-                className="mx-play-badge-img"
-              />
-            </Link>
-          </div>
-
           <div className="mx-stats-grid">
             {stats.map((st) => (
               <div key={st.id} className="mx-stat-card">

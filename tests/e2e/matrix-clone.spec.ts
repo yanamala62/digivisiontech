@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing & Responsive', () => {
+test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, Routing & Responsive', () => {
   test('renders homepage with zero console errors, loaded images, exact colors, and #AccessControTimeAttendance_Product anchor', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
@@ -38,10 +38,35 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
     expect(brokenImages).toEqual([]);
 
     const footerBg = await page.getByTestId('site-footer').evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(footerBg).toBe('rgb(242, 242, 242)');
+    expect(footerBg).toBe('rgb(10, 20, 36)');
+
+    const bodyColor = await page.evaluate(() => getComputedStyle(document.body).color);
+    expect(bodyColor).toBe('rgb(27, 42, 65)');
+
+    const navQuoteBg = await page.getByTestId('nav-quick-inquiry').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(navQuoteBg).toBe('rgb(108, 194, 74)');
+
+    const viewAllBg = await page.getByTestId('view-all-products-btn').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(viewAllBg).toBe('rgb(10, 107, 214)');
+
+    const cookieBtnBg = await page.getByTestId('cookie-allow-btn').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(cookieBtnBg).toBe('rgb(10, 107, 214)');
 
     const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(bodyFont.toLowerCase()).toContain('open sans');
+
+    await expect(page).toHaveTitle(/Digivision Technologies/i);
+    await expect(page.getByTestId('site-header').getByAltText('Digivision Technologies', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('site-footer')).toContainText('Digivision Technologies');
+    await expect(page.getByTestId('site-footer')).toContainText('digivisiontech786@gmail.com');
+    await expect(page.getByTestId('site-footer')).toContainText('+91 94949 94834');
+    await expect(page.getByTestId('site-footer')).toContainText('As Rao Nagar, Hyderabad');
+    await expect(page.getByTestId('site-footer')).toContainText('East Godavari - 533249');
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByTestId('download-catalogue-btn').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('Digivision_Technologies_Catalog.pdf');
 
     expect(errors).toEqual([]);
   });
@@ -51,6 +76,20 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
 
     await page.getByRole('button', { name: 'Next hero slide' }).click();
     await expect(page.getByTestId('hero-section').locator('img')).toHaveAttribute('alt', /Make in India/i);
+
+    // Verify all 4 hero slides render at the exact same image height
+    const heroHeights: number[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      await page.getByRole('button', { name: `Go to slide ${i + 1}` }).click();
+      const box = await page.getByTestId('hero-section').locator('img').boundingBox();
+      heroHeights.push(Math.round(box?.height || 0));
+    }
+    expect(new Set(heroHeights).size).toBe(1);
+
+    // Verify hero auto-rotation advances off slide 1 when not hovered
+    await page.getByRole('button', { name: 'Go to slide 1' }).click();
+    await page.mouse.move(0, 0);
+    await expect(page.getByRole('button', { name: 'Go to slide 2' })).toHaveClass(/is-active/, { timeout: 7000 });
 
     await page.getByTestId('solution-tab-access-control').click();
     await expect(page.getByTestId('solution-tab-access-control')).toHaveAttribute('aria-selected', 'true');
@@ -102,19 +141,8 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
     await expect(page).toHaveURL(/\/product\/cosec-argo-face-door-controllers\//);
 
     await page.getByTestId('nav-quick-inquiry').click();
-    const modal = page.getByTestId('quick-inquiry-modal');
-    await expect(modal).toBeVisible();
-    await modal.getByPlaceholder('First Name').fill('Siva');
-    await modal.getByPlaceholder('Last Name').fill('Kumar');
-    await modal.getByPlaceholder('Company Name').fill('Matrix Test Corp');
-    await modal.getByPlaceholder('Contact Number').fill('9876543210');
-    await modal.getByPlaceholder('Business Email Address').fill('siva@example.com');
-    await modal.getByPlaceholder('City').fill('Vadodara');
-    await page.getByTestId('inquiry-submit-btn').click();
-
-    await expect(page.getByTestId('inquiry-success')).toContainText('INQ-');
-    await modal.getByRole('button', { name: 'Done' }).click();
-    await expect(modal).toBeHidden();
+    await expect(page).toHaveURL(/\/contact-us\//);
+    await expect(page.getByTestId('contact-page')).toBeVisible();
   });
 
   test('verifies all major routes, Footer links, Newsletter, Contact page, and Cookie banner', async ({ page }) => {
@@ -124,12 +152,9 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
       '/time-attendance/',
       '/telecom/',
       '/industry/railway/',
-      '/resources/case-studies/',
-      '/case-studies/prominent-ielts-exam-institute-enhances-trust-in-matrix-comsec/',
       '/about-us/make-in-india/',
       '/partner/become-a-partner/',
       '/support/support-center/',
-      '/privacy-policy/',
     ];
 
     for (const route of routes) {
@@ -138,23 +163,53 @@ test.describe('Matrix Comsec React + Redux Clone — Full E2E, Images, Routing &
     }
 
     await page.goto('/');
+    await expect(page.getByTestId('case-studies-section')).toHaveCount(0);
+    await expect(page.getByTestId('experience-section')).toHaveCount(0);
+    await expect(page.getByTestId('stats-media-section')).toContainText('Projects Delivered');
+    await expect(page.getByTestId('stats-media-section')).toContainText('60+');
+    await expect(page.getByTestId('stats-media-section')).toContainText('Happy Customers');
+    await expect(page.getByTestId('stats-media-section')).not.toContainText('Videos');
+    await expect(page.getByTestId('stats-media-section')).not.toContainText('Awards and Achievements');
+    await expect(page.locator('.mx-legal-links a')).toHaveCount(0);
+    await expect(page.locator('.mx-legal-links span')).toHaveCount(5);
+    await expect(page.locator('.mx-footer-badges')).toHaveCount(0);
+    await expect(page.getByTestId('testimonials-section').locator('.mx-logo-pill img')).toHaveCount(6);
+
     await expect(page.getByTestId('cookie-notice')).toBeVisible();
     await page.getByTestId('cookie-allow-btn').click();
     await expect(page.getByTestId('cookie-notice')).toBeHidden();
 
-    await page.getByTestId('newsletter-email-input').fill('alerts@matrixtest.com');
+    const sentPayloads: string[] = [];
+    await page.route(/formspree\.io\/f\/|api\.web3forms\.com\/submit/, async (route) => {
+      sentPayloads.push(route.request().postData() || '');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, success: true, message: 'The form was submitted successfully.' }),
+      });
+    });
+
+    await page.getByTestId('newsletter-email-input').fill('alerts@digivisiontech.com');
     await page.getByTestId('newsletter-consent-checkbox').check();
     await page.getByTestId('newsletter-submit-btn').click();
-    await expect(page.getByTestId('newsletter-success')).toContainText('alerts@matrixtest.com');
+    await expect(page.getByTestId('newsletter-success')).toContainText('alerts@digivisiontech.com');
+    expect(sentPayloads[0]).toContain('alerts@digivisiontech.com');
 
     await page.getByTestId('site-header').getByRole('link', { name: 'Contact Us' }).click();
     await expect(page).toHaveURL(/\/contact-us\//);
     const contactPage = page.getByTestId('contact-page');
+    await expect(contactPage).toContainText('digivisiontech786@gmail.com');
+    await expect(contactPage).toContainText('+91 94949 94834');
+    await expect(contactPage).toContainText('As Rao Nagar, Hyderabad');
+    await expect(contactPage).toContainText('East Godavari - 533249');
     await contactPage.locator('input[type="text"]').first().fill('Anita Patel');
     await contactPage.locator('input[type="email"]').fill('anita@example.com');
     await contactPage.locator('input[type="tel"]').fill('9988776655');
     await page.getByTestId('contact-submit-btn').click();
     await expect(page.getByTestId('contact-success')).toContainText('CNT-');
+    expect(sentPayloads[1]).toContain('Anita Patel');
+    expect(sentPayloads[1]).toContain('anita@example.com');
+    expect(sentPayloads[1]).toContain('9988776655');
   });
 
   test('verifies responsive mobile layout with drawer menu and zero horizontal overflow', async ({ page }) => {

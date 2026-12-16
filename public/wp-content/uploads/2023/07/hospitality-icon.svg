@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" id="Hospitality" viewBox="0 0 70 70">
   <defs>
-    <style>.cls-1{fill:none;stroke:#6d6e71;stroke-miterlimit:10;}.cls-2{fill:#00a1ad;}</style>
+    <style>.cls-1{fill:none;stroke:#6d6e71;stroke-miterlimit:10;}.cls-2{fill:#0A6BD6;}</style>
   </defs>
   <path class="cls-1" d="M53.49,12h-37a.42.42,0,0,0-.41.41v3.2a.41.41,0,0,0,.41.41h.94V64.94h35.1V16h.94a.41.41,0,0,0,.41-.41v-3.2A.41.41,0,0,0,53.49,12ZM25.74,55.71H20.15v-5.6h5.59Zm0-8H20.15V42.09h5.59Zm.19-8h-5.6v-5.6h5.6Zm0-8h-5.6V26h5.6Zm0-8h-5.6V18h5.6Zm8.83,40.51H28.17v-14h6.59ZM34,26v5.6h-5.6V26Zm-5.6-2.42V18H34v5.6ZM34,34.06v5.6h-5.6v-5.6Zm-.18,8v5.59h-5.6V42.09Zm8.06,22h-6.4v-14h6.4Zm0-16.45h-5.6V42.09h5.6Zm.19-8h-5.6v-5.6H42Zm0-8h-5.6V26H42Zm0-8h-5.6V18H42Zm7.83,32.09H44.26v-5.6h5.59Zm0-8H44.26V42.09h5.59Zm.19-8h-5.6v-5.6H50Zm0-8h-5.6V26H50Zm0-8h-5.6V18H50Zm3.05-8.43H16.91v-2.4H53.09Z"></path>
   <path class="cls-2" d="M32.77,6.72c-.5,0-.76.4-.76,1.2s.26,1.2.76,1.2.75-.4.75-1.2a1.78,1.78,0,0,0-.18-.9A.62.62,0,0,0,32.77,6.72Z"></path>

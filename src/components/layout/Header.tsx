@@ -1,11 +1,10 @@
 import React, { useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigationData';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
   closeMobileMenu,
-  openQuickInquiry,
   openSearch,
   setActiveDropdown,
   setMobileExpandedId,
@@ -18,7 +17,20 @@ import './Header.css';
 export const Header: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
   const { activeDropdown, mobileMenuOpen, mobileExpandedId } = useAppSelector((s) => s.navigation);
+
+  const isMenuActive = (id: string) => {
+    const p = location.pathname;
+    if (id === 'solution') return p.startsWith('/solution') || p.startsWith('/video-surveillance') || p.startsWith('/access-control') || p.startsWith('/time-attendance') || p.startsWith('/telecom');
+    if (id === 'products') return p.startsWith('/product');
+    if (id === 'industries') return p.startsWith('/industry');
+    if (id === 'partners') return p.startsWith('/partner');
+    if (id === 'support') return p.startsWith('/support');
+    if (id === 'resources') return p.startsWith('/resources') || p.startsWith('/case-studies') || p.startsWith('/blogs') || p.startsWith('/certificates');
+    if (id === 'about') return p.startsWith('/about-us');
+    return false;
+  };
   const megaMenuCategoryTab = useAppSelector((s) => s.home.megaMenuCategoryTab);
   const hoverOpenedAtRef = useRef<Record<string, number>>({});
 
@@ -73,7 +85,7 @@ export const Header: React.FC = () => {
                     <button
                       type="button"
                       className="mx-nav-quick-btn"
-                      onClick={() => dispatch(openQuickInquiry('Header QuickInquiry'))}
+                      onClick={() => handleLinkClick('/contact-us/')}
                       data-testid="nav-quick-inquiry"
                     >
                       {item.label}
@@ -85,13 +97,13 @@ export const Header: React.FC = () => {
               if (item.path && !hasPanel) {
                 return (
                   <li key={item.id} className="mx-nav-item">
-                    <Link
+                    <NavLink
                       to={item.path}
-                      className="mx-nav-link"
+                      className={({ isActive }) => `mx-nav-link ${isActive ? 'is-active' : ''}`}
                       onClick={() => dispatch(setActiveDropdown(null))}
                     >
                       {item.label}
-                    </Link>
+                    </NavLink>
                   </li>
                 );
               }
@@ -104,7 +116,7 @@ export const Header: React.FC = () => {
                 >
                   <button
                     type="button"
-                    className="mx-nav-link mx-nav-trigger"
+                    className={`mx-nav-link mx-nav-trigger ${isMenuActive(item.id) ? 'is-active' : ''}`}
                     aria-expanded={isOpen}
                     onClick={() => handleTriggerClick(item.id, isOpen)}
                   >
@@ -215,7 +227,7 @@ export const Header: React.FC = () => {
                   key={item.id}
                   type="button"
                   className="mx-mobile-quick-btn"
-                  onClick={() => dispatch(openQuickInquiry('Mobile QuickInquiry'))}
+                  onClick={() => handleLinkClick('/contact-us/')}
                 >
                   {item.label}
                 </button>

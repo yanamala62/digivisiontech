@@ -2,8 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { DomainKey } from '../types/site';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg } from '../components/common/MatrixIllustrations';
 import './DetailPages.css';
 
@@ -27,7 +26,6 @@ const DOMAIN_META: Record<DomainKey, { title: string; subtitle: string }> = {
 };
 
 export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) => {
-  const dispatch = useAppDispatch();
   const { solutions, products } = useAppSelector((s) => s.catalog);
   const meta = DOMAIN_META[domain];
 
@@ -46,13 +44,9 @@ export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) =
             </nav>
             <h1>{meta.title}</h1>
             <p className="mx-detail-sub">{meta.subtitle}</p>
-            <button
-              type="button"
-              className="mx-btn-primary"
-              onClick={() => dispatch(openQuickInquiry(`Domain Quote: ${meta.title}`))}
-            >
-              Request a Quote
-            </button>
+            <Link to="/contact-us/" className="mx-btn-primary">
+              Contact Us
+            </Link>
           </div>
           <div className="mx-offering-visual">
             <CardIllustrationSvg variant={domain} label={meta.title} />
