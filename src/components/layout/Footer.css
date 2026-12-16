@@ -31,30 +31,6 @@
   color: var(--green);
 }
 
-.mx-social-row {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.mx-social-pill {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  color: var(--mx-white);
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mx-social-pill.li { background: var(--mx-linkedin); }
-.mx-social-pill.fb { background: var(--mx-facebook); }
-.mx-social-pill.yt { background: var(--mx-youtube); }
-.mx-social-pill.ig { background: var(--mx-instagram); }
-.mx-social-pill.tw { background: var(--mx-twitter); }
-
 .mx-footer-list {
   list-style: none;
   padding: 0;
@@ -141,66 +117,10 @@
   padding: 9px 20px;
 }
 
-.mx-footer-badges {
-  margin: 30px 0 20px;
-  padding: 18px 0;
-  border-top: 1px solid #1e3150;
-  border-bottom: 1px solid #1e3150;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.mx-mii-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--mx-white);
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--mx-border);
-}
-
-.mx-mii-tag {
-  background: var(--mx-navy);
-  color: var(--mx-white);
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-
-.mx-cert-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.mx-cert-pill {
-  background: var(--mx-white);
-  border: 1px solid var(--mx-border);
-  border-radius: 6px;
-  padding: 6px 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mx-cert-img {
-  display: block;
-  height: 34px;
-  width: auto;
-  object-fit: contain;
-}
-
-.mx-cert-pill:hover {
-  border-color: var(--mx-teal);
-  color: var(--mx-teal);
-}
-
 .mx-footer-bottom {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #1e3150;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -223,13 +143,9 @@
   gap: 16px;
 }
 
-.mx-legal-links a {
-  color: var(--green);
-}
-
-.mx-legal-links a:hover {
-  color: #8ce06c;
-  text-decoration: underline;
+.mx-legal-links span {
+  color: #94a3b8;
+  cursor: default;
 }
 
 @media (max-width: 960px) {

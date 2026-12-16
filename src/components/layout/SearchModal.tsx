@@ -9,7 +9,7 @@ export const SearchModal: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { searchOpen, searchQuery } = useAppSelector((s) => s.navigation);
-  const { solutions, products, industries, caseStudies } = useAppSelector((s) => s.catalog);
+  const { solutions, products, industries } = useAppSelector((s) => s.catalog);
 
   if (!searchOpen) return null;
 
@@ -18,7 +18,6 @@ export const SearchModal: React.FC = () => {
     ...products.map((p) => ({ type: 'Product', title: p.title, subtitle: p.subtitle, path: p.path })),
     ...solutions.map((s) => ({ type: 'Solution', title: s.title, subtitle: s.subtitle, path: s.path })),
     ...industries.filter((i) => i.clickable).map((i) => ({ type: 'Industry', title: i.title, subtitle: i.summary, path: i.path })),
-    ...caseStudies.map((c) => ({ type: 'Case Study', title: c.title, subtitle: c.industry, path: c.path })),
   ];
 
   const filtered = q

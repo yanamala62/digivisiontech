@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { useAppSelector } from '../store/hooks';
 import { CardIllustrationSvg, ProductInterfaceDiagramSvg } from '../components/common/MatrixIllustrations';
 import { DETAIL_DIAGRAMS } from '../utils/illustrationUri';
 import './DetailPages.css';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const dispatch = useAppDispatch();
   const products = useAppSelector((s) => s.catalog.products);
   const product = products.find((p) => p.slug === slug) || products[0];
 
@@ -36,14 +34,9 @@ export const ProductDetailPage: React.FC = () => {
             </nav>
             <h1>{product.title}</h1>
             <p className="mx-detail-sub">{product.subtitle}</p>
-            <button
-              type="button"
-              className="mx-btn-primary"
-              onClick={() => dispatch(openQuickInquiry(`Product Quote: ${product.shortTitle}`))}
-              data-testid="detail-request-quote"
-            >
-              Request a Quote
-            </button>
+            <Link to="/contact-us/" className="mx-btn-primary" data-testid="detail-request-quote">
+              Contact Us
+            </Link>
           </div>
           <div className="mx-offering-visual">
             <CardIllustrationSvg variant={product.slug} label={product.shortTitle} />
@@ -219,13 +212,9 @@ export const ProductDetailPage: React.FC = () => {
                     Download Catalogue
                   </a>
                 ) : (
-                  <button
-                    type="button"
-                    className="mx-btn-outline"
-                    onClick={() => dispatch(openQuickInquiry(`Download ${doc}: ${product.shortTitle}`))}
-                  >
-                    Request Download
-                  </button>
+                  <Link to="/contact-us/" className="mx-btn-outline">
+                    Contact Us
+                  </Link>
                 )}
               </div>
             ))}

@@ -196,7 +196,6 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
     label: 'Resources',
     links: [
       { label: 'Customers', path: '/resources/customers/' },
-      { label: 'Case Studies', path: '/resources/case-studies/' },
       { label: 'Customer List', path: '/customer-list/' },
       { label: 'Brochures', path: '/resources/' },
       { label: 'Technical Specifications', path: '/resources/technical-specifications/' },
@@ -237,7 +236,6 @@ export const FOOTER_DOMAINS = [
 ];
 
 export const FOOTER_QUICK_LINKS = [
-  { label: 'Case Study', path: '/resources/case-studies/' },
   { label: 'Warranty', path: '/warranty/' },
   { label: 'Customers', path: '/customers/' },
   { label: 'CSR', path: '/corporate-social-responsibility/' },

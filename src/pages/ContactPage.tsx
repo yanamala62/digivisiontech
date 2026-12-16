@@ -46,22 +46,30 @@ export const ContactPage: React.FC = () => {
       <section className="mx-detail-section">
         <div className="mx-container mx-contact-grid">
           <div className="mx-contact-info-card">
-            <h2>Headquarters &amp; Helpline</h2>
+            <h2>Offices &amp; Contact</h2>
             <p className="mx-footer-contact-row">
-              <MapPin size={18} color="#0A6BD6" />
-              <span>394-GIDC, Makarpura, Vadodara - 390010, Gujarat, India</span>
+              <MapPin size={18} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
+              <span>
+                <strong>Telangana:</strong> IG B-90, As Rao Nagar, Hyderabad, State: 36, Telangana
+              </span>
             </p>
             <p className="mx-footer-contact-row">
-              <Mail size={18} color="#0A6BD6" />
-              <span>inquiry@digivisiontech.com</span>
+              <MapPin size={18} color="#0A6BD6" style={{ marginTop: 3, flexShrink: 0 }} />
+              <span>
+                <strong>Andhra Pradesh:</strong> 1-41, Podalada, Razole Mandal, East Godavari - 533249, Andhra Pradesh
+              </span>
             </p>
-            <p className="mx-footer-contact-row">
-              <Phone size={18} color="#0A6BD6" />
-              <span>1800-258-7747 (Ext. 1)</span>
-            </p>
+            <a href="mailto:digivisiontech786@gmail.com" className="mx-footer-contact-row">
+              <Mail size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />
+              <span>digivisiontech786@gmail.com</span>
+            </a>
+            <a href="tel:+919494994834" className="mx-footer-contact-row">
+              <Phone size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />
+              <span>+91 94949 94834</span>
+            </a>
             <hr style={{ border: 0, borderTop: '1px solid #e5e7eb', margin: '18px 0' }} />
-            <h3>Global Support</h3>
-            <p>Serving 1M+ customers across 50+ countries through 4,000+ certified partners.</p>
+            <h3>Our Reach</h3>
+            <p>Delivering 1,000+ projects across 60+ security and telecom products for thousands of customers.</p>
           </div>
 
           <div className="mx-contact-form-card">

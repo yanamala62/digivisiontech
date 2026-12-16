@@ -409,7 +409,7 @@
 }
 
 .mx-testimonial-box {
-  background: var(--mx-surface-light);
+  background: var(--mx-white);
   border: 1px solid #e5e7eb;
   border-radius: var(--mx-radius-lg);
   padding: 34px 28px;
@@ -455,6 +455,14 @@
   justify-content: center;
   gap: 8px;
   margin-top: 14px;
+}
+
+.mx-brands-heading {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
 }
 
 .mx-logos-strip {
@@ -511,7 +519,7 @@
 
 .mx-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 36px;
 }
@@ -552,8 +560,8 @@
 
 .mx-media-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .mx-media-card {

@@ -167,20 +167,15 @@ export function getCaseStudyImage(slug: string): string {
 }
 
 export const CLIENT_LOGO_IMAGES: Record<string, string> = {
-  ISRO: '/wp-content/uploads/2023/07/ISRO.webp',
-  'Jigme Dorji National Hospital': '/wp-content/uploads/2023/07/Jigme_Dorji_Wangchuk_National_Referral_Hospital.webp',
-  'National Bank of Umm Al Qaiwain': '/wp-content/uploads/2023/07/NBQ.webp',
-  'Saint-Gobain': '/wp-content/uploads/2023/07/SAINT-GOBAIN.webp',
-  'Schneider Electric': '/wp-content/uploads/2023/07/Schneider_Electric.webp',
-  'Shapoorji Pallonji': '/wp-content/uploads/2023/07/Shapoorji-Pallonji.webp',
-  'Tata Steel': '/wp-content/uploads/2023/07/TATA-Steel.webp',
-  TISS: '/wp-content/uploads/2023/07/TISS.webp',
-  'Adani Enterprises': '/wp-content/uploads/2023/07/Adani_Enterprises.webp',
-  'Coca-Cola': '/wp-content/uploads/2023/07/Coca-Cola.webp',
-  'GAIL India': '/wp-content/uploads/2023/07/GAIL.webp',
-  Godrej: '/wp-content/uploads/2023/07/Godrej.webp',
-  HP: '/wp-content/uploads/2023/07/HP.webp',
-  'ICICI Bank': '/wp-content/uploads/2023/07/ICICI-Bank.webp',
+  'CP Plus': '/assets/brands/cpplus.png',
+  Hikvision: '/assets/brands/hikvision.svg',
+  Prama: '/assets/brands/prama.png',
+  Matrix: '/assets/brands/matrix.png',
+  Honeywell: '/assets/brands/honeywell.svg',
+  UniFi: '/assets/brands/unifi.svg',
+  'TP-Link': '/assets/brands/tplink.svg',
+  'D-Link': '/assets/brands/dlink.svg',
+  CommScope: '/assets/brands/commscope.png',
 };
 
 export const STATS_ICON_IMAGES: Record<string, string> = {

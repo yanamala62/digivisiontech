@@ -269,6 +269,16 @@
   box-shadow: var(--mx-shadow-sm);
 }
 
+.mx-contact-info-card .mx-footer-contact-row {
+  color: var(--text);
+  align-items: flex-start;
+  line-height: 1.55;
+}
+
+.mx-contact-info-card a.mx-footer-contact-row:hover {
+  color: var(--blue);
+}
+
 .mx-compliance-strip {
   margin-top: 22px;
   display: flex;

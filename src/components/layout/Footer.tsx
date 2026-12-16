@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react';
 import { FOOTER_DOMAINS, FOOTER_LEGAL_LINKS, FOOTER_QUICK_LINKS } from '../../data/navigationData';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { subscribeNewsletter } from '../../store/slices/formsSlice';
-import { MakeInIndiaBadgeSvg } from '../common/MatrixIllustrations';
 import { ORIGINAL_BRAND } from '../../utils/illustrationUri';
 import './Footer.css';
 
@@ -36,31 +35,20 @@ export const Footer: React.FC = () => {
         <div className="mx-footer-grid">
           <div className="mx-footer-col">
             <h3>Contact Info</h3>
-            <a href="mailto:inquiry@digivisiontech.com" className="mx-footer-contact-row">
+            <a href="mailto:digivisiontech786@gmail.com" className="mx-footer-contact-row">
               <img src={ORIGINAL_BRAND.envelopeIcon} alt="Email" width={18} height={18} />
-              <span>inquiry@digivisiontech.com</span>
+              <span>digivisiontech786@gmail.com</span>
             </a>
-            <a href="tel:18002587747" className="mx-footer-contact-row">
+            <a href="tel:+919494994834" className="mx-footer-contact-row">
               <img src={ORIGINAL_BRAND.phoneIcon} alt="Phone" width={18} height={18} />
-              <span>1800-258-7747 (Ext. 1)</span>
+              <span>+91 94949 94834</span>
             </a>
-            <div className="mx-social-row" aria-label="Social Media Links">
-              <Link to="/contact-us/" className="mx-social-pill li" aria-label="Linkedin">
-                in
-              </Link>
-              <Link to="/contact-us/" className="mx-social-pill fb" aria-label="Facebook">
-                f
-              </Link>
-              <Link to="/videos/" className="mx-social-pill yt" aria-label="Youtube">
-                ▶
-              </Link>
-              <Link to="/contact-us/" className="mx-social-pill ig" aria-label="Instagram">
-                ig
-              </Link>
-              <Link to="/contact-us/" className="mx-social-pill tw" aria-label="Twitter">
-                X
-              </Link>
-            </div>
+            <p className="mx-footer-contact-row" style={{ alignItems: 'flex-start', marginTop: 12 }}>
+              <span>IG B-90, As Rao Nagar, Hyderabad, State: 36, Telangana</span>
+            </p>
+            <p className="mx-footer-contact-row" style={{ alignItems: 'flex-start' }}>
+              <span>1-41, Podalada, Razole Mandal, East Godavari - 533249, Andhra Pradesh</span>
+            </p>
           </div>
 
           <div className="mx-footer-col">
@@ -113,10 +101,7 @@ export const Footer: React.FC = () => {
                 />
                 <span>
                   I acknowledge that I have read and agree to the{' '}
-                  <Link to="/privacy-policy/" className="mx-teal-link">
-                    Privacy Policy
-                  </Link>
-                  .
+                  <strong className="mx-teal-link">Privacy Policy</strong>.
                 </span>
               </label>
               {error && <p className="mx-nl-error">{error}</p>}
@@ -132,25 +117,12 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mx-footer-badges">
-          <Link to="/about-us/make-in-india/" className="mx-mii-badge">
-            <MakeInIndiaBadgeSvg />
-          </Link>
-          <div className="mx-cert-group">
-            {ORIGINAL_BRAND.certBadges.map((b) => (
-              <Link key={b.label} to="/certificates/" className="mx-cert-pill">
-                <img src={b.src} alt={b.label} className="mx-cert-img" />
-              </Link>
-            ))}
-          </div>
-        </div>
-
         <div className="mx-footer-bottom">
           <p>© 2026 Digivision Technologies. All Rights Reserved</p>
           <ul className="mx-legal-links">
             {FOOTER_LEGAL_LINKS.map((item) => (
               <li key={item.path}>
-                <Link to={item.path}>{item.label}</Link>
+                <span>{item.label}</span>
               </li>
             ))}
           </ul>

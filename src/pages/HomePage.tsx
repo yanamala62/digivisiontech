@@ -9,7 +9,6 @@ import {
   setActiveSolutionTab,
   setHeroSlide,
   setTestimonialIndex,
-  shiftCaseStudies,
   shiftClientLogos,
   shiftProductCarousel,
   shiftSolutionCarousel,
@@ -21,9 +20,7 @@ import { CardIllustrationSvg, ClientLogoBadge } from '../components/common/Matri
 import {
   INDUSTRY_ICON_IMAGES,
   MEDIA_CARD_IMAGES,
-  ORIGINAL_BRAND,
   STATS_ICON_IMAGES,
-  getCaseStudyImage,
   getHeroSlideImage,
 } from '../utils/illustrationUri';
 import './HomePage.css';
@@ -58,7 +55,6 @@ export const HomePage: React.FC = () => {
     solutions,
     products,
     industries,
-    caseStudies,
     testimonials,
     clientLogos,
     stats,
@@ -70,7 +66,6 @@ export const HomePage: React.FC = () => {
     solutionCarouselOffset,
     activeProductTab,
     productCarouselOffset,
-    caseStudyOffset,
     testimonialIndex,
     clientLogoOffset,
   } = useAppSelector((s) => s.home);
@@ -92,7 +87,6 @@ export const HomePage: React.FC = () => {
   const filteredProducts = products.filter((p) => p.category === activeProductTab);
   const visibleProducts = windowSlice(filteredProducts, productCarouselOffset, 4);
 
-  const visibleCaseStudies = windowSlice(caseStudies, caseStudyOffset, 3);
   const visibleLogos = windowSlice(clientLogos, clientLogoOffset, 6);
   const activeTestimonial = testimonials[testimonialIndex] || testimonials[0];
 
@@ -100,7 +94,6 @@ export const HomePage: React.FC = () => {
     hero: false,
     solutions: false,
     products: false,
-    cases: false,
     testimonials: false,
     logos: false,
   });
@@ -124,12 +117,6 @@ export const HomePage: React.FC = () => {
       }
     }, 5000);
 
-    const caseTimer = window.setInterval(() => {
-      if (!pausedRef.current.cases && caseStudies.length > 3) {
-        dispatch(shiftCaseStudies({ delta: 1, total: caseStudies.length }));
-      }
-    }, 5500);
-
     const testTimer = window.setInterval(() => {
       if (!pausedRef.current.testimonials && testimonials.length > 1) {
         dispatch(shiftTestimonials({ delta: 1, total: testimonials.length }));
@@ -146,7 +133,6 @@ export const HomePage: React.FC = () => {
       window.clearInterval(heroTimer);
       window.clearInterval(solTimer);
       window.clearInterval(prodTimer);
-      window.clearInterval(caseTimer);
       window.clearInterval(testTimer);
       window.clearInterval(logoTimer);
     };
@@ -155,7 +141,6 @@ export const HomePage: React.FC = () => {
     heroSlides.length,
     filteredSolutions.length,
     filteredProducts.length,
-    caseStudies.length,
     testimonials.length,
     clientLogos.length,
   ]);
@@ -431,71 +416,15 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Case Studies */}
-      <section className="mx-section mx-bg-light" data-testid="case-studies-section">
-        <div className="mx-container">
-          <h2 className="mx-section-heading">Case Studies</h2>
-          <div
-            className="mx-carousel-wrap"
-            onMouseEnter={() => { pausedRef.current.cases = true; }}
-            onMouseLeave={() => { pausedRef.current.cases = false; }}
-          >
-            <button
-              type="button"
-              className="mx-carousel-nav prev"
-              aria-label="Previous case study"
-              onClick={() =>
-                dispatch(shiftCaseStudies({ delta: -1, total: caseStudies.length }))
-              }
-            >
-              <ChevronLeft size={20} />
-            </button>
-
-            <div className="mx-cards-grid-3">
-              {visibleCaseStudies.map((cs) => (
-                <Link key={cs.id} to={cs.path} className="mx-case-card" data-testid={`case-study-card-${cs.slug}`}>
-                  <div className="mx-case-photo-wrap">
-                    <img
-                      src={getCaseStudyImage(cs.slug)}
-                      alt={cs.title}
-                      width={400}
-                      height={190}
-                      className="mx-case-img"
-                    />
-                  </div>
-                  <div className="mx-case-body">
-                    <h3>{cs.title}</h3>
-                    <span className="mx-read-more">
-                      Read Case Study <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="mx-carousel-nav next"
-              aria-label="Next case study"
-              onClick={() =>
-                dispatch(shiftCaseStudies({ delta: 1, total: caseStudies.length }))
-              }
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Testimonials + Client Logos */}
-      <section className="mx-section" data-testid="testimonials-section">
+      {/* 5. Testimonials + Client Logos */}
+      <section className="mx-section mx-bg-light" data-testid="testimonials-section">
         <div className="mx-container">
           <div
             className="mx-testimonial-box"
             onMouseEnter={() => { pausedRef.current.testimonials = true; }}
             onMouseLeave={() => { pausedRef.current.testimonials = false; }}
           >
-            <img src={ORIGINAL_BRAND.quoteIcon} alt="Quote" width={36} height={36} className="mx-quote-img" />
+            <img src="/wp-content/uploads/2023/07/quote-icon.svg" alt="Quote" width={36} height={36} className="mx-quote-img" />
             <div className="mx-testimonial-controls">
               <button
                 type="button"
@@ -536,6 +465,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
+          <h3 className="mx-brands-heading">Our Partner Brands</h3>
           <div
             className="mx-logos-strip"
             onMouseEnter={() => { pausedRef.current.logos = true; }}
@@ -566,44 +496,9 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. 30+ Years Experience + Stats */}
-      <section className="mx-section mx-bg-light" data-testid="experience-section">
+      {/* 6. Stats & Media Highlights */}
+      <section className="mx-section" data-testid="stats-media-section">
         <div className="mx-container">
-          <div className="mx-experience-grid">
-            <div>
-              <h2 className="mx-exp-heading">
-                Over 30+ Years of Experience in Delivering Reliable Security and Telecom Solutions
-              </h2>
-              <p>
-                Established in 1991, Digivision Technologies is a leader in Security and Telecom solutions for modern organizations. From advanced IP cameras to robust office phone systems and innovative biometric attendance solutions, Digivision Technologies offers a comprehensive range of solutions for IP Video Surveillance, Access Control, Time-Attendance, and Telecom applications.
-              </p>
-              <p>
-                With an extensive global clientele of over 1 million+ satisfied customers, Digivision Technologies has established an unwavering reputation for delivering exceptional solutions.
-              </p>
-              <Link to="/about-us/about-digivision/" className="mx-btn-primary">
-                <span>Know More</span>
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <Link to="/about-us/make-in-india/" className="mx-video-preview-card">
-              <img
-                src={ORIGINAL_BRAND.manufacturingCenter}
-                alt="Digivision Technologies Manufacturing Center"
-                width={460}
-                height={270}
-                className="mx-video-img"
-              />
-              <img
-                src={ORIGINAL_BRAND.playIcon}
-                alt="Play video"
-                width={64}
-                height={64}
-                className="mx-play-badge-img"
-              />
-            </Link>
-          </div>
-
           <div className="mx-stats-grid">
             {stats.map((st) => (
               <div key={st.id} className="mx-stat-card">

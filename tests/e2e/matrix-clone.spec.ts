@@ -58,7 +58,10 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page).toHaveTitle(/Digivision Technologies/i);
     await expect(page.getByTestId('site-header').getByAltText('Digivision Technologies', { exact: true })).toBeVisible();
     await expect(page.getByTestId('site-footer')).toContainText('Digivision Technologies');
-    await expect(page.getByTestId('site-footer')).toContainText('inquiry@digivisiontech.com');
+    await expect(page.getByTestId('site-footer')).toContainText('digivisiontech786@gmail.com');
+    await expect(page.getByTestId('site-footer')).toContainText('+91 94949 94834');
+    await expect(page.getByTestId('site-footer')).toContainText('As Rao Nagar, Hyderabad');
+    await expect(page.getByTestId('site-footer')).toContainText('East Godavari - 533249');
 
     const downloadPromise = page.waitForEvent('download');
     await page.getByTestId('download-catalogue-btn').click();
@@ -138,19 +141,8 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page).toHaveURL(/\/product\/cosec-argo-face-door-controllers\//);
 
     await page.getByTestId('nav-quick-inquiry').click();
-    const modal = page.getByTestId('quick-inquiry-modal');
-    await expect(modal).toBeVisible();
-    await modal.getByPlaceholder('First Name').fill('Siva');
-    await modal.getByPlaceholder('Last Name').fill('Kumar');
-    await modal.getByPlaceholder('Company Name').fill('Digivision Test Corp');
-    await modal.getByPlaceholder('Contact Number').fill('9876543210');
-    await modal.getByPlaceholder('Business Email Address').fill('siva@example.com');
-    await modal.getByPlaceholder('City').fill('Vadodara');
-    await page.getByTestId('inquiry-submit-btn').click();
-
-    await expect(page.getByTestId('inquiry-success')).toContainText('INQ-');
-    await modal.getByRole('button', { name: 'Done' }).click();
-    await expect(modal).toBeHidden();
+    await expect(page).toHaveURL(/\/contact-us\//);
+    await expect(page.getByTestId('contact-page')).toBeVisible();
   });
 
   test('verifies all major routes, Footer links, Newsletter, Contact page, and Cookie banner', async ({ page }) => {
@@ -160,12 +152,9 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
       '/time-attendance/',
       '/telecom/',
       '/industry/railway/',
-      '/resources/case-studies/',
-      '/case-studies/prominent-ielts-exam-institute-enhances-trust-in-digivision-technologies/',
       '/about-us/make-in-india/',
       '/partner/become-a-partner/',
       '/support/support-center/',
-      '/privacy-policy/',
     ];
 
     for (const route of routes) {
@@ -174,6 +163,19 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     }
 
     await page.goto('/');
+    await expect(page.getByTestId('case-studies-section')).toHaveCount(0);
+    await expect(page.getByTestId('experience-section')).toHaveCount(0);
+    await expect(page.getByTestId('stats-media-section')).toContainText('Projects Delivered');
+    await expect(page.getByTestId('stats-media-section')).toContainText('60+');
+    await expect(page.getByTestId('stats-media-section')).toContainText('Happy Customers');
+    await expect(page.getByTestId('stats-media-section')).not.toContainText('Videos');
+    await expect(page.getByTestId('stats-media-section')).not.toContainText('Awards and Achievements');
+    await expect(page.locator('.mx-legal-links a')).toHaveCount(0);
+    await expect(page.locator('.mx-legal-links span')).toHaveCount(5);
+    await expect(page.locator('.mx-footer-badges')).toHaveCount(0);
+    await expect(page.getByTestId('testimonials-section').getByAltText('CP Plus')).toBeVisible();
+    await expect(page.getByTestId('testimonials-section').getByAltText('Hikvision')).toBeVisible();
+
     await expect(page.getByTestId('cookie-notice')).toBeVisible();
     await page.getByTestId('cookie-allow-btn').click();
     await expect(page.getByTestId('cookie-notice')).toBeHidden();
@@ -186,6 +188,10 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await page.getByTestId('site-header').getByRole('link', { name: 'Contact Us' }).click();
     await expect(page).toHaveURL(/\/contact-us\//);
     const contactPage = page.getByTestId('contact-page');
+    await expect(contactPage).toContainText('digivisiontech786@gmail.com');
+    await expect(contactPage).toContainText('+91 94949 94834');
+    await expect(contactPage).toContainText('As Rao Nagar, Hyderabad');
+    await expect(contactPage).toContainText('East Godavari - 533249');
     await contactPage.locator('input[type="text"]').first().fill('Anita Patel');
     await contactPage.locator('input[type="email"]').fill('anita@example.com');
     await contactPage.locator('input[type="tel"]').fill('9988776655');

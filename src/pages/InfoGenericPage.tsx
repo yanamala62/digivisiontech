@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { useAppSelector } from '../store/hooks';
 import './DetailPages.css';
 
 function prettifyPath(pathname: string): string {
@@ -15,7 +14,6 @@ function prettifyPath(pathname: string): string {
 
 export const InfoGenericPage: React.FC = () => {
   const location = useLocation();
-  const dispatch = useAppDispatch();
   const infoPages = useAppSelector((s) => s.catalog.infoPages);
   const normalized = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
   const page = infoPages[normalized];
@@ -37,13 +35,9 @@ export const InfoGenericPage: React.FC = () => {
           </nav>
           <h1>{title}</h1>
           <p className="mx-detail-sub">{subtitle}</p>
-          <button
-            type="button"
-            className="mx-btn-primary"
-            onClick={() => dispatch(openQuickInquiry(`Inquiry: ${title}`))}
-          >
-            Request Information
-          </button>
+          <Link to="/contact-us/" className="mx-btn-primary">
+            Contact Us
+          </Link>
         </div>
       </section>
 

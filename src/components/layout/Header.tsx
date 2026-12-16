@@ -5,7 +5,6 @@ import { HEADER_NAV_ITEMS } from '../../data/navigationData';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import {
   closeMobileMenu,
-  openQuickInquiry,
   openSearch,
   setActiveDropdown,
   setMobileExpandedId,
@@ -86,7 +85,7 @@ export const Header: React.FC = () => {
                     <button
                       type="button"
                       className="mx-nav-quick-btn"
-                      onClick={() => dispatch(openQuickInquiry('Header QuickInquiry'))}
+                      onClick={() => handleLinkClick('/contact-us/')}
                       data-testid="nav-quick-inquiry"
                     >
                       {item.label}
@@ -228,7 +227,7 @@ export const Header: React.FC = () => {
                   key={item.id}
                   type="button"
                   className="mx-mobile-quick-btn"
-                  onClick={() => dispatch(openQuickInquiry('Mobile QuickInquiry'))}
+                  onClick={() => handleLinkClick('/contact-us/')}
                 >
                   {item.label}
                 </button>

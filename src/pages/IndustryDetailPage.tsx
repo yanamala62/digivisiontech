@@ -1,14 +1,12 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg } from '../components/common/MatrixIllustrations';
 import './DetailPages.css';
 
 export const IndustryDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const dispatch = useAppDispatch();
   const { industries, solutions } = useAppSelector((s) => s.catalog);
   const industry = industries.find((i) => i.slug === slug) || industries[0];
 
@@ -26,13 +24,9 @@ export const IndustryDetailPage: React.FC = () => {
             </nav>
             <h1>Digivision Technologies Solutions for {industry.title}</h1>
             <p className="mx-detail-sub">{industry.summary}</p>
-            <button
-              type="button"
-              className="mx-btn-primary"
-              onClick={() => dispatch(openQuickInquiry(`Industry Inquiry: ${industry.title}`))}
-            >
-              Request Industry Consultation
-            </button>
+            <Link to="/contact-us/" className="mx-btn-primary">
+              Contact Us
+            </Link>
           </div>
           <div className="mx-offering-visual">
             <CardIllustrationSvg variant="central" label={industry.title} />

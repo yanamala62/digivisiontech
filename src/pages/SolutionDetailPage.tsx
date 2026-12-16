@@ -1,15 +1,13 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { openQuickInquiry } from '../store/slices/navigationSlice';
+import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg, ClientLogoBadge } from '../components/common/MatrixIllustrations';
 import { DETAIL_DIAGRAMS } from '../utils/illustrationUri';
 import './DetailPages.css';
 
 export const SolutionDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const dispatch = useAppDispatch();
   const { solutions, clientLogos } = useAppSelector((s) => s.catalog);
 
   const solution = solutions.find((s) => s.slug === slug) || solutions[0];
@@ -33,14 +31,9 @@ export const SolutionDetailPage: React.FC = () => {
             </nav>
             <h1>{solution.title}</h1>
             <p className="mx-detail-sub">{solution.subtitle}</p>
-            <button
-              type="button"
-              className="mx-btn-primary"
-              onClick={() => dispatch(openQuickInquiry(`Quote Request: ${solution.title}`))}
-              data-testid="detail-request-quote"
-            >
-              Request a Quote
-            </button>
+            <Link to="/contact-us/" className="mx-btn-primary" data-testid="detail-request-quote">
+              Contact Us
+            </Link>
           </div>
           <div className="mx-offering-visual">
             <CardIllustrationSvg variant={solution.slug} label={solution.title} />
@@ -55,7 +48,7 @@ export const SolutionDetailPage: React.FC = () => {
             <li><a href="#WhatDigivisionOffers">What Digivision Technologies Offers</a></li>
             <li><a href="#Features">Features</a></li>
             <li><a href="#ProcessDiagram">Process Diagram</a></li>
-            <li><a href="#Customers">Customers</a></li>
+            <li><a href="#Brands">Brands</a></li>
             <li><a href="#Resources">Resources</a></li>
           </ul>
         </div>
@@ -126,9 +119,9 @@ export const SolutionDetailPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="Customers" className="mx-detail-section">
+      <section id="Brands" className="mx-detail-section">
         <div className="mx-container">
-          <h2>Customers</h2>
+          <h2>Supported Brands</h2>
           <div className="mx-logos-row">
             {clientLogos.slice(0, 6).map((c) => (
               <ClientLogoBadge key={c} name={c} />
@@ -141,7 +134,7 @@ export const SolutionDetailPage: React.FC = () => {
         <div className="mx-container">
           <h2>Resources</h2>
           <div className="mx-resources-grid">
-            {['Solution Presentation', 'Technical Brochure', 'Deployment Case Studies'].map((res, idx) => (
+            {['Solution Presentation', 'Technical Brochure'].map((res, idx) => (
               <div key={res} className="mx-resource-card">
                 <img src={resIcons[idx]} alt={res} width={44} height={44} />
                 <h3>{res}</h3>
@@ -157,15 +150,11 @@ export const SolutionDetailPage: React.FC = () => {
                     <ArrowRight size={15} />
                   </a>
                 ) : (
-                  <button
-                    type="button"
-                    className="mx-btn-outline"
-                    onClick={() => dispatch(openQuickInquiry(`Download ${res}: ${solution.title}`))}
-                  >
+                  <Link to="/contact-us/" className="mx-btn-outline">
                     <CheckCircle2 size={15} />
-                    <span>Request Document</span>
+                    <span>Contact Us</span>
                     <ArrowRight size={15} />
-                  </button>
+                  </Link>
                 )}
               </div>
             ))}

@@ -380,32 +380,24 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
 ];
 
 export const CLIENT_LOGOS = [
-  'ISRO',
-  'Jigme Dorji National Hospital',
-  'National Bank of Umm Al Qaiwain',
-  'Saint-Gobain',
-  'Schneider Electric',
-  'Shapoorji Pallonji',
-  'Tata Steel',
-  'TISS',
-  'Adani Enterprises',
-  'Coca-Cola',
-  'GAIL India',
-  'Godrej',
-  'HP',
-  'ICICI Bank',
+  'CP Plus',
+  'Hikvision',
+  'Prama',
+  'Matrix',
+  'Honeywell',
+  'UniFi',
+  'TP-Link',
+  'D-Link',
+  'CommScope',
 ];
 
 export const STATS_COUNTERS = [
-  { id: 'stat-1', value: '1M+', label: 'Customers', icon: 'users' },
-  { id: 'stat-2', value: '4K+', label: 'Partners', icon: 'handshake' },
-  { id: 'stat-3', value: '50+', label: 'Countries', icon: 'globe' },
-  { id: 'stat-4', value: '75+', label: 'Awards', icon: 'award' },
+  { id: 'stat-1', value: '1,000+', label: 'Projects Delivered', icon: 'globe' },
+  { id: 'stat-2', value: '60+', label: 'Products', icon: 'handshake' },
+  { id: 'stat-3', value: 'Thousands+', label: 'Happy Customers', icon: 'users' },
 ];
 
 export const MEDIA_HIGHLIGHTS = [
-  { id: 'med-1', title: 'Videos', path: '/videos/', tag: 'Product Walkthroughs', badge: 'YouTube Hub' },
-  { id: 'med-2', title: 'Awards and Achievements', path: '/about-us/awards/', tag: 'Recognition', badge: 'Make in India' },
   { id: 'med-3', title: 'Events', path: '/about-us/events/', tag: 'Exhibitions & Expos', badge: 'IFSEC / Secutech' },
   { id: 'med-4', title: 'News', path: '/about-us/newsroom/', tag: 'Press Releases', badge: 'STQC Updates' },
   { id: 'med-5', title: 'Blogs', path: '/blogs/', tag: 'Technical Insights', badge: 'Security & Telecom' },
@@ -465,7 +457,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       },
     ],
     cards: [
-      { title: 'West & Central India Hub', description: 'Vadodara, Ahmedabad, Mumbai, Pune — Enterprise COSEC & SATATYA Integrators.', tag: 'India West' },
+      { title: 'Telangana & Andhra Pradesh Hub', description: 'Hyderabad (As Rao Nagar) and East Godavari (Podalada, Razole) — Enterprise Security & Telecom Integrators.', tag: 'South India' },
       { title: 'North & South India Hub', description: 'Delhi NCR, Bengaluru, Chennai, Hyderabad — Government & IT Campus Specialists.', tag: 'India North/South' },
       { title: 'MEA, APAC & Europe Partners', description: 'Dubai, Riyadh, Nairobi, Singapore, London — Certified Global Distributors.', tag: 'International' },
     ],
@@ -494,7 +486,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
     sections: [
       {
         heading: 'Multi-Channel Technical Support',
-        body: 'Reach Digivision Technologies support engineers via toll-free helpline 1800-258-7747, ticket portal, or live remote diagnostics for rapid resolution.',
+        body: 'Reach Digivision Technologies support engineers via helpline +91 94949 94834, email digivisiontech786@gmail.com, or live remote diagnostics for rapid resolution.',
         bullets: ['Dedicated escalation matrix for enterprise SLA accounts', 'Hardware warranty and advance replacement tracking', 'Remote firmware verification and configuration health checks'],
       },
     ],
@@ -509,7 +501,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
     sections: [
       {
         heading: 'End-to-End R&D and Manufacturing Excellence',
-        body: 'From schematic design and embedded firmware to automated SMT PCB assembly and environmental stress screening at our Vadodara manufacturing facility, Digivision Technologies builds products with complete supply-chain transparency.',
+        body: 'From system architecture and embedded firmware to rigorous quality testing across our Telangana and Andhra Pradesh integration centers, Digivision Technologies builds and deploys solutions with complete supply-chain transparency.',
         bullets: [
           '250+ R&D engineers across hardware, embedded firmware, AI vision, and cloud',
           'Automated SMT lines, burn-in chambers, and ISO-certified quality labs',
@@ -529,7 +521,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       {
         heading: 'Established in 1991',
         body: 'Digivision Technologies is a global leader in Video Surveillance, Access Control, Time-Attendance, and Telecom solutions trusted by over 1 million+ organizations across 50+ countries.',
-        bullets: ['Headquartered in Vadodara, India with 4,000+ channel partners', '75+ industry awards for design, innovation, and Make in India leadership'],
+        bullets: ['Offices in Hyderabad (Telangana) and East Godavari (Andhra Pradesh)', '1,000+ projects delivered across 60+ enterprise security and telecom products'],
       },
     ],
   },
@@ -566,8 +558,8 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       },
     ],
     cards: [
-      { title: 'Embedded Firmware Engineer', description: 'C/C++, RTOS, Linux drivers for biometric controllers and IP cameras.', tag: 'Vadodara' },
-      { title: 'Full Stack Cloud Developer', description: 'React, Redux, Node.js, and scalable cloud microservices for COSEC VYOM.', tag: 'Vadodara / Hybrid' },
+      { title: 'Embedded Firmware Engineer', description: 'C/C++, RTOS, Linux drivers for biometric controllers and IP cameras.', tag: 'Hyderabad / Telangana' },
+      { title: 'Full Stack Cloud Developer', description: 'React, Redux, Node.js, and scalable cloud microservices for COSEC VYOM.', tag: 'Hyderabad / AP' },
       { title: 'Pre-Sales Solution Architect', description: 'Design large-scale enterprise CCTV, Access Control, and UC architectures.', tag: 'Mumbai / Delhi' },
     ],
   },
