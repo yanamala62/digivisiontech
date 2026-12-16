@@ -1,5 +1,4 @@
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const DEFAULT_WEB3FORMS_KEY = '0ec2aae7-7fe7-4728-99f7-77cfd5cbf8c9';
 const REQUEST_TIMEOUT_MS = 15000;
 
 export interface FormEmailPayload {
@@ -10,7 +9,8 @@ export interface FormEmailPayload {
 
 /**
  * Sends a form submission directly from the browser (no backend required).
- * Uses Formspree when VITE_FORMSPREE_ENDPOINT is configured, otherwise Web3Forms.
+ * Uses Formspree when VITE_FORMSPREE_ENDPOINT is set, otherwise Web3Forms
+ * via VITE_WEB3FORMS_ACCESS_KEY.
  */
 export async function sendFormEmail({
   subject,
@@ -18,9 +18,11 @@ export async function sendFormEmail({
   fields,
 }: FormEmailPayload): Promise<void> {
   const formspreeEndpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim();
-  const web3FormsKey = (
-    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || DEFAULT_WEB3FORMS_KEY
-  ).trim();
+  const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
+
+  if (!formspreeEndpoint && !web3FormsKey) {
+    throw new Error('Email service is not configured.');
+  }
 
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
