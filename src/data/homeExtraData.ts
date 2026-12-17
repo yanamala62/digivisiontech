@@ -10,7 +10,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: 'Explore Solutions',
     ctaPath: '/solution/access-control-solution/',
     theme: 'teal',
-    badge: '1M+ Global Customers',
   },
   {
     id: 'slide-2',
