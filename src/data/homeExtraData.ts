@@ -485,7 +485,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
     sections: [
       {
         heading: 'Multi-Channel Technical Support',
-        body: 'Reach Digivision Technologies support engineers via helpline +91 94949 94834, email digivisiontech786@gmail.com, or live remote diagnostics for rapid resolution.',
+        body: 'Reach Digivision Technologies support engineers via helpline +91 94949 94834 / +91 86888 29129, email digivisiontech786@gmail.com, or live remote diagnostics for rapid resolution.',
         bullets: ['Dedicated escalation matrix for enterprise SLA accounts', 'Hardware warranty and advance replacement tracking', 'Remote firmware verification and configuration health checks'],
       },
     ],
