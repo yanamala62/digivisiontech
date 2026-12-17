@@ -162,7 +162,9 @@ export const HomePage: React.FC = () => {
       >
         <div className="mx-container mx-hero-grid">
           <div className="mx-hero-copy">
-            <span className="mx-hero-badge">{currentHero.badge}</span>
+            {currentHero.badge && (
+              <span className="mx-hero-badge">{currentHero.badge}</span>
+            )}
             <h2 className="mx-hero-headline">
               {renderHeroHighlighted(currentHero.title)}{' '}
               {renderHeroHighlighted(currentHero.highlight)}

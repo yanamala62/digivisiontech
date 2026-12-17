@@ -32,7 +32,7 @@ export interface HeroSlide {
   ctaLabel: string;
   ctaPath: string;
   theme: 'teal' | 'navy' | 'slate' | 'emerald';
-  badge: string;
+  badge?: string;
 }
 
 export interface SolutionItem {
