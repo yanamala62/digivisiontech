@@ -103,6 +103,10 @@ export const ContactPage: React.FC = () => {
               <Phone size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />
               <span>+91 94949 94834</span>
             </a>
+            <a href="tel:+918688829129" className="mx-footer-contact-row">
+              <Phone size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />
+              <span>+91 86888 29129</span>
+            </a>
             <hr style={{ border: 0, borderTop: '1px solid #e5e7eb', margin: '18px 0' }} />
             <h3>Our Reach</h3>
             <p>Delivering 1,000+ projects across 60+ security and telecom products for thousands of customers.</p>

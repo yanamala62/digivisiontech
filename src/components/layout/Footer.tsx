@@ -61,6 +61,10 @@ export const Footer: React.FC = () => {
               <img src={ORIGINAL_BRAND.phoneIcon} alt="Phone" width={18} height={18} />
               <span>+91 94949 94834</span>
             </a>
+            <a href="tel:+918688829129" className="mx-footer-contact-row">
+              <img src={ORIGINAL_BRAND.phoneIcon} alt="Alternative Phone" width={18} height={18} />
+              <span>+91 86888 29129</span>
+            </a>
             <p className="mx-footer-contact-row" style={{ alignItems: 'flex-start', marginTop: 12 }}>
               <span>IG B-90, As Rao Nagar, Hyderabad, State: 36, Telangana</span>
             </p>

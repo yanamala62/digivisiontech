@@ -60,6 +60,7 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page.getByTestId('site-footer')).toContainText('Digivision Technologies');
     await expect(page.getByTestId('site-footer')).toContainText('digivisiontech786@gmail.com');
     await expect(page.getByTestId('site-footer')).toContainText('+91 94949 94834');
+    await expect(page.getByTestId('site-footer')).toContainText('+91 86888 29129');
     await expect(page.getByTestId('site-footer')).toContainText('As Rao Nagar, Hyderabad');
     await expect(page.getByTestId('site-footer')).toContainText('East Godavari - 533249');
 
@@ -237,6 +238,7 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     const contactPage = page.getByTestId('contact-page');
     await expect(contactPage).toContainText('digivisiontech786@gmail.com');
     await expect(contactPage).toContainText('+91 94949 94834');
+    await expect(contactPage).toContainText('+91 86888 29129');
     await expect(contactPage).toContainText('As Rao Nagar, Hyderabad');
     await expect(contactPage).toContainText('East Godavari - 533249');
     await contactPage.locator('input[type="text"]').first().fill('Anita Patel');
