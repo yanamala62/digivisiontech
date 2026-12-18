@@ -3,7 +3,6 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { SearchModal } from './components/layout/SearchModal';
-import { CookieNotice } from './components/layout/CookieNotice';
 import { HomePage } from './pages/HomePage';
 import { SolutionDetailPage } from './pages/SolutionDetailPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -45,7 +44,6 @@ export const App: React.FC = () => (
       </main>
       <Footer />
       <SearchModal />
-      <CookieNotice />
     </div>
   </BrowserRouter>
 );

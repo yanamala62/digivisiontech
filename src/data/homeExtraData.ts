@@ -1,4 +1,4 @@
-import { CaseStudyItem, HeroSlide, IndustryItem, InfoPageData, TestimonialItem } from '../types/site';
+import { CaseStudyItem, ClientProjectItem, HeroSlide, IndustryItem, InfoPageData } from '../types/site';
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
@@ -354,27 +354,66 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   },
 ];
 
-export const TESTIMONIALS_DATA: TestimonialItem[] = [
+export const CLIENT_PROJECTS_DATA: ClientProjectItem[] = [
   {
-    id: 'test-1',
-    quote:
-      'We have installed Digivision Technologies ETERNITY ME 16S system with 330 extensions for more than 2 years. We found the system to be very efficient and the after-sales services received are very prompt.',
-    author: 'Pradeep R. Prabhuchanderkar',
-    role: 'Sr. Manager, Administration (Glenmark Pharmaceuticals, Mumbai)',
+    id: 'cp-otton',
+    companyName: 'Otton Technologies Pvt Ltd',
+    industry: 'Smart Home Automation & Home Theater',
+    location: 'VIP Hills, Jaihind Enclave, Hyderabad',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Deployed integrated HD IP video surveillance, smart door access control, and structured enterprise networking—backed by continuous technical maintenance and proactive health checks.',
+    services: ['IP Video Surveillance', 'Smart Access Control', 'Structured Networking', 'AMC Support'],
+    iconKey: 'smart-home',
+    accentColor: '#00C8F5',
   },
   {
-    id: 'test-2',
-    quote:
-      'We are using Digivision Technologies COSEC solution since last six months. We are extremely happy with the functions, features and reliability of the solution. We would gladly recommend Digivision Technologies COSEC solution to any prospective user.',
-    author: 'Mr. Moin Shaikh',
-    role: 'Sterling and Wilson Limited, Mumbai',
+    id: 'cp-srisri',
+    companyName: 'Sri Sri Engineering Enterprises',
+    industry: 'Industrial & Welding Supply',
+    location: 'IDA Jeedimetla, Hyderabad',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Implemented multi-zone CCTV monitoring across showroom floors and warehouse bays alongside biometric attendance tracking, with continuous on-site and remote support.',
+    services: ['Showroom & Bay CCTV', 'Biometric Attendance', 'NVR Recording', 'AMC Support'],
+    iconKey: 'industrial',
+    accentColor: '#6CC24A',
   },
   {
-    id: 'test-3',
-    quote:
-      'Because of our guaranteed satisfaction, we have made Digivision Technologies Digital EPABX our exclusive choice for an Office Communication Equipment. We wholeheartedly recommend them to anyone looking for an Office Communication Equipment and Services.',
-    author: 'Mr. Pinak Chakraborty',
-    role: 'Maruti Suzuki India Limited',
+    id: 'cp-chowder',
+    companyName: 'Sri K Chowder Reddy and Co',
+    industry: 'Civil Engineering & Construction',
+    location: 'Narsingi, Gandipet, Hyderabad',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Delivered centralized IP surveillance, workforce time-attendance, and reliable office telecom infrastructure—supported continuously for uninterrupted project operations.',
+    services: ['Site & Office CCTV', 'Time-Attendance', 'Telecom & Intercom', 'AMC Support'],
+    iconKey: 'civil',
+    accentColor: '#E0B65A',
+  },
+  {
+    id: 'cp-sreecraft',
+    companyName: 'Sree Craft',
+    industry: 'Modular Home Builder & Manufacturing',
+    location: 'Dundigal, Hyderabad',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Installed high-definition factory floor and perimeter surveillance with automated shift attendance across modular production units, backed by dedicated AMC support.',
+    services: ['Factory Floor CCTV', 'Workforce Attendance', 'Perimeter Security', 'AMC Support'],
+    iconKey: 'manufacturing',
+    accentColor: '#38BDF8',
+  },
+  {
+    id: 'cp-satcon',
+    companyName: 'Satcon Technologies Private Limited',
+    industry: 'Corporate Technology Office',
+    location: 'Hyderabad, Telangana',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Executed multi-zone corporate access control, HD office video surveillance, and structured IT connectivity—maintained through rapid-response continuous technical support.',
+    services: ['Biometric Access Control', 'Enterprise IP CCTV', 'Structured Cabling', 'AMC Support'],
+    iconKey: 'corporate',
+    accentColor: '#0A6BD6',
   },
 ];
 

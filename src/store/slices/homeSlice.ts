@@ -8,7 +8,6 @@ interface HomeState {
   activeProductTab: ProductTabKey;
   productCarouselOffset: number;
   caseStudyOffset: number;
-  testimonialIndex: number;
   clientLogoOffset: number;
   megaMenuCategoryTab: Record<string, string>;
 }
@@ -20,7 +19,6 @@ const initialState: HomeState = {
   activeProductTab: 'access-control-time-attendance',
   productCarouselOffset: 0,
   caseStudyOffset: 0,
-  testimonialIndex: 0,
   clientLogoOffset: 0,
   megaMenuCategoryTab: {
     solution: 'video-surveillance',
@@ -65,14 +63,6 @@ const homeSlice = createSlice({
       if (total <= 0) return;
       state.caseStudyOffset = (state.caseStudyOffset + delta + total) % total;
     },
-    setTestimonialIndex(state, action: PayloadAction<number>) {
-      state.testimonialIndex = action.payload;
-    },
-    shiftTestimonials(state, action: PayloadAction<{ delta: number; total: number }>) {
-      const { delta, total } = action.payload;
-      if (total <= 0) return;
-      state.testimonialIndex = (state.testimonialIndex + delta + total) % total;
-    },
     shiftClientLogos(state, action: PayloadAction<{ delta: number; total: number }>) {
       const { delta, total } = action.payload;
       if (total <= 0) return;
@@ -93,8 +83,6 @@ export const {
   setActiveProductTab,
   shiftProductCarousel,
   shiftCaseStudies,
-  setTestimonialIndex,
-  shiftTestimonials,
   shiftClientLogos,
   setMegaMenuCategoryTab,
 } = homeSlice.actions;

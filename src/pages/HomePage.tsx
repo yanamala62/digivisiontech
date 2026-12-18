@@ -8,15 +8,14 @@ import {
   setActiveProductTab,
   setActiveSolutionTab,
   setHeroSlide,
-  setTestimonialIndex,
   shiftClientLogos,
   shiftProductCarousel,
   shiftSolutionCarousel,
-  shiftTestimonials,
 } from '../store/slices/homeSlice';
 import { SOLUTION_TABS } from '../data/solutionsData';
 import { PRODUCT_TABS } from '../data/productsData';
 import { CardIllustrationSvg, ClientLogoBadge } from '../components/common/MatrixIllustrations';
+import { ClientProjectsCarousel } from '../components/home/ClientProjectsCarousel';
 import {
   INDUSTRY_ICON_IMAGES,
   MEDIA_CARD_IMAGES,
@@ -55,7 +54,7 @@ export const HomePage: React.FC = () => {
     solutions,
     products,
     industries,
-    testimonials,
+    clientProjects,
     clientLogos,
     stats,
     mediaHighlights,
@@ -66,7 +65,6 @@ export const HomePage: React.FC = () => {
     solutionCarouselOffset,
     activeProductTab,
     productCarouselOffset,
-    testimonialIndex,
     clientLogoOffset,
   } = useAppSelector((s) => s.home);
 
@@ -88,13 +86,11 @@ export const HomePage: React.FC = () => {
   const visibleProducts = windowSlice(filteredProducts, productCarouselOffset, 4);
 
   const visibleLogos = windowSlice(clientLogos, clientLogoOffset, 6);
-  const activeTestimonial = testimonials[testimonialIndex] || testimonials[0];
 
   const pausedRef = useRef({
     hero: false,
     solutions: false,
     products: false,
-    testimonials: false,
     logos: false,
   });
 
@@ -117,12 +113,6 @@ export const HomePage: React.FC = () => {
       }
     }, 5000);
 
-    const testTimer = window.setInterval(() => {
-      if (!pausedRef.current.testimonials && testimonials.length > 1) {
-        dispatch(shiftTestimonials({ delta: 1, total: testimonials.length }));
-      }
-    }, 6000);
-
     const logoTimer = window.setInterval(() => {
       if (!pausedRef.current.logos && clientLogos.length > 6) {
         dispatch(shiftClientLogos({ delta: 1, total: clientLogos.length }));
@@ -133,7 +123,6 @@ export const HomePage: React.FC = () => {
       window.clearInterval(heroTimer);
       window.clearInterval(solTimer);
       window.clearInterval(prodTimer);
-      window.clearInterval(testTimer);
       window.clearInterval(logoTimer);
     };
   }, [
@@ -141,7 +130,6 @@ export const HomePage: React.FC = () => {
     heroSlides.length,
     filteredSolutions.length,
     filteredProducts.length,
-    testimonials.length,
     clientLogos.length,
   ]);
   const activeProductDomainPath =
@@ -418,54 +406,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Testimonials + Client Logos */}
-      <section className="mx-section mx-bg-light" data-testid="testimonials-section">
+      {/* 5. Completed Client Projects Carousel + Partner Brands */}
+      <section className="mx-section mx-bg-light" data-testid="client-projects-section">
         <div className="mx-container">
-          <div
-            className="mx-testimonial-box"
-            onMouseEnter={() => { pausedRef.current.testimonials = true; }}
-            onMouseLeave={() => { pausedRef.current.testimonials = false; }}
-          >
-            <img src="/wp-content/uploads/2023/07/quote-icon.svg" alt="Quote" width={36} height={36} className="mx-quote-img" />
-            <div className="mx-testimonial-controls">
-              <button
-                type="button"
-                className="mx-carousel-nav prev"
-                aria-label="Previous testimonial"
-                onClick={() =>
-                  dispatch(shiftTestimonials({ delta: -1, total: testimonials.length }))
-                }
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <p className="mx-testimonial-quote">{activeTestimonial.quote}</p>
-              <button
-                type="button"
-                className="mx-carousel-nav next"
-                aria-label="Next testimonial"
-                onClick={() =>
-                  dispatch(shiftTestimonials({ delta: 1, total: testimonials.length }))
-                }
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-            <div className="mx-testimonial-author">
-              <strong>{activeTestimonial.author}</strong>
-              <span>{activeTestimonial.role}</span>
-            </div>
-            <div className="mx-testimonial-dots">
-              {testimonials.map((t, idx) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-label={`Testimonial ${idx + 1}`}
-                  className={`mx-dot dark ${idx === testimonialIndex ? 'is-active' : ''}`}
-                  onClick={() => dispatch(setTestimonialIndex(idx))}
-                />
-              ))}
-            </div>
-          </div>
+          <ClientProjectsCarousel projects={clientProjects} />
 
           <h3 className="mx-brands-heading">Our Partner Brands</h3>
           <div

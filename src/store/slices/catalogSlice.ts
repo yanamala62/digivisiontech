@@ -4,21 +4,21 @@ import { PRODUCTS_DATA } from '../../data/productsData';
 import {
   CASE_STUDIES_DATA,
   CLIENT_LOGOS,
+  CLIENT_PROJECTS_DATA,
   HERO_SLIDES,
   INDUSTRIES_DATA,
   INFO_PAGES,
   MEDIA_HIGHLIGHTS,
   STATS_COUNTERS,
-  TESTIMONIALS_DATA,
 } from '../../data/homeExtraData';
 import {
   CaseStudyItem,
+  ClientProjectItem,
   HeroSlide,
   IndustryItem,
   InfoPageData,
   ProductItem,
   SolutionItem,
-  TestimonialItem,
 } from '../../types/site';
 
 interface CatalogState {
@@ -27,7 +27,7 @@ interface CatalogState {
   products: ProductItem[];
   industries: IndustryItem[];
   caseStudies: CaseStudyItem[];
-  testimonials: TestimonialItem[];
+  clientProjects: ClientProjectItem[];
   clientLogos: string[];
   stats: typeof STATS_COUNTERS;
   mediaHighlights: typeof MEDIA_HIGHLIGHTS;
@@ -40,7 +40,7 @@ const initialState: CatalogState = {
   products: PRODUCTS_DATA,
   industries: INDUSTRIES_DATA,
   caseStudies: CASE_STUDIES_DATA,
-  testimonials: TESTIMONIALS_DATA,
+  clientProjects: CLIENT_PROJECTS_DATA,
   clientLogos: CLIENT_LOGOS,
   stats: STATS_COUNTERS,
   mediaHighlights: MEDIA_HIGHLIGHTS,
