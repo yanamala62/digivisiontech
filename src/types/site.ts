@@ -116,11 +116,16 @@ export interface CaseStudyItem {
   impact: string[];
 }
 
-export interface TestimonialItem {
+export interface ClientProjectItem {
   id: string;
-  quote: string;
-  author: string;
-  role: string;
+  companyName: string;
+  industry: string;
+  location: string;
+  statusLabel: string;
+  projectSummary: string;
+  services: string[];
+  iconKey: 'smart-home' | 'industrial' | 'civil' | 'manufacturing' | 'corporate';
+  accentColor: string;
 }
 
 export interface InfoPageData {

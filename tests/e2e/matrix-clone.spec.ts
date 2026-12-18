@@ -49,9 +49,6 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     const viewAllBg = await page.getByTestId('view-all-products-btn').evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(viewAllBg).toBe('rgb(10, 107, 214)');
 
-    const cookieBtnBg = await page.getByTestId('cookie-allow-btn').evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(cookieBtnBg).toBe('rgb(10, 107, 214)');
-
     const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(bodyFont.toLowerCase()).toContain('open sans');
 
@@ -183,7 +180,7 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page.getByTestId('contact-page')).toBeVisible();
   });
 
-  test('verifies all major routes, Footer links, Newsletter, Contact page, and Cookie banner', async ({ page }) => {
+  test('verifies all major routes, Footer links, Newsletter, Contact page, and no Cookie banner', async ({ page }) => {
     const routes = [
       '/video-surveillance/',
       '/access-control/',
@@ -211,11 +208,19 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page.locator('.mx-legal-links a')).toHaveCount(0);
     await expect(page.locator('.mx-legal-links span')).toHaveCount(5);
     await expect(page.locator('.mx-footer-badges')).toHaveCount(0);
-    await expect(page.getByTestId('testimonials-section').locator('.mx-logo-pill img')).toHaveCount(6);
+    await expect(page.getByTestId('client-projects-section').locator('.mx-logo-pill img')).toHaveCount(6);
+    const projectsCarousel = page.getByTestId('client-projects-carousel');
+    await expect(projectsCarousel).toBeVisible();
+    await expect(projectsCarousel).toContainText('Otton Technologies Pvt Ltd');
+    await expect(projectsCarousel).toContainText('Sri Sri Engineering Enterprises');
+    await expect(projectsCarousel).toContainText('Sri K Chowder Reddy and Co');
+    await expect(projectsCarousel).toContainText('Sree Craft');
+    await expect(projectsCarousel).toContainText('Satcon Technologies Private Limited');
+    await expect(projectsCarousel).toContainText('Project Completed');
+    await page.getByTestId('projects-autoplay-toggle').click();
+    await expect(page.getByTestId('projects-autoplay-toggle')).toContainText('Paused');
 
-    await expect(page.getByTestId('cookie-notice')).toBeVisible();
-    await page.getByTestId('cookie-allow-btn').click();
-    await expect(page.getByTestId('cookie-notice')).toBeHidden();
+    await expect(page.getByTestId('cookie-notice')).toHaveCount(0);
 
     const sentPayloads: string[] = [];
     await page.route(/formspree\.io\/f\/|api\.web3forms\.com\/submit/, async (route) => {
