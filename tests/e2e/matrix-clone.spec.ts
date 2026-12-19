@@ -216,6 +216,10 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(projectsCarousel).toContainText('Sri K Chowder Reddy and Co');
     await expect(projectsCarousel).toContainText('Sree Craft');
     await expect(projectsCarousel).toContainText('Satcon Technologies Private Limited');
+    await expect(projectsCarousel).toContainText('Y-Element Engineering');
+    await expect(projectsCarousel).toContainText('Zenline Corporate Office');
+    await expect(projectsCarousel).toContainText('Envato Lifestyle');
+    await expect(projectsCarousel).toContainText('The Commissioner Of Health & Family Welfare');
     await expect(projectsCarousel).toContainText('Project Completed');
     await page.getByTestId('projects-autoplay-toggle').click();
     await expect(page.getByTestId('projects-autoplay-toggle')).toContainText('Paused');
