@@ -577,7 +577,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       },
     ],
     cards: [
-      { title: 'M Shiva Kumar', description: "Chief Executive Officer — Leading Digivision Technologies' vision in security, surveillance, access control, and telecom innovation.", tag: 'CEO' },
+      { title: 'M Shiva Krishna', description: "Chief Executive Officer — Leading Digivision Technologies' vision in security, surveillance, access control, and telecom innovation.", tag: 'CEO' },
       { title: 'Engineering & R&D Leadership', description: 'Leading 250+ engineers across Embedded Systems, Cloud Platforms, and Video AI.', tag: 'R&D' },
       { title: 'Global Sales & Channel Leadership', description: 'Expanding Digivision Technologies footprint across 50+ countries and 4,000+ partner organizations.', tag: 'Global Ops' },
     ],
