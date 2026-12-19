@@ -415,6 +415,54 @@ export const CLIENT_PROJECTS_DATA: ClientProjectItem[] = [
     iconKey: 'corporate',
     accentColor: '#0A6BD6',
   },
+  {
+    id: 'cp-yelement',
+    companyName: 'Y-Element Engineering',
+    industry: 'Government Tender & Engineering Solutions',
+    location: 'India',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Delivered reliable IP video surveillance, workforce attendance, and structured networking infrastructure for engineering and tender-driven operations—backed by ongoing technical support.',
+    services: ['IP Video Surveillance', 'Biometric Attendance', 'Structured Networking', 'AMC Support'],
+    iconKey: 'industrial',
+    accentColor: '#F59E0B',
+  },
+  {
+    id: 'cp-zenline',
+    companyName: 'Zenline Corporate Office',
+    industry: 'Metal Construction & Custom Fabrication',
+    location: 'Kavuri Hills, Madhapur, Hyderabad',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Implemented office IP video surveillance, controlled door access, and structured enterprise connectivity for building components and custom fabrication operations—with continuous maintenance and support.',
+    services: ['Office IP CCTV', 'Access Control', 'Structured Networking', 'AMC Support'],
+    iconKey: 'civil',
+    accentColor: '#A855F7',
+  },
+  {
+    id: 'cp-envato',
+    companyName: 'Envato Lifestyle',
+    industry: 'Lifestyle & Corporate Office',
+    location: 'Kakatiya Hills, Madhapur, Hyderabad',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Deployed HD indoor video surveillance, biometric access and attendance systems, and reliable office networking—supported continuously for smooth day-to-day operations.',
+    services: ['Indoor IP CCTV', 'Biometric Access Control', 'Office Networking', 'AMC Support'],
+    iconKey: 'corporate',
+    accentColor: '#14B8A6',
+  },
+  {
+    id: 'cp-chfw',
+    companyName: 'The Commissioner Of Health & Family Welfare',
+    industry: 'Government Healthcare Department',
+    location: 'Andhra Pradesh',
+    statusLabel: 'Project Completed • Ongoing Support',
+    projectSummary:
+      'Deployed dependable IP video surveillance, biometric attendance, and structured networking solutions for public healthcare administration—backed by continuous technical support.',
+    services: ['Video Conferencing','Sound Systems', 'IP Video Surveillance', 'Structured Networking', 'AMC Support'],
+    iconKey: 'corporate',
+    accentColor: '#22C55E',
+  },
 ];
 
 export const CLIENT_LOGOS = [
