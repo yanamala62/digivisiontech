@@ -142,7 +142,7 @@ export interface InfoPageData {
   }[];
   cards?: {
     title: string;
-    description: string;
+    description?: string;
     tag?: string;
     path?: string;
   }[];

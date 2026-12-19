@@ -67,7 +67,7 @@ export const InfoGenericPage: React.FC = () => {
                     <div key={c.title} className="mx-feature-box">
                       {c.tag && <span className="mx-diagram-badge">{c.tag}</span>}
                       <h3>{c.title}</h3>
-                      <p>{c.description}</p>
+                      {c.description && <p>{c.description}</p>}
                     </div>
                   ))}
                 </div>
