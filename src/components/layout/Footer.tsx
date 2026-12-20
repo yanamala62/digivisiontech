@@ -12,6 +12,7 @@ export const Footer: React.FC = () => {
   const dispatch = useAppDispatch();
   const newsletterMessage = useAppSelector((s) => s.forms.newsletterMessage);
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -32,6 +33,7 @@ export const Footer: React.FC = () => {
       await sendFormEmail({
         subject: `New Newsletter Subscriber - ${email.trim()}`,
         replyTo: email.trim(),
+        honeypot: website,
         fields: {
           subscriberEmail: email.trim(),
           source: 'Footer Newsletter',
@@ -112,6 +114,16 @@ export const Footer: React.FC = () => {
           <div className="mx-footer-col">
             <h3>Subscribe to Newsletter</h3>
             <form className="mx-newsletter-form" onSubmit={handleSubscribe}>
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+              />
               <label className="mx-nl-label">
                 Email <span className="mx-req">(Required)</span>
                 <input

@@ -5,6 +5,7 @@ node_modules/
 dist/
 build/
 *.tsbuildinfo
+.wrangler/
 
 # Test & debug artifacts
 test-results/

@@ -1,65 +1,45 @@
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const DEFAULT_EMAIL_ENDPOINT = '/api/send-email';
 const REQUEST_TIMEOUT_MS = 15000;
 
 export interface FormEmailPayload {
   subject: string;
   replyTo?: string;
   fields: Record<string, string>;
+  honeypot?: string;
 }
 
 /**
- * Sends a form submission directly from the browser (no backend required).
- * Uses Formspree when VITE_FORMSPREE_ENDPOINT is set, otherwise Web3Forms
- * via VITE_WEB3FORMS_ACCESS_KEY.
+ * Sends a form submission via the Cloudflare Worker endpoint (/api/send-email),
+ * which delivers mail directly using Cloudflare Email Service (send_email binding).
+ * Set VITE_EMAIL_ENDPOINT only if you need to override the endpoint URL.
  */
 export async function sendFormEmail({
   subject,
   replyTo,
   fields,
+  honeypot = '',
 }: FormEmailPayload): Promise<void> {
-  const formspreeEndpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT || '').trim();
-  const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
-
-  if (!formspreeEndpoint && !web3FormsKey) {
-    throw new Error('Email service is not configured.');
-  }
+  const endpoint = (import.meta.env.VITE_EMAIL_ENDPOINT || DEFAULT_EMAIL_ENDPOINT).trim();
 
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   let response: Response;
   try {
-    if (formspreeEndpoint) {
-      response = await fetch(formspreeEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: subject,
-          ...(replyTo ? { _replyto: replyTo } : {}),
-          ...fields,
-        }),
-        signal: controller.signal,
-      });
-    } else {
-      const formData = new FormData();
-      formData.append('access_key', web3FormsKey);
-      formData.append('subject', subject);
-      formData.append('from_name', fields.name || 'Digivision Technologies Website');
-      if (replyTo) {
-        formData.append('replyto', replyTo);
-      }
-      for (const [key, value] of Object.entries(fields)) {
-        formData.append(key, value);
-      }
-      response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: 'POST',
-        body: formData,
-        signal: controller.signal,
-      });
-    }
+    response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        subject,
+        ...(replyTo ? { replyTo } : {}),
+        fields,
+        honeypot,
+      }),
+      signal: controller.signal,
+    });
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new Error('Email service timed out. Please try again in a moment.');
@@ -76,9 +56,7 @@ export async function sendFormEmail({
     error?: string;
   };
 
-  const succeeded = formspreeEndpoint
-    ? response.ok && data.ok !== false
-    : response.ok && (data.success === true || data.success === 'true');
+  const succeeded = response.ok && data.ok !== false && data.success !== false;
 
   if (!succeeded) {
     throw new Error(data.message || data.error || 'Unable to send email right now. Please try again.');

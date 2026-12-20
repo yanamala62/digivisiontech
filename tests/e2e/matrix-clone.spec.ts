@@ -237,12 +237,12 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page.getByTestId('cookie-notice')).toHaveCount(0);
 
     const sentPayloads: string[] = [];
-    await page.route(/formspree\.io\/f\/|api\.web3forms\.com\/submit/, async (route) => {
+    await page.route(/\/api\/send-email$/, async (route) => {
       sentPayloads.push(route.request().postData() || '');
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ ok: true, success: true, message: 'The form was submitted successfully.' }),
+        body: JSON.stringify({ ok: true, success: true, message: 'Email sent successfully.' }),
       });
     });
 
@@ -262,7 +262,7 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(contactPage).toContainText('+91 86888 29129');
     await expect(contactPage).toContainText('As Rao Nagar, Hyderabad');
     await expect(contactPage).toContainText('East Godavari - 533249');
-    await contactPage.locator('input[type="text"]').first().fill('Anita Patel');
+    await contactPage.getByLabel(/Full Name/i).fill('Anita Patel');
     await contactPage.locator('input[type="email"]').fill('anita@example.com');
     await contactPage.locator('input[type="tel"]').fill('9988776655');
     await page.getByTestId('contact-submit-btn').click();
