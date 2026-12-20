@@ -687,6 +687,104 @@ const SEEDS: ProductSeed[] = [
     usps: [{ title: 'Cloud & Data-Center Ready UC', bullets: ['Runs on standard virtual machines', 'Supports up to 2,000+ SIP extensions'], visualKey: 'central' }],
     specs: [{ group: 'Deployment', rows: [{ label: 'Hypervisors', value: 'VMware, KVM, Hyper-V, Cloud' }] }],
   },
+  // Wi-Fi & Networking
+  {
+    slug: 'wifi7-ceiling-mount-access-points',
+    title: 'Ceiling-Mount Wi-Fi 7 / 6 Access Points',
+    shortTitle: 'Ceiling Wi-Fi APs',
+    subtitle: 'High-Density Enterprise Wireless with Seamless Roaming & Cloud Control',
+    category: 'wifi-networking',
+    domains: ['wifi-networking'],
+    diagramVariant: 'wifi-network',
+    overview: 'Enterprise ceiling-mount Wi-Fi 7 and Wi-Fi 6 access points built for offices, schools, hospitals, and large venues—delivering multi-gigabit speeds, MLO, OFDMA, and effortless cloud management.',
+    usps: [
+      { title: 'Next-Gen Multi-Gigabit Wireless', bullets: ['Wi-Fi 7 / Wi-Fi 6 tri-band & dual-band options', '320 MHz channels, 4K-QAM & Multi-Link Operation (MLO)', 'Fast roaming (802.11k/v/r) for uninterrupted calls'], visualKey: 'wifi-ap' },
+      { title: 'Sleek Ceiling Mount & PoE+ Power', bullets: ['Single-cable 2.5G / 1G PoE+ installation', 'Centralized Zero-Touch Provisioning via SDN Controller'], visualKey: 'wifi-controller' },
+    ],
+    specs: [
+      { group: 'Wireless', rows: [{ label: 'Standards', value: 'IEEE 802.11be / ax (Wi-Fi 7 / 6)' }, { label: 'Uplink', value: '2.5G / 10G Ethernet with PoE+ / PoE++' }, { label: 'Management', value: 'SDN Cloud, Hardware & Software Controller' }] },
+    ],
+  },
+  {
+    slug: 'in-wall-plate-wifi-access-points',
+    title: 'In-Wall Plate Wi-Fi Access Points',
+    shortTitle: 'Wall-Plate APs',
+    subtitle: 'Discreet In-Room Wi-Fi & Gigabit Ports for Hotels and Apartments',
+    category: 'wifi-networking',
+    domains: ['wifi-networking'],
+    diagramVariant: 'wifi-network',
+    overview: 'Slim wall-plate access points designed to mount cleanly over standard junction boxes—providing private per-room Wi-Fi, PPSK isolation, and Gigabit pass-through ports for IPTV and VoIP phones.',
+    usps: [
+      { title: 'All-in-One In-Room Connectivity', bullets: ['Dual-band Wi-Fi 6 coverage inside every suite or apartment', 'Multiple Gigabit downlink ports with PoE pass-through', 'Per-room VLAN & PPSK password isolation'], visualKey: 'wifi-wallplate' },
+    ],
+    specs: [
+      { group: 'Hardware', rows: [{ label: 'Mounting', value: 'Standard Wall Junction Box' }, { label: 'Ports', value: '1× PoE Uplink + 3× GbE Downlink (1× PoE Out)' }] },
+    ],
+  },
+  {
+    slug: 'outdoor-wifi-and-wireless-bridges',
+    title: 'Outdoor APs & PtP/PtMP Wireless Bridges',
+    shortTitle: 'Outdoor AP & Bridge',
+    subtitle: 'IP67 Weatherproof Wireless Coverage & Long-Distance Site Links',
+    category: 'wifi-networking',
+    domains: ['wifi-networking'],
+    diagramVariant: 'wifi-network',
+    overview: 'Ruggedized outdoor Wi-Fi access points and directional Point-to-Point / Point-to-Multi-Point wireless bridges engineered to connect yards, warehouses, parking lots, and remote CCTV poles without trenching.',
+    usps: [
+      { title: 'Built for Harsh Outdoor Environments', bullets: ['IP66 / IP67 weatherproof enclosure with lightning protection', 'Long-distance 5 GHz directional backhaul links', 'Pole and wall mounting hardware included'], visualKey: 'wifi-outdoor' },
+    ],
+    specs: [
+      { group: 'Environment', rows: [{ label: 'Protection', value: 'IP66 / IP67 Weatherproof + Surge Protection' }, { label: 'Modes', value: 'Outdoor AP, Mesh, PtP & PtMP Bridge' }] },
+    ],
+  },
+  {
+    slug: 'managed-poe-network-switches',
+    title: 'L2+/L3 Managed PoE+ / PoE++ Switches',
+    shortTitle: 'Managed PoE Switches',
+    subtitle: 'Multi-Gigabit & 10G SFP+ Switching for Wi-Fi, CCTV & Access Control',
+    category: 'wifi-networking',
+    domains: ['wifi-networking'],
+    diagramVariant: 'wifi-network',
+    overview: 'Comprehensive range of smart, L2+, and L3 managed switches featuring 1G/2.5G PoE+/PoE++ access ports and 10G SFP+ fiber uplinks—purpose-built to power APs, IP cameras, and enterprise backbones.',
+    usps: [
+      { title: 'High-Power PoE & Surveillance Reliability', bullets: ['PoE Auto Recovery automatically reboots unresponsive cameras', 'Dedicated Surveillance & Voice VLANs with QoS', '10G SFP+ fiber uplinks prevent video bottlenecks'], visualKey: 'wifi-switch' },
+    ],
+    specs: [
+      { group: 'Switching', rows: [{ label: 'Port Options', value: '8 / 16 / 24 / 48-Port GbE & 2.5G Multi-Gig' }, { label: 'Uplinks', value: 'SFP / 10G SFP+ Fiber Slots' }, { label: 'PoE Standard', value: '802.3af/at/bt (PoE / PoE+ / PoE++)' }] },
+    ],
+  },
+  {
+    slug: 'multi-wan-vpn-security-gateways',
+    title: 'Multi-WAN VPN Security Gateways',
+    shortTitle: 'VPN Gateways',
+    subtitle: 'Dual-Fiber Load Balancing, 4G/5G Failover & Enterprise Firewall',
+    category: 'wifi-networking',
+    domains: ['wifi-networking'],
+    diagramVariant: 'wifi-network',
+    overview: 'Reliable wired and integrated security gateways offering multi-WAN load balancing, automatic cellular failover, high-throughput IPSec/SSL/OpenVPN tunnels, and stateful firewall protection.',
+    usps: [
+      { title: 'Always-On Business Continuity', bullets: ['Multi-WAN load balancing across dual fiber lines', 'Automatic 4G/5G failover keeps branches online', 'IPSec, OpenVPN, L2TP & WireGuard VPN support'], visualKey: 'wifi-gateway' },
+    ],
+    specs: [
+      { group: 'Security & Routing', rows: [{ label: 'WAN Interfaces', value: 'Multi-WAN RJ45 / SFP + USB Failover' }, { label: 'Security', value: 'SPI Firewall, DoS Defense, ACL, DPI' }] },
+    ],
+  },
+  {
+    slug: 'sdn-cloud-and-hardware-controllers',
+    title: 'SDN Cloud & Hardware Controllers',
+    shortTitle: 'SDN Controllers',
+    subtitle: 'Unified Multi-Site Management with Zero-Touch Provisioning',
+    category: 'wifi-networking',
+    domains: ['wifi-networking'],
+    diagramVariant: 'wifi-network',
+    overview: 'Flexible SDN management platform available as dedicated hardware appliances, on-premise software, or cloud-based controllers—centralizing APs, switches, and gateways under one pane of glass.',
+    usps: [
+      { title: 'Effortless Multi-Site Operations', bullets: ['Zero-Touch Provisioning (ZTP) for rapid branch rollouts', 'Real-time network topology map & client analytics', 'Captive portal, PPSK, voucher & role-based admin access'], visualKey: 'wifi-controller' },
+    ],
+    specs: [
+      { group: 'Platform', rows: [{ label: 'Deployment', value: 'Cloud-Based / Hardware Appliance / Software' }, { label: 'Access', value: 'Web Console & Mobile App Management' }] },
+    ],
+  },
 ];
 
 const DEFAULT_PROD_FEATURES = [
@@ -723,7 +821,16 @@ export const PRODUCTS_DATA: ProductItem[] = SEEDS.map((s, idx) => ({
             { title: 'Hybrid Communication', path: '/solution/hybrid-communication-solution/' },
             { title: 'Enterprise Mobility', path: '/solution/enterprise-mobility-solution/' },
           ]
-        : [
+        : s.category === 'wifi-networking'
+          ? [
+              { title: 'Enterprise & Office Wi-Fi', path: '/solution/enterprise-office-wifi-solution/' },
+              { title: 'High-Density Campus Wi-Fi', path: '/solution/high-density-campus-wifi-solution/' },
+              { title: 'Hospitality & MDU Wi-Fi', path: '/solution/hospitality-mdu-wifi-solution/' },
+              { title: 'Outdoor & Wireless Bridges', path: '/solution/outdoor-wireless-bridge-solution/' },
+              { title: 'PoE Switches for Surveillance', path: '/solution/poe-surveillance-switching-solution/' },
+              { title: 'Cloud-Managed SDN Networking', path: '/solution/cloud-managed-sdn-networking-solution/' },
+            ]
+          : [
             { title: 'Time and Attendance', path: '/solution/time-attendance-solution/' },
             { title: 'Access Control', path: '/solution/access-control-solution/' },
             { title: 'Visitor Management', path: '/solution/visitor-management-solution/' },
@@ -737,6 +844,7 @@ export const PRODUCTS_DATA: ProductItem[] = SEEDS.map((s, idx) => ({
 
 export const PRODUCT_TABS: { key: ProductTabKey; label: string }[] = [
   { key: 'video-surveillance', label: 'Video Surveillance' },
+  { key: 'wifi-networking', label: 'Wi-Fi & Networking' },
   { key: 'access-control-time-attendance', label: 'Access Control | Time-Attendance' },
   { key: 'telecom', label: 'Telecom' },
 ];

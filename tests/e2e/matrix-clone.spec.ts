@@ -100,12 +100,20 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await page.getByTestId('solution-tab-telecom').click();
     await expect(page.getByTestId('solution-card-fixed-media-gateways')).toBeVisible();
 
+    await page.getByTestId('solution-tab-wifi-networking').click();
+    await expect(page.getByTestId('solution-tab-wifi-networking')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('solution-card-enterprise-office-wifi-solution')).toBeVisible();
+
     await page.getByTestId('product-tab-video-surveillance').click();
     await expect(page.getByTestId('product-tab-video-surveillance')).toHaveAttribute('aria-selected', 'true');
     await page.getByRole('button', { name: 'next product slide' }).click();
 
     await page.getByTestId('product-tab-telecom').click();
     await expect(page.getByTestId('product-card-simado-gfx11-gsm-fct-gateway')).toBeVisible();
+
+    await page.getByTestId('product-tab-wifi-networking').click();
+    await expect(page.getByTestId('product-tab-wifi-networking')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('product-card-wifi7-ceiling-mount-access-points')).toBeVisible();
   });
 
   test('navigates from cards to Solution and Product detail pages with SVG diagrams', async ({ page }) => {

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+  <rect width="960" height="420" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <!-- Title band -->
+  <text x="480" y="34" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0F1E36" text-anchor="middle">Digivision Cloud-Managed Wi-Fi &amp; SDN Networking Architecture</text>
+  <text x="480" y="52" font-family="Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="middle">Zero-Touch Provisioning • Unified Control Plane • VLAN / PPSK Segmentation • PoE++ Power Delivery</text>
+
+  <!-- Tier 1: Cloud + ISP -->
+  <rect x="60" y="76" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#0A6BD6" stroke-width="1.8"/>
+  <text x="165" y="102" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0A6BD6" text-anchor="middle">Multi-WAN ISP / Fiber</text>
+  <text x="165" y="121" font-family="Arial, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Dual Fiber + 4G/5G Failover</text>
+  <text x="165" y="136" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Load Balancing &amp; Redundancy</text>
+
+  <rect x="375" y="76" width="210" height="72" rx="10" fill="#E6F7F8" stroke="#00A1AC" stroke-width="2"/>
+  <text x="480" y="102" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#007E87" text-anchor="middle">SDN Cloud Controller</text>
+  <text x="480" y="121" font-family="Arial, sans-serif" font-size="10.5" fill="#0F1E36" text-anchor="middle">Cloud / Hardware / Software</text>
+  <text x="480" y="136" font-family="Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">Multi-Site • ZTP • AI Optimization</text>
+
+  <rect x="690" y="76" width="210" height="72" rx="10" fill="#FFFFFF" stroke="#6CC24A" stroke-width="1.8"/>
+  <text x="795" y="102" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">Admin &amp; Captive Portal</text>
+  <text x="795" y="121" font-family="Arial, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Real-Time Topology &amp; Alerts</text>
+  <text x="795" y="136" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Guest Wi-Fi / PPSK / Vouchers</text>
+
+  <!-- Links Tier 1 to Tier 2 -->
+  <line x1="270" y1="112" x2="375" y2="112" stroke="#0A6BD6" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="585" y1="112" x2="690" y2="112" stroke="#00A1AC" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="165" y1="148" x2="165" y2="180" stroke="#0A6BD6" stroke-width="2.2"/>
+  <line x1="480" y1="148" x2="480" y2="180" stroke="#00A1AC" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+  <!-- Tier 2: Core Routing & Switching -->
+  <rect x="60" y="180" width="270" height="68" rx="10" fill="#0F1E36"/>
+  <text x="195" y="207" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Multi-WAN VPN Security Gateway</text>
+  <text x="195" y="226" font-family="Arial, sans-serif" font-size="10.5" fill="#94A3B8" text-anchor="middle">Firewall • IPSec / SSL VPN • DPI • QoS</text>
+
+  <rect x="370" y="180" width="220" height="68" rx="10" fill="#0F1E36" stroke="#00A1AC" stroke-width="1.6"/>
+  <text x="480" y="207" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#38BDF8" text-anchor="middle">Core L3 Fiber Switch</text>
+  <text x="480" y="226" font-family="Arial, sans-serif" font-size="10.5" fill="#CBD5E1" text-anchor="middle">10G / 25G SFP+ Aggregation</text>
+
+  <rect x="630" y="180" width="270" height="68" rx="10" fill="#0F1E36"/>
+  <text x="765" y="207" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Managed PoE+ / PoE++ Switches</text>
+  <text x="765" y="226" font-family="Arial, sans-serif" font-size="10.5" fill="#94A3B8" text-anchor="middle">2.5G / 1G • VLAN • Loop Protection</text>
+
+  <!-- Backbone links -->
+  <line x1="330" y1="214" x2="370" y2="214" stroke="#00A1AC" stroke-width="3"/>
+  <line x1="590" y1="214" x2="630" y2="214" stroke="#00A1AC" stroke-width="3"/>
+
+  <!-- Distribution bus to Tier 3 -->
+  <line x1="480" y1="248" x2="480" y2="274" stroke="#64748B" stroke-width="2"/>
+  <line x1="765" y1="248" x2="765" y2="274" stroke="#00A1AC" stroke-width="2"/>
+  <line x1="125" y1="274" x2="835" y2="274" stroke="#00A1AC" stroke-width="2"/>
+  <line x1="125" y1="274" x2="125" y2="296" stroke="#00A1AC" stroke-width="2"/>
+  <line x1="302" y1="274" x2="302" y2="296" stroke="#00A1AC" stroke-width="2"/>
+  <line x1="480" y1="274" x2="480" y2="296" stroke="#00A1AC" stroke-width="2"/>
+  <line x1="658" y1="274" x2="658" y2="296" stroke="#00A1AC" stroke-width="2"/>
+  <line x1="835" y1="274" x2="835" y2="296" stroke="#00A1AC" stroke-width="2"/>
+
+  <!-- Tier 3: Endpoint Scenarios -->
+  <rect x="46" y="296" width="158" height="82" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="46" y="296" width="158" height="6" rx="3" fill="#00A1AC"/>
+  <text x="125" y="325" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F1E36" text-anchor="middle">Ceiling Wi-Fi 7 / 6 APs</text>
+  <text x="125" y="344" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">High-Density Offices</text>
+  <text x="125" y="360" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Campus &amp; Auditoriums</text>
+
+  <rect x="223" y="296" width="158" height="82" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="223" y="296" width="158" height="6" rx="3" fill="#0A6BD6"/>
+  <text x="302" y="325" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F1E36" text-anchor="middle">Wall-Plate APs</text>
+  <text x="302" y="344" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Hotel Rooms &amp; MDUs</text>
+  <text x="302" y="360" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Per-Room PPSK VLAN</text>
+
+  <rect x="401" y="296" width="158" height="82" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="401" y="296" width="158" height="6" rx="3" fill="#6CC24A"/>
+  <text x="480" y="325" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F1E36" text-anchor="middle">Outdoor &amp; PtP Bridge</text>
+  <text x="480" y="344" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">IP67 Weatherproof</text>
+  <text x="480" y="360" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Building-to-Building Link</text>
+
+  <rect x="579" y="296" width="158" height="82" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="579" y="296" width="158" height="6" rx="3" fill="#F59E0B"/>
+  <text x="658" y="325" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F1E36" text-anchor="middle">IP Cameras &amp; NVRs</text>
+  <text x="658" y="344" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">PoE Surveillance VLAN</text>
+  <text x="658" y="360" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Long-Range PoE Mode</text>
+
+  <rect x="756" y="296" width="158" height="82" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="756" y="296" width="158" height="6" rx="3" fill="#A855F7"/>
+  <text x="835" y="325" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F1E36" text-anchor="middle">Access &amp; VoIP Phones</text>
+  <text x="835" y="344" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Biometric Controllers</text>
+  <text x="835" y="360" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Priority Voice QoS</text>
+
+  <!-- Footer legend -->
+  <text x="480" y="402" font-family="Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">Digivision Technologies • Enterprise Security, Surveillance, Telecom &amp; Managed Networking</text>
+</svg>

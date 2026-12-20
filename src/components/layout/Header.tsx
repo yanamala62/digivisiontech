@@ -22,7 +22,7 @@ export const Header: React.FC = () => {
 
   const isMenuActive = (id: string) => {
     const p = location.pathname;
-    if (id === 'solution') return p.startsWith('/solution') || p.startsWith('/video-surveillance') || p.startsWith('/access-control') || p.startsWith('/time-attendance') || p.startsWith('/telecom');
+    if (id === 'solution') return p.startsWith('/solution') || p.startsWith('/video-surveillance') || p.startsWith('/access-control') || p.startsWith('/time-attendance') || p.startsWith('/telecom') || p.startsWith('/wifi-networking');
     if (id === 'products') return p.startsWith('/product');
     if (id === 'industries') return p.startsWith('/industry');
     if (id === 'partners') return p.startsWith('/partner');

@@ -137,7 +137,9 @@ export const HomePage: React.FC = () => {
       ? '/video-surveillance/'
       : activeProductTab === 'telecom'
         ? '/telecom/'
-        : '/access-control/';
+        : activeProductTab === 'wifi-networking'
+          ? '/wifi-networking/'
+          : '/access-control/';
 
   return (
     <div className="mx-home">

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+  <!-- Hotel / Apartment Tower -->
+  <rect x="20" y="24" width="42" height="72" rx="3" fill="#FFFFFF" stroke="#6C6D70" stroke-width="2"/>
+  <rect x="29" y="18" width="24" height="6" rx="1.5" fill="#00A1AC"/>
+  <!-- Rooms grid -->
+  <g stroke="#6C6D70" stroke-width="1.5">
+    <rect x="27" y="32" width="10" height="9" rx="1" fill="#E6F7F8" stroke="#00A1AC"/>
+    <rect x="45" y="32" width="10" height="9" rx="1" fill="#FFFFFF"/>
+    <rect x="27" y="47" width="10" height="9" rx="1" fill="#FFFFFF"/>
+    <rect x="45" y="47" width="10" height="9" rx="1" fill="#E6F7F8" stroke="#00A1AC"/>
+    <rect x="27" y="62" width="10" height="9" rx="1" fill="#E6F7F8" stroke="#00A1AC"/>
+    <rect x="45" y="62" width="10" height="9" rx="1" fill="#FFFFFF"/>
+  </g>
+  <rect x="35" y="81" width="12" height="15" rx="1" fill="#FFFFFF" stroke="#6C6D70" stroke-width="1.8"/>
+  <!-- Wall-plate AP illustration on right -->
+  <rect x="72" y="44" width="26" height="36" rx="3.5" fill="#FFFFFF" stroke="#6C6D70" stroke-width="2"/>
+  <rect x="76" y="48" width="18" height="20" rx="2" fill="#F4F7F8" stroke="#6C6D70" stroke-width="1"/>
+  <!-- Wi-Fi icon on wall-plate -->
+  <circle cx="85" cy="63" r="1.8" fill="#00A1AC"/>
+  <path d="M81 59C83.2 56.8 86.8 56.8 89 59" stroke="#00A1AC" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M78 55.5C81.9 51.6 88.1 51.6 92 55.5" stroke="#00A1AC" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Bottom Ethernet ports -->
+  <rect x="76.5" y="72" width="4.5" height="4" rx="0.8" fill="#6C6D70"/>
+  <rect x="82.75" y="72" width="4.5" height="4" rx="0.8" fill="#00A1AC"/>
+  <rect x="89" y="72" width="4.5" height="4" rx="0.8" fill="#6C6D70"/>
+  <!-- Shield / PPSK badge above wall plate -->
+  <path d="M85 18L96 22V30C96 36.2 91.2 40.6 85 42.5C78.8 40.6 74 36.2 74 30V22L85 18Z" fill="#E6F7F8" stroke="#00A1AC" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M80.8 30.2L83.8 33.2L89.6 27" stroke="#00A1AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Connection line -->
+  <path d="M62 51H72" stroke="#00A1AC" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <line x1="12" y1="96" x2="102" y2="96" stroke="#6C6D70" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

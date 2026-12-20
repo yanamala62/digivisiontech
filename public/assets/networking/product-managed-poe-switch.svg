@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" fill="none">
+  <rect width="260" height="160" rx="12" fill="#F8FAFC"/>
+  <!-- Isometric rack switch top face -->
+  <polygon points="34,54 226,54 238,68 22,68" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+  <!-- Front chassis face -->
+  <rect x="22" y="68" width="216" height="44" rx="4" fill="#0F1E36"/>
+  <rect x="28" y="74" width="204" height="32" rx="2" fill="#1E293B"/>
+  <!-- Rack ears -->
+  <rect x="14" y="74" width="8" height="32" rx="2" fill="#475569"/>
+  <rect x="238" y="74" width="8" height="32" rx="2" fill="#475569"/>
+  <!-- 24 PoE+ ports (2 rows x 8 visible groups) -->
+  <g fill="#00A1AC">
+    <rect x="38" y="80" width="11" height="8" rx="1"/><rect x="52" y="80" width="11" height="8" rx="1"/>
+    <rect x="66" y="80" width="11" height="8" rx="1"/><rect x="80" y="80" width="11" height="8" rx="1"/>
+    <rect x="98" y="80" width="11" height="8" rx="1"/><rect x="112" y="80" width="11" height="8" rx="1"/>
+    <rect x="126" y="80" width="11" height="8" rx="1"/><rect x="140" y="80" width="11" height="8" rx="1"/>
+  </g>
+  <g fill="#38BDF8">
+    <rect x="38" y="92" width="11" height="8" rx="1"/><rect x="52" y="92" width="11" height="8" rx="1"/>
+    <rect x="66" y="92" width="11" height="8" rx="1"/><rect x="80" y="92" width="11" height="8" rx="1"/>
+    <rect x="98" y="92" width="11" height="8" rx="1"/><rect x="112" y="92" width="11" height="8" rx="1"/>
+    <rect x="126" y="92" width="11" height="8" rx="1"/><rect x="140" y="92" width="11" height="8" rx="1"/>
+  </g>
+  <!-- 4x 10G SFP+ fiber uplinks -->
+  <rect x="164" y="80" width="14" height="20" rx="2" fill="#0F1E36" stroke="#6CC24A" stroke-width="1.5"/>
+  <rect x="182" y="80" width="14" height="20" rx="2" fill="#0F1E36" stroke="#6CC24A" stroke-width="1.5"/>
+  <rect x="200" y="80" width="14" height="20" rx="2" fill="#0F1E36" stroke="#00A1AC" stroke-width="1.5"/>
+  <rect x="218" y="80" width="10" height="20" rx="2" fill="#334155"/>
+  <!-- Status LEDs on top face -->
+  <circle cx="42" cy="61" r="2.2" fill="#6CC24A"/>
+  <circle cx="52" cy="61" r="2.2" fill="#00A1AC"/>
+  <circle cx="62" cy="61" r="2.2" fill="#6CC24A"/>
+  <text x="196" y="64" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#0F1E36" text-anchor="middle">10G SFP+</text>
+  <!-- Shadow & badge -->
+  <ellipse cx="130" cy="122" rx="95" ry="6" fill="#CBD5E1" opacity="0.6"/>
+  <rect x="58" y="133" width="144" height="18" rx="9" fill="#E6F7F8"/>
+  <text x="130" y="145" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0F1E36" text-anchor="middle">L2+/L3 Managed PoE+ Switch</text>
+</svg>

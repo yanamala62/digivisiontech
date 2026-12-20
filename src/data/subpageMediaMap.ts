@@ -492,6 +492,84 @@ export const SOLUTION_MEDIA: Record<string, SubpageMedia> = {
       "/wp-content/uploads/2023/06/Shift-Roster-01.svg"
     ],
     "diagrams": []
+  },
+  "enterprise-office-wifi-solution": {
+    "hero": "/assets/networking/product-wifi7-ceiling-ap.svg",
+    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "usps": [
+      "/assets/networking/product-wifi7-ceiling-ap.svg",
+      "/assets/networking/product-multiwan-vpn-gateway.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-architecture-diagram.svg",
+      "/assets/networking/networking-interface-diagram.svg"
+    ]
+  },
+  "high-density-campus-wifi-solution": {
+    "hero": "/assets/networking/solution-high-density-campus-wifi.svg",
+    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "usps": [
+      "/assets/networking/product-wifi7-ceiling-ap.svg",
+      "/assets/networking/product-managed-poe-switch.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-architecture-diagram.svg",
+      "/assets/networking/networking-interface-diagram.svg"
+    ]
+  },
+  "hospitality-mdu-wifi-solution": {
+    "hero": "/assets/networking/product-wall-plate-ap.svg",
+    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "usps": [
+      "/assets/networking/product-wall-plate-ap.svg",
+      "/assets/networking/product-sdn-cloud-controller.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-architecture-diagram.svg",
+      "/assets/networking/networking-interface-diagram.svg"
+    ]
+  },
+  "outdoor-wireless-bridge-solution": {
+    "hero": "/assets/networking/product-outdoor-wireless-bridge.svg",
+    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "usps": [
+      "/assets/networking/product-outdoor-wireless-bridge.svg",
+      "/assets/networking/product-outdoor-wireless-bridge.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-architecture-diagram.svg",
+      "/assets/networking/networking-interface-diagram.svg"
+    ]
+  },
+  "poe-surveillance-switching-solution": {
+    "hero": "/assets/networking/product-managed-poe-switch.svg",
+    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "usps": [
+      "/assets/networking/product-managed-poe-switch.svg",
+      "/assets/networking/product-managed-poe-switch.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-architecture-diagram.svg",
+      "/assets/networking/networking-interface-diagram.svg"
+    ]
+  },
+  "cloud-managed-sdn-networking-solution": {
+    "hero": "/assets/networking/product-sdn-cloud-controller.svg",
+    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "usps": [
+      "/assets/networking/product-sdn-cloud-controller.svg",
+      "/assets/networking/product-sdn-cloud-controller.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-architecture-diagram.svg",
+      "/assets/networking/networking-interface-diagram.svg"
+    ]
   }
 };
 
@@ -1272,6 +1350,73 @@ export const PRODUCT_MEDIA: Record<string, SubpageMedia> = {
       "/wp-content/uploads/2023/09/Contact-Grouping.svg"
     ],
     "diagrams": []
+  },
+  "wifi7-ceiling-mount-access-points": {
+    "hero": "/assets/networking/product-wifi7-ceiling-ap.svg",
+    "usps": [
+      "/assets/networking/product-wifi7-ceiling-ap.svg",
+      "/assets/networking/product-sdn-cloud-controller.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-interface-diagram.svg",
+      "/assets/networking/networking-architecture-diagram.svg"
+    ]
+  },
+  "in-wall-plate-wifi-access-points": {
+    "hero": "/assets/networking/product-wall-plate-ap.svg",
+    "usps": [
+      "/assets/networking/product-wall-plate-ap.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-interface-diagram.svg",
+      "/assets/networking/networking-architecture-diagram.svg"
+    ]
+  },
+  "outdoor-wifi-and-wireless-bridges": {
+    "hero": "/assets/networking/product-outdoor-wireless-bridge.svg",
+    "usps": [
+      "/assets/networking/product-outdoor-wireless-bridge.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-interface-diagram.svg",
+      "/assets/networking/networking-architecture-diagram.svg"
+    ]
+  },
+  "managed-poe-network-switches": {
+    "hero": "/assets/networking/product-managed-poe-switch.svg",
+    "usps": [
+      "/assets/networking/product-managed-poe-switch.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-interface-diagram.svg",
+      "/assets/networking/networking-architecture-diagram.svg"
+    ]
+  },
+  "multi-wan-vpn-security-gateways": {
+    "hero": "/assets/networking/product-multiwan-vpn-gateway.svg",
+    "usps": [
+      "/assets/networking/product-multiwan-vpn-gateway.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-interface-diagram.svg",
+      "/assets/networking/networking-architecture-diagram.svg"
+    ]
+  },
+  "sdn-cloud-and-hardware-controllers": {
+    "hero": "/assets/networking/product-sdn-cloud-controller.svg",
+    "usps": [
+      "/assets/networking/product-sdn-cloud-controller.svg"
+    ],
+    "features": [],
+    "diagrams": [
+      "/assets/networking/networking-interface-diagram.svg",
+      "/assets/networking/networking-architecture-diagram.svg"
+    ]
   }
 };
 
