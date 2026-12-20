@@ -11,12 +11,12 @@
   "send_email": [
     {
       "name": "SEND_EMAIL",
-      "destination_address": "digivisiontech786@gmail.com"
+      "destination_address": "info@digivisiontechnologies.com"
     }
   ],
   "vars": {
     "EMAIL_FROM": "noreply@digivisiontechnologies.com",
-    "EMAIL_TO": "digivisiontech786@gmail.com"
+    "EMAIL_TO": "info@digivisiontechnologies.com"
   },
   "previews": {}
 }

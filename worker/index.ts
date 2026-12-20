@@ -35,7 +35,7 @@ interface RequestPayload {
 }
 
 const DEFAULT_FROM = 'noreply@digivisiontechnologies.com';
-const DEFAULT_TO = 'digivisiontech786@gmail.com';
+const DEFAULT_TO = 'info@digivisiontechnologies.com';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_FIELDS = 20;
 const MAX_FIELD_VALUE_LENGTH = 4000;
