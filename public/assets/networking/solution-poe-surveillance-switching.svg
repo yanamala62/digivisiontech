@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+  <!-- Main PoE Switch chassis -->
+  <rect x="12" y="54" width="88" height="26" rx="3" fill="#FFFFFF" stroke="#6C6D70" stroke-width="2"/>
+  <rect x="18" y="61" width="7" height="7" rx="1" fill="#E6F7F8" stroke="#00A1AC" stroke-width="1.4"/>
+  <rect x="28" y="61" width="7" height="7" rx="1" fill="#E6F7F8" stroke="#00A1AC" stroke-width="1.4"/>
+  <rect x="38" y="61" width="7" height="7" rx="1" fill="#E6F7F8" stroke="#00A1AC" stroke-width="1.4"/>
+  <rect x="48" y="61" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#6C6D70" stroke-width="1.4"/>
+  <rect x="58" y="61" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#6C6D70" stroke-width="1.4"/>
+  <rect x="68" y="61" width="7" height="7" rx="1" fill="#E6F7F8" stroke="#00A1AC" stroke-width="1.4"/>
+  <!-- SFP+ Uplink ports -->
+  <rect x="81" y="60" width="6" height="9" rx="1" fill="#00A1AC"/>
+  <rect x="89" y="60" width="6" height="9" rx="1" fill="#6C6D70"/>
+  <!-- PoE LED dots -->
+  <circle cx="21.5" cy="73" r="1.4" fill="#00A1AC"/>
+  <circle cx="31.5" cy="73" r="1.4" fill="#00A1AC"/>
+  <circle cx="41.5" cy="73" r="1.4" fill="#00A1AC"/>
+  <circle cx="71.5" cy="73" r="1.4" fill="#00A1AC"/>
+  <!-- Lightning bolt PoE indicator badge -->
+  <circle cx="56" cy="92" r="9" fill="#E6F7F8" stroke="#00A1AC" stroke-width="1.8"/>
+  <path d="M57 86L52 93H56L55 98L60 91H56L57 86Z" fill="#00A1AC"/>
+  <!-- Connected devices on top -->
+  <!-- Bullet Camera left -->
+  <path d="M16 27H32L35 31L32 35H16V27Z" fill="#FFFFFF" stroke="#6C6D70" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="33" y="29" width="3.5" height="4" fill="#00A1AC"/>
+  <line x1="23" y1="35" x2="23" y2="54" stroke="#00A1AC" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <!-- Wi-Fi AP center -->
+  <ellipse cx="56" cy="31" rx="12" ry="4" fill="#FFFFFF" stroke="#6C6D70" stroke-width="1.8"/>
+  <path d="M49 23C52.8 19.2 59.2 19.2 63 23" stroke="#00A1AC" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M44 18C50.6 11.4 61.4 11.4 68 18" stroke="#00A1AC" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="56" y1="35" x2="56" y2="54" stroke="#00A1AC" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <!-- Dome Camera right -->
+  <path d="M78 33C78 27 83 23 88 23C93 23 98 27 98 33H78Z" fill="#FFFFFF" stroke="#6C6D70" stroke-width="1.8"/>
+  <circle cx="88" cy="29.5" r="2.8" fill="#00A1AC"/>
+  <line x1="88" y1="33" x2="88" y2="54" stroke="#00A1AC" stroke-width="1.6" stroke-dasharray="3 2"/>
+</svg>

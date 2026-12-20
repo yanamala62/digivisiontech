@@ -55,7 +55,9 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await expect(page).toHaveTitle(/Digivision Technologies/i);
     await expect(page.getByTestId('site-header').getByAltText('Digivision Technologies', { exact: true })).toBeVisible();
     await expect(page.getByTestId('site-footer')).toContainText('Digivision Technologies');
-    await expect(page.getByTestId('site-footer')).toContainText('digivisiontech786@gmail.com');
+    await expect(page.getByTestId('site-footer')).toContainText('info@digivisiontechnologies.com');
+    await expect(page.getByTestId('site-footer')).toContainText('contact@digivisiontechnologies.com');
+    await expect(page.getByTestId('site-footer')).toContainText('support@digivisiontechnologies.com');
     await expect(page.getByTestId('site-footer')).toContainText('+91 94949 94834');
     await expect(page.getByTestId('site-footer')).toContainText('+91 86888 29129');
     await expect(page.getByTestId('site-footer')).toContainText('As Rao Nagar, Hyderabad');
@@ -100,12 +102,20 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await page.getByTestId('solution-tab-telecom').click();
     await expect(page.getByTestId('solution-card-fixed-media-gateways')).toBeVisible();
 
+    await page.getByTestId('solution-tab-wifi-networking').click();
+    await expect(page.getByTestId('solution-tab-wifi-networking')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('solution-card-enterprise-office-wifi-solution')).toBeVisible();
+
     await page.getByTestId('product-tab-video-surveillance').click();
     await expect(page.getByTestId('product-tab-video-surveillance')).toHaveAttribute('aria-selected', 'true');
     await page.getByRole('button', { name: 'next product slide' }).click();
 
     await page.getByTestId('product-tab-telecom').click();
     await expect(page.getByTestId('product-card-simado-gfx11-gsm-fct-gateway')).toBeVisible();
+
+    await page.getByTestId('product-tab-wifi-networking').click();
+    await expect(page.getByTestId('product-tab-wifi-networking')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('product-card-wifi7-ceiling-mount-access-points')).toBeVisible();
   });
 
   test('navigates from cards to Solution and Product detail pages with SVG diagrams', async ({ page }) => {
@@ -245,7 +255,9 @@ test.describe('Digivision Technologies React + Redux Site — Full E2E, Images, 
     await page.getByTestId('site-header').getByRole('link', { name: 'Contact Us' }).click();
     await expect(page).toHaveURL(/\/contact-us\//);
     const contactPage = page.getByTestId('contact-page');
-    await expect(contactPage).toContainText('digivisiontech786@gmail.com');
+    await expect(contactPage).toContainText('info@digivisiontechnologies.com');
+    await expect(contactPage).toContainText('contact@digivisiontechnologies.com');
+    await expect(contactPage).toContainText('support@digivisiontechnologies.com');
     await expect(contactPage).toContainText('+91 94949 94834');
     await expect(contactPage).toContainText('+91 86888 29129');
     await expect(contactPage).toContainText('As Rao Nagar, Hyderabad');

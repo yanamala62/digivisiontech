@@ -1,6 +1,15 @@
-export type DomainKey = 'video-surveillance' | 'access-control' | 'time-attendance' | 'telecom';
+export type DomainKey =
+  | 'video-surveillance'
+  | 'access-control'
+  | 'time-attendance'
+  | 'telecom'
+  | 'wifi-networking';
 
-export type ProductTabKey = 'video-surveillance' | 'access-control-time-attendance' | 'telecom';
+export type ProductTabKey =
+  | 'video-surveillance'
+  | 'access-control-time-attendance'
+  | 'telecom'
+  | 'wifi-networking';
 
 export interface NavLinkItem {
   label: string;
@@ -89,7 +98,7 @@ export interface ProductItem {
     group: string;
     rows: { label: string; value: string }[];
   }[];
-  diagramVariant: 'door-controller' | 'camera-vms' | 'telecom-pbx' | 'software-cloud';
+  diagramVariant: 'door-controller' | 'camera-vms' | 'telecom-pbx' | 'software-cloud' | 'wifi-network';
 }
 
 export interface IndustryItem {

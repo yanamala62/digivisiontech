@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
+  <rect width="960" height="360" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="480" y="36" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F1E36" text-anchor="middle">Hardware Interface &amp; Uplink Overview — Managed SDN Networking Stack</text>
+
+  <!-- Switch / Gateway front panel representation -->
+  <rect x="80" y="88" width="800" height="122" rx="10" fill="#0F1E36"/>
+  <rect x="102" y="108" width="756" height="82" rx="6" fill="#1E293B" stroke="#334155"/>
+
+  <!-- Status & Console Block -->
+  <circle cx="132" cy="134" r="6" fill="#6CC24A"/>
+  <text x="150" y="138" font-family="Arial, sans-serif" font-size="10.5" fill="#CBD5E1">PWR</text>
+  <circle cx="132" cy="160" r="6" fill="#00A1AC"/>
+  <text x="150" y="164" font-family="Arial, sans-serif" font-size="10.5" fill="#CBD5E1">SYS / CLOUD</text>
+  <rect x="230" y="128" width="32" height="38" rx="4" fill="#334155" stroke="#94A3B8"/>
+  <text x="246" y="180" font-family="Arial, sans-serif" font-size="9" fill="#94A3B8" text-anchor="middle">CONSOLE</text>
+
+  <!-- 2.5G / 1G PoE++ Access Ports -->
+  <g transform="translate(290, 120)">
+    <rect x="0" y="0" width="34" height="24" rx="3" fill="#00A1AC"/><rect x="42" y="0" width="34" height="24" rx="3" fill="#00A1AC"/>
+    <rect x="84" y="0" width="34" height="24" rx="3" fill="#00A1AC"/><rect x="126" y="0" width="34" height="24" rx="3" fill="#00A1AC"/>
+    <rect x="168" y="0" width="34" height="24" rx="3" fill="#00A1AC"/><rect x="210" y="0" width="34" height="24" rx="3" fill="#00A1AC"/>
+    <rect x="252" y="0" width="34" height="24" rx="3" fill="#00A1AC"/><rect x="294" y="0" width="34" height="24" rx="3" fill="#00A1AC"/>
+    <rect x="0" y="32" width="34" height="24" rx="3" fill="#38BDF8"/><rect x="42" y="32" width="34" height="24" rx="3" fill="#38BDF8"/>
+    <rect x="84" y="32" width="34" height="24" rx="3" fill="#38BDF8"/><rect x="126" y="32" width="34" height="24" rx="3" fill="#38BDF8"/>
+    <rect x="168" y="32" width="34" height="24" rx="3" fill="#38BDF8"/><rect x="210" y="32" width="34" height="24" rx="3" fill="#38BDF8"/>
+    <rect x="252" y="32" width="34" height="24" rx="3" fill="#38BDF8"/><rect x="294" y="32" width="34" height="24" rx="3" fill="#38BDF8"/>
+  </g>
+
+  <!-- 10G SFP+ Fiber Uplinks -->
+  <g transform="translate(660, 120)">
+    <rect x="0" y="0" width="38" height="56" rx="4" fill="#0F1E36" stroke="#6CC24A" stroke-width="2"/>
+    <rect x="48" y="0" width="38" height="56" rx="4" fill="#0F1E36" stroke="#6CC24A" stroke-width="2"/>
+    <rect x="96" y="0" width="38" height="56" rx="4" fill="#0F1E36" stroke="#00A1AC" stroke-width="2"/>
+    <rect x="144" y="0" width="38" height="56" rx="4" fill="#0F1E36" stroke="#00A1AC" stroke-width="2"/>
+    <text x="91" y="33" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#6CC24A" text-anchor="middle">10G</text>
+  </g>
+
+  <!-- Callout lines -->
+  <line x1="246" y1="210" x2="246" y2="250" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="116" y="250" width="210" height="62" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="221" y="275" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F1E36" text-anchor="middle">Zero-Touch &amp; Console</text>
+  <text x="221" y="294" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Web UI • CLI • SDN Cloud Adopt</text>
+
+  <line x1="454" y1="210" x2="454" y2="250" stroke="#00A1AC" stroke-width="1.6"/>
+  <rect x="350" y="250" width="246" height="62" rx="8" fill="#E6F7F8" stroke="#00A1AC"/>
+  <text x="473" y="275" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#007E87" text-anchor="middle">2.5G / 1G PoE+ &amp; PoE++ Ports</text>
+  <text x="473" y="294" font-family="Arial, sans-serif" font-size="10" fill="#0F1E36" text-anchor="middle">Wi-Fi 7/6 APs • IP Cameras • Access Control</text>
+
+  <line x1="751" y1="210" x2="751" y2="250" stroke="#6CC24A" stroke-width="1.6"/>
+  <rect x="620" y="250" width="238" height="62" rx="8" fill="#FFFFFF" stroke="#6CC24A"/>
+  <text x="739" y="275" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="middle">4× 10G SFP+ Fiber Uplinks</text>
+  <text x="739" y="294" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Core Backbone • NVR Aggregation</text>
+
+  <text x="480" y="338" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Supports 802.1Q VLANs, QoS, Loop Prevention, Auto-Recovery, and Encrypted Management</text>
+</svg>

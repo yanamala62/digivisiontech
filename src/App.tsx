@@ -37,6 +37,7 @@ export const App: React.FC = () => (
           <Route path="/access-control/*" element={<DomainLandingPage domain="access-control" />} />
           <Route path="/time-attendance/*" element={<DomainLandingPage domain="time-attendance" />} />
           <Route path="/telecom/*" element={<DomainLandingPage domain="telecom" />} />
+          <Route path="/wifi-networking/*" element={<DomainLandingPage domain="wifi-networking" />} />
           <Route path="/industry/:slug/*" element={<IndustryDetailPage />} />
           <Route path="/contact-us/*" element={<ContactPage />} />
           <Route path="*" element={<InfoGenericPage />} />

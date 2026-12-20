@@ -24,6 +24,10 @@ const DOMAIN_META: Record<DomainKey, { title: string; subtitle: string }> = {
     title: 'Enterprise Telecom Solutions & Products',
     subtitle: 'Hybrid IP-PBXs, Media Gateways, UC Servers & IP Phones',
   },
+  'wifi-networking': {
+    title: 'Wi-Fi & Networking Solutions & Products',
+    subtitle: 'Cloud-Managed Wi-Fi 7/6 Access Points, Managed PoE Switches, VPN Gateways & SDN Controllers',
+  },
 };
 
 export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) => {

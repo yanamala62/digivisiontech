@@ -760,6 +760,181 @@ const SEEDS: SolutionSeed[] = [
       { id: 'n4', label: 'Customers & Teams', sublabel: 'Single Business Identity', layer: 'client' },
     ],
   },
+  // Wi-Fi & Networking
+  {
+    slug: 'enterprise-office-wifi-solution',
+    domain: 'wifi-networking',
+    title: 'Enterprise & Office Wi-Fi',
+    subtitle: 'Unified Staff Wi-Fi, Guest Access, VoIP & CCTV Networking',
+    iconKey: 'enterprise-office-wifi-solution',
+    summary:
+      'Digivision Technologies Enterprise & Office Wi-Fi delivers seamless multi-gigabit wireless and wired connectivity tailored for modern offices—combining ceiling-mount Wi-Fi 7/6 access points, managed PoE switches, and Multi-WAN VPN gateways.',
+    extraParagraph:
+      'Keep corporate data, VoIP calls, biometric devices, and IP surveillance cleanly segmented with VLAN isolation, QoS prioritization, and centralized cloud monitoring.',
+    offerings: [
+      {
+        title: 'Seamless Roaming & Staff / Guest Segmentation',
+        body: 'Deploy ceiling-mount Wi-Fi 7/6 APs with fast roaming (802.11k/v/r), captive portal guest authentication, and strict VLAN isolation between staff, guest, and IoT traffic.',
+        visualKey: 'wifi-ap',
+      },
+      {
+        title: 'Unified Multi-WAN Routing & VPN Security',
+        body: 'Combine dual-fiber ISP load balancing, automatic 4G/5G failover, IPSec/SSL VPN tunnels, and deep packet inspection to keep branch and HQ offices always connected.',
+        visualKey: 'wifi-gateway',
+      },
+    ],
+    diagramNodes: [
+      { id: 'n1', label: 'Ceiling Wi-Fi 7/6 APs', sublabel: 'Seamless Roaming', layer: 'edge' },
+      { id: 'n2', label: 'Managed PoE+ Switch', sublabel: 'VLAN & Voice QoS', layer: 'controller' },
+      { id: 'n3', label: 'Multi-WAN VPN Gateway', sublabel: 'Firewall & Failover', layer: 'server' },
+      { id: 'n4', label: 'SDN Cloud Console', sublabel: 'Central Monitoring', layer: 'client' },
+    ],
+  },
+  {
+    slug: 'high-density-campus-wifi-solution',
+    domain: 'wifi-networking',
+    title: 'High-Density Campus Wi-Fi',
+    subtitle: 'High-Concurrency Wireless for Education, Auditoriums & Campuses',
+    iconKey: 'high-density-campus-wifi-solution',
+    summary:
+      'Engineered for universities, colleges, convention halls, and large industrial campuses, our High-Density Campus Wi-Fi supports hundreds to thousands of concurrent devices per zone with ultra-low latency.',
+    extraParagraph:
+      'Powered by 10G fiber core switches, Multi-Link Operation (MLO), automated channel planning, and OFDMA scheduling, users stay connected reliably across classrooms, hostels, and open grounds.',
+    offerings: [
+      {
+        title: 'High-Concurrency Wi-Fi 7 & 6 Performance',
+        body: 'Deliver multi-gigabit throughput with 320 MHz channels, band steering, airtime fairness, and intelligent load balancing so crowded lecture halls stay responsive.',
+        visualKey: 'wifi-ap',
+      },
+      {
+        title: '10G Fiber Core & Campus ACL Security',
+        body: 'Eliminate backhaul bottlenecks with L3 fiber aggregation switches, role-based access control lists (ACLs), and centralized bandwidth quotas per user group.',
+        visualKey: 'wifi-switch',
+      },
+    ],
+    diagramNodes: [
+      { id: 'n1', label: 'High-Density AP Array', sublabel: 'OFDMA & MLO', layer: 'edge' },
+      { id: 'n2', label: '2.5G PoE++ Access Switch', sublabel: 'Multi-Gig Backhaul', layer: 'controller' },
+      { id: 'n3', label: '10G Fiber Core Switch', sublabel: 'L3 Aggregation', layer: 'server' },
+      { id: 'n4', label: 'Campus IT Portal', sublabel: 'AI RF Optimization', layer: 'client' },
+    ],
+  },
+  {
+    slug: 'hospitality-mdu-wifi-solution',
+    domain: 'wifi-networking',
+    title: 'Hospitality & MDU Wi-Fi',
+    subtitle: 'In-Room Wall-Plate APs, PPSK Security & Captive Portals',
+    iconKey: 'hospitality-mdu-wifi-solution',
+    summary:
+      'Purpose-built for hotels, resorts, hostels, and Multi-Dwelling Units (MDUs), our Hospitality & MDU Wi-Fi brings full-strength wireless and wired ports into every room with discreet wall-plate access points.',
+    extraParagraph:
+      'Offer private per-room Wi-Fi passwords via PPSK (Private Pre-Shared Key), branded guest captive portals, voucher login, and effortless remote troubleshooting for property IT teams.',
+    offerings: [
+      {
+        title: 'Discreet Wall-Plate APs with Pass-Through Ports',
+        body: 'Mount flush over standard wall junction boxes while supplying dedicated Gigabit Ethernet and PoE pass-through for smart TVs, IP phones, and IPTV set-top boxes.',
+        visualKey: 'wifi-wallplate',
+      },
+      {
+        title: 'PPSK Isolation & Branded Guest Portal',
+        body: 'Assign unique credentials and isolated VLANs per apartment or guest room automatically, preventing lateral device access while simplifying onboarding.',
+        visualKey: 'wifi-controller',
+      },
+    ],
+    diagramNodes: [
+      { id: 'n1', label: 'In-Room Wall-Plate AP', sublabel: 'Wi-Fi + GbE Ports', layer: 'edge' },
+      { id: 'n2', label: 'Floor PoE+ Switch', sublabel: 'Per-Room VLANs', layer: 'controller' },
+      { id: 'n3', label: 'SDN Gateway & Portal', sublabel: 'PPSK & Vouchers', layer: 'server' },
+      { id: 'n4', label: 'Property Dashboard', sublabel: 'Guest Experience', layer: 'client' },
+    ],
+  },
+  {
+    slug: 'outdoor-wireless-bridge-solution',
+    domain: 'wifi-networking',
+    title: 'Outdoor & Wireless Bridges',
+    subtitle: 'IP67 Weatherproof Coverage & Long-Distance PtP/PtMP Links',
+    iconKey: 'outdoor-wireless-bridge-solution',
+    summary:
+      'Extend reliable high-speed networking across warehouses, parking lots, industrial yards, campuses, and remote guard gates using ruggedized IP67 outdoor access points and Point-to-Point (PtP) / Point-to-Multi-Point (PtMP) wireless bridges.',
+    extraParagraph:
+      'Eliminate expensive underground trenching between buildings with directional long-range 5 GHz wireless backhaul engineered with surge and lightning protection for Indian weather conditions.',
+    offerings: [
+      {
+        title: 'Weatherproof IP67 Outdoor Access Points',
+        body: 'Provide stable Wi-Fi coverage in open courtyards, loading bays, resorts, and parking areas with high-gain antennas and integrated lightning protection.',
+        visualKey: 'wifi-outdoor',
+      },
+      {
+        title: 'Long-Distance PtP & PtMP Wireless Links',
+        body: 'Interconnect neighboring buildings, solar sites, and remote CCTV poles seamlessly over dedicated directional wireless bridges with rapid auto-pairing.',
+        visualKey: 'wifi-outdoor',
+      },
+    ],
+    diagramNodes: [
+      { id: 'n1', label: 'Outdoor IP67 APs', sublabel: 'Yard & Gate Wi-Fi', layer: 'edge' },
+      { id: 'n2', label: 'PtP / PtMP Bridge', sublabel: '5 GHz Long-Range', layer: 'controller' },
+      { id: 'n3', label: 'Building Core Switch', sublabel: 'Fiber / PoE Uplink', layer: 'server' },
+      { id: 'n4', label: 'Central Management', sublabel: 'Link Health Alerts', layer: 'client' },
+    ],
+  },
+  {
+    slug: 'poe-surveillance-switching-solution',
+    domain: 'wifi-networking',
+    title: 'PoE Switches for Surveillance',
+    subtitle: 'Purpose-Built PoE+/PoE++ Switching for CCTV, NVRs & Access Control',
+    iconKey: 'poe-surveillance-switching-solution',
+    summary:
+      'Power and aggregate IP cameras, NVRs, biometric door controllers, and Wi-Fi access points over a single Cat6/Cat6A cable using managed PoE+/PoE++ switches engineered for 24×7 video surveillance uptime.',
+    extraParagraph:
+      'Features like Extend Mode for long cable runs, PoE Auto Recovery to automatically reboot frozen cameras, loop prevention, and dedicated surveillance VLANs dramatically lower maintenance overhead.',
+    offerings: [
+      {
+        title: 'PoE Auto Recovery & Long-Range Extend Mode',
+        body: 'Continuously monitor camera responsiveness and automatically power-cycle stalled endpoints—while supporting extended-distance PoE runs to perimeter poles and basements.',
+        visualKey: 'wifi-switch',
+      },
+      {
+        title: 'Non-Blocking Uplinks for Multi-Stream NVR Traffic',
+        body: 'Dedicated 10G SFP+ fiber uplinks eliminate packet drops across high-bitrate 4K IP camera streams and enterprise VMS recording servers.',
+        visualKey: 'wifi-switch',
+      },
+    ],
+    diagramNodes: [
+      { id: 'n1', label: 'IP Cameras & Readers', sublabel: 'PoE+ / PoE++ Powered', layer: 'edge' },
+      { id: 'n2', label: 'Managed PoE Switch', sublabel: 'Auto Recovery & VLAN', layer: 'controller' },
+      { id: 'n3', label: '10G SFP+ Aggregation', sublabel: 'NVR & VMS Core', layer: 'server' },
+      { id: 'n4', label: 'Security & IT Desk', sublabel: 'Uptime Monitoring', layer: 'client' },
+    ],
+  },
+  {
+    slug: 'cloud-managed-sdn-networking-solution',
+    domain: 'wifi-networking',
+    title: 'Cloud-Managed SDN Networking',
+    subtitle: '100% Centralized Multi-Site Control with Zero-Touch Provisioning',
+    iconKey: 'cloud-managed-sdn-networking-solution',
+    summary:
+      'Unify access points, switches, and gateways across every branch office, warehouse, and retail outlet under a single Software-Defined Networking (SDN) cloud controller—available as cloud, hardware, or software deployment.',
+    extraParagraph:
+      'Roll out new sites remotely with Zero-Touch Provisioning (ZTP), diagnose issues instantly with live topology maps, and leverage AI-driven channel and power optimization to sustain peak performance.',
+    offerings: [
+      {
+        title: 'Zero-Touch Provisioning & Multi-Site Control',
+        body: 'Pre-configure VLANs, SSIDs, firewall rules, and firmware schedules centrally—branch devices automatically adopt and apply policy as soon as they come online.',
+        visualKey: 'wifi-controller',
+      },
+      {
+        title: 'Live Topology & AI-Driven Diagnostics',
+        body: 'Visualize every switch link, AP client, and WAN uplink in real time with proactive outage alerts, packet-level diagnostics, and automated RF tuning.',
+        visualKey: 'wifi-controller',
+      },
+    ],
+    diagramNodes: [
+      { id: 'n1', label: 'APs, Switches & Gateways', sublabel: 'Multi-Branch Hardware', layer: 'edge' },
+      { id: 'n2', label: 'Zero-Touch Adoption', sublabel: 'Auto Policy Sync', layer: 'controller' },
+      { id: 'n3', label: 'SDN Cloud Controller', sublabel: 'Unified Control Plane', layer: 'server' },
+      { id: 'n4', label: 'Single-Pane Dashboard', sublabel: 'Web & Mobile App', layer: 'client' },
+    ],
+  },
 ];
 
 const DEFAULT_FEATURES = [
@@ -789,6 +964,33 @@ const DEFAULT_FEATURES = [
   },
 ];
 
+const WIFI_FEATURES = [
+  {
+    title: 'Centralized Cloud Management',
+    description: 'Monitor and manage access points, switches, and gateways across all sites from a single dashboard.',
+  },
+  {
+    title: 'Zero-Touch Provisioning (ZTP)',
+    description: 'Remotely deploy and push VLAN, SSID, and security policies to new branch hardware without on-site IT.',
+  },
+  {
+    title: 'AI-Driven RF Optimization',
+    description: 'Automated channel selection, transmit power adjustment, and fast roaming (802.11k/v/r) for reliable Wi-Fi.',
+  },
+  {
+    title: 'VLAN, PPSK & Firewall Security',
+    description: 'Isolate staff, guest, VoIP, and CCTV traffic with role-based ACLs, captive portals, and encrypted VPNs.',
+  },
+  {
+    title: 'Multi-Gigabit PoE++ & Fiber Uplinks',
+    description: '2.5G/1G PoE access ports with 10G SFP+ fiber backhaul built for high-density APs and 4K IP cameras.',
+  },
+  {
+    title: 'Real-Time Topology & Alerts',
+    description: 'Instant visibility into client health, PoE power budgets, link status, and automated outage notifications.',
+  },
+];
+
 export const SOLUTIONS_DATA: SolutionItem[] = SEEDS.map((seed, idx) => ({
   id: `sol-${idx + 1}`,
   slug: seed.slug,
@@ -803,13 +1005,14 @@ export const SOLUTIONS_DATA: SolutionItem[] = SEEDS.map((seed, idx) => ({
     paragraphs: [o.body],
     visualKey: o.visualKey,
   })),
-  features: DEFAULT_FEATURES,
+  features: seed.domain === 'wifi-networking' ? WIFI_FEATURES : DEFAULT_FEATURES,
   diagramType: seed.domain === 'access-control' ? 'process' : 'architecture',
   diagramNodes: seed.diagramNodes,
 }));
 
 export const SOLUTION_TABS: { key: DomainKey; label: string }[] = [
   { key: 'video-surveillance', label: 'Video Surveillance' },
+  { key: 'wifi-networking', label: 'Wi-Fi & Networking' },
   { key: 'access-control', label: 'Access Control' },
   { key: 'time-attendance', label: 'Time Attendance' },
   { key: 'telecom', label: 'Telecom' },

@@ -18,6 +18,18 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
         ],
       },
       {
+        key: 'wifi-networking',
+        label: 'Wi-Fi & Networking',
+        links: [
+          { label: 'Enterprise & Office Wi-Fi', path: '/solution/enterprise-office-wifi-solution/', icon: '/assets/networking/solution-enterprise-office-wifi.svg' },
+          { label: 'High-Density Campus Wi-Fi', path: '/solution/high-density-campus-wifi-solution/', icon: '/assets/networking/solution-high-density-campus-wifi.svg' },
+          { label: 'Hospitality & MDU Wi-Fi', path: '/solution/hospitality-mdu-wifi-solution/', icon: '/assets/networking/solution-hospitality-mdu-wifi.svg' },
+          { label: 'Outdoor & Wireless Bridges', path: '/solution/outdoor-wireless-bridge-solution/', icon: '/assets/networking/solution-outdoor-wireless-bridge.svg' },
+          { label: 'PoE Switches for Surveillance', path: '/solution/poe-surveillance-switching-solution/', icon: '/assets/networking/solution-poe-surveillance-switching.svg' },
+          { label: 'Cloud-Managed SDN Networking', path: '/solution/cloud-managed-sdn-networking-solution/', icon: '/assets/networking/solution-cloud-managed-sdn.svg' },
+        ],
+      },
+      {
         key: 'access-control',
         label: 'Access Control',
         links: [
@@ -91,6 +103,18 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
           { label: 'Enterprise NVR', path: '/product/matrix-satatya-enterprise-nvr/', icon: '/wp-content/uploads/2024/07/VMSP-01.svg' },
           { label: 'Network Video Recorders', path: '/product/satatya-network-video-recorders/', icon: '/wp-content/uploads/2024/07/Network-Video-Recorders-01.svg' },
           { label: 'Network PTZ Controller', path: '/product/satatya-network-ptz-controller/', icon: '/wp-content/uploads/2024/07/Network-PTZ-Controller-01.svg' },
+        ],
+      },
+      {
+        key: 'wifi-networking',
+        label: 'Wi-Fi & Networking',
+        links: [
+          { label: 'Ceiling-Mount Wi-Fi 7 / 6 APs', path: '/product/wifi7-ceiling-mount-access-points/', icon: '/assets/networking/solution-enterprise-office-wifi.svg' },
+          { label: 'In-Wall Plate Wi-Fi APs', path: '/product/in-wall-plate-wifi-access-points/', icon: '/assets/networking/solution-hospitality-mdu-wifi.svg' },
+          { label: 'Outdoor APs & PtP Bridges', path: '/product/outdoor-wifi-and-wireless-bridges/', icon: '/assets/networking/solution-outdoor-wireless-bridge.svg' },
+          { label: 'L2+/L3 Managed PoE+ Switches', path: '/product/managed-poe-network-switches/', icon: '/assets/networking/solution-poe-surveillance-switching.svg' },
+          { label: 'Multi-WAN VPN Gateways', path: '/product/multi-wan-vpn-security-gateways/', icon: '/assets/networking/solution-cloud-managed-sdn.svg' },
+          { label: 'SDN Cloud & Hardware Controllers', path: '/product/sdn-cloud-and-hardware-controllers/', icon: '/assets/networking/solution-cloud-managed-sdn.svg' },
         ],
       },
       {
@@ -230,6 +254,7 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
 
 export const FOOTER_DOMAINS = [
   { label: 'Video Surveillance', path: '/video-surveillance/' },
+  { label: 'Wi-Fi & Networking', path: '/wifi-networking/' },
   { label: 'Access Control', path: '/access-control/' },
   { label: 'Time-Attendance', path: '/time-attendance/' },
   { label: 'Telecom', path: '/telecom/' },

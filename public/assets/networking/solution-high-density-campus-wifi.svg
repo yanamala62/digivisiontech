@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+  <!-- High-density concentric signal dome -->
+  <circle cx="56" cy="24" r="3.5" fill="#00A1AC"/>
+  <path d="M46 31C51.5 25.5 60.5 25.5 66 31" stroke="#00A1AC" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M38 38C47.9 28.2 64.1 28.2 74 38" stroke="#00A1AC" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M29 46C43.9 31.2 68.1 31.2 83 46" stroke="#00A1AC" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <!-- Ceiling AP disc -->
+  <ellipse cx="56" cy="18" rx="14" ry="4.5" fill="#FFFFFF" stroke="#6C6D70" stroke-width="2"/>
+  <circle cx="56" cy="18" r="1.8" fill="#00A1AC"/>
+  <!-- Campus / stadium roof arch -->
+  <path d="M16 62C16 55 34 50 56 50C78 50 96 55 96 62" stroke="#6C6D70" stroke-width="2" stroke-linecap="round"/>
+  <!-- Crowd / students nodes representing high concurrency -->
+  <g stroke="#6C6D70" stroke-width="1.6" fill="#FFFFFF">
+    <circle cx="28" cy="71" r="5"/>
+    <path d="M19 88C19 82.5 23 79 28 79C33 79 37 82.5 37 88"/>
+    <circle cx="84" cy="71" r="5"/>
+    <path d="M75 88C75 82.5 79 79 84 79C89 79 93 82.5 93 88"/>
+    <circle cx="44" cy="68" r="5.5"/>
+    <path d="M34 89C34 82.5 38.5 78.5 44 78.5C49.5 78.5 54 82.5 54 89"/>
+    <circle cx="68" cy="68" r="5.5"/>
+    <path d="M58 89C58 82.5 62.5 78.5 68 78.5C73.5 78.5 78 82.5 78 89"/>
+  </g>
+  <!-- Center highlighted user -->
+  <circle cx="56" cy="72" r="6" fill="#E6F7F8" stroke="#00A1AC" stroke-width="2"/>
+  <path d="M44 95C44 87.5 49.4 82.5 56 82.5C62.6 82.5 68 87.5 68 95" fill="#E6F7F8" stroke="#00A1AC" stroke-width="2"/>
+  <!-- Fast roaming dashed arrows -->
+  <line x1="28" y1="54" x2="28" y2="62" stroke="#00A1AC" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+  <line x1="84" y1="54" x2="84" y2="62" stroke="#00A1AC" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+  <line x1="56" y1="43" x2="56" y2="62" stroke="#00A1AC" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+  <line x1="12" y1="95" x2="100" y2="95" stroke="#6C6D70" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

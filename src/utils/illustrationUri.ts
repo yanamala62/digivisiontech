@@ -49,6 +49,14 @@ const EXACT_SLUG_IMAGES: Record<string, string> = {
   'multi-location-communication-solution': '/wp-content/uploads/2023/09/Multi-location-Communications.svg',
   'enterprise-mobility-solution': '/wp-content/uploads/2023/07/Mobility-Solutions.svg',
 
+  // Solutions: Wi-Fi & Networking
+  'enterprise-office-wifi-solution': '/assets/networking/solution-enterprise-office-wifi.svg',
+  'high-density-campus-wifi-solution': '/assets/networking/solution-high-density-campus-wifi.svg',
+  'hospitality-mdu-wifi-solution': '/assets/networking/solution-hospitality-mdu-wifi.svg',
+  'outdoor-wireless-bridge-solution': '/assets/networking/solution-outdoor-wireless-bridge.svg',
+  'poe-surveillance-switching-solution': '/assets/networking/solution-poe-surveillance-switching.svg',
+  'cloud-managed-sdn-networking-solution': '/assets/networking/solution-cloud-managed-sdn.svg',
+
   // Products: Access Control | Time-Attendance
   'cosec-arc-dc200p-door-access-control': '/wp-content/uploads/2023/07/New-COSEC-ARGO-FACE.png',
   'cosec-argo-face-door-controllers': '/wp-content/uploads/2023/07/argo-face-300-front.webp',
@@ -97,6 +105,14 @@ const EXACT_SLUG_IMAGES: Record<string, string> = {
   'sparsh-vp510e-ip-phone': '/wp-content/uploads/2023/07/Next-gen-Call-Amenities-1.webp',
   'eon510-phone': '/wp-content/uploads/2023/07/Redefined-Call-Management-and-Mobility-3.webp',
   'anant-ip-pbx-server-application': '/wp-content/uploads/2022/09/Our-Solutions_ANANT.jpg',
+
+  // Products: Wi-Fi & Networking
+  'wifi7-ceiling-mount-access-points': '/assets/networking/product-wifi7-ceiling-ap.svg',
+  'in-wall-plate-wifi-access-points': '/assets/networking/product-wall-plate-ap.svg',
+  'outdoor-wifi-and-wireless-bridges': '/assets/networking/product-outdoor-wireless-bridge.svg',
+  'managed-poe-network-switches': '/assets/networking/product-managed-poe-switch.svg',
+  'multi-wan-vpn-security-gateways': '/assets/networking/product-multiwan-vpn-gateway.svg',
+  'sdn-cloud-and-hardware-controllers': '/assets/networking/product-sdn-cloud-controller.svg',
 };
 
 const VISUAL_KEY_IMAGES: Record<string, string> = {
@@ -117,6 +133,13 @@ const VISUAL_KEY_IMAGES: Record<string, string> = {
   'access-control': '/wp-content/uploads/2023/06/Access-Control-Web-Banner-1-scaled.webp',
   'video-surveillance': '/wp-content/uploads/2023/07/video-management-system.webp',
   'time-attendance': '/wp-content/uploads/2023/06/time-attendance.svg',
+  'wifi-networking': '/assets/networking/networking-architecture-diagram.svg',
+  'wifi-ap': '/assets/networking/product-wifi7-ceiling-ap.svg',
+  'wifi-wallplate': '/assets/networking/product-wall-plate-ap.svg',
+  'wifi-outdoor': '/assets/networking/product-outdoor-wireless-bridge.svg',
+  'wifi-switch': '/assets/networking/product-managed-poe-switch.svg',
+  'wifi-gateway': '/assets/networking/product-multiwan-vpn-gateway.svg',
+  'wifi-controller': '/assets/networking/product-sdn-cloud-controller.svg',
 };
 
 export function getProductOrSolutionImage(key: string): string {
