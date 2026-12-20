@@ -8,6 +8,7 @@ import { SOLUTION_MEDIA } from '../data/subpageMediaMap';
 import {
   AnimatedCoverageBanner,
   CeilingApShowcase,
+  NetworkingArchitectureShowcase,
   PaintableCoverShowcase,
   RevealOnScroll,
 } from '../components/networking/WifiShowcaseSections';
@@ -146,7 +147,7 @@ export const SolutionDetailPage: React.FC = () => {
         </section>
       )}
 
-      {media?.scenarios && media.scenarios.length > 0 && (
+      {media && (media.architectureVariant || media.scenarioSheetImage || (media.scenarios && media.scenarios.length > 0)) && (
         <section id="DeploymentScenarios" className="mx-detail-section" data-testid="deployment-scenarios">
           <div className="mx-container">
             {(solution.slug === 'enterprise-office-wifi-solution' ||
@@ -165,22 +166,43 @@ export const SolutionDetailPage: React.FC = () => {
                 <AnimatedCoverageBanner />
               </div>
             )}
-            <RevealOnScroll className="mx-scenarios-header">
-              <h2>{media.scenarioHeading || 'Deployment Scenarios'}</h2>
-              {media.scenarioSubtitle && <p>{media.scenarioSubtitle}</p>}
-            </RevealOnScroll>
-            <div className="mx-scenarios-grid">
-              {media.scenarios.map((sc, idx) => (
-                <RevealOnScroll key={sc.label} delayMs={idx * 70}>
-                  <figure className="mx-scenario-card">
-                    <div className="mx-scenario-img-wrap">
-                      <img src={sc.image} alt={sc.label} className="mx-scenario-img" />
-                    </div>
-                    <figcaption className="mx-scenario-caption">{sc.label}</figcaption>
-                  </figure>
+
+            {media.architectureVariant ? (
+              <NetworkingArchitectureShowcase variant={media.architectureVariant} />
+            ) : media.scenarioSheetImage ? (
+              <>
+                <RevealOnScroll className="mx-scenarios-header">
+                  <h2>{media.scenarioHeading || 'Deployment Scenarios'}</h2>
+                  {media.scenarioSubtitle && <p>{media.scenarioSubtitle}</p>}
                 </RevealOnScroll>
-              ))}
-            </div>
+                <RevealOnScroll className="wf-scenario-sheet-wrap">
+                  <img
+                    src={media.scenarioSheetImage}
+                    alt={media.scenarioHeading || 'Deployment Scenarios'}
+                    className="wf-scenario-sheet-img"
+                  />
+                </RevealOnScroll>
+              </>
+            ) : (
+              <>
+                <RevealOnScroll className="mx-scenarios-header">
+                  <h2>{media.scenarioHeading || 'Deployment Scenarios'}</h2>
+                  {media.scenarioSubtitle && <p>{media.scenarioSubtitle}</p>}
+                </RevealOnScroll>
+                <div className="mx-scenarios-grid">
+                  {media.scenarios!.map((sc, idx) => (
+                    <RevealOnScroll key={sc.label} delayMs={idx * 70}>
+                      <figure className="mx-scenario-card">
+                        <div className="mx-scenario-img-wrap">
+                          <img src={sc.image} alt={sc.label} className="mx-scenario-img" />
+                        </div>
+                        <figcaption className="mx-scenario-caption">{sc.label}</figcaption>
+                      </figure>
+                    </RevealOnScroll>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </section>
       )}

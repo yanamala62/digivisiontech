@@ -11,6 +11,7 @@ import {
   DuoApShowcase,
   PaintableCoverShowcase,
   RevealOnScroll,
+  Wifi7LineupSection,
 } from '../components/networking/WifiShowcaseSections';
 import './DetailPages.css';
 
@@ -98,13 +99,19 @@ export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) =
             </div>
           </section>
 
-          <section className="mx-detail-section" data-testid="wifi-paintable-showcase">
+          <section className="mx-detail-section" data-testid="wifi7-lineup-wrap">
+            <div className="mx-container">
+              <Wifi7LineupSection />
+            </div>
+          </section>
+
+          <section className="mx-detail-section alt" data-testid="wifi-paintable-showcase">
             <div className="mx-container">
               <PaintableCoverShowcase />
             </div>
           </section>
 
-          <section className="mx-detail-section alt" data-testid="wifi-coverage-showcase">
+          <section className="mx-detail-section" data-testid="wifi-coverage-showcase">
             <div className="mx-container">
               <RevealOnScroll className="mx-scenarios-header">
                 <h2>Omnidirectional Outdoor &amp; Multi-Band Coverage</h2>
