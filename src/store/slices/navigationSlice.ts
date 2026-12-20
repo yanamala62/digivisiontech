@@ -6,9 +6,6 @@ interface NavigationState {
   mobileExpandedId: string | null;
   searchOpen: boolean;
   searchQuery: string;
-  quickInquiryOpen: boolean;
-  quickInquiryContext: string;
-  cookieStatus: 'pending' | 'accepted' | 'declined';
 }
 
 const initialState: NavigationState = {
@@ -17,9 +14,6 @@ const initialState: NavigationState = {
   mobileExpandedId: null,
   searchOpen: false,
   searchQuery: '',
-  quickInquiryOpen: false,
-  quickInquiryContext: 'General Inquiry',
-  cookieStatus: 'pending',
 };
 
 const navigationSlice = createSlice({
@@ -49,18 +43,6 @@ const navigationSlice = createSlice({
     setSearchQuery(state, action: PayloadAction<string>) {
       state.searchQuery = action.payload;
     },
-    openQuickInquiry(state, action: PayloadAction<string | undefined>) {
-      state.quickInquiryOpen = true;
-      state.quickInquiryContext = action.payload || 'General Inquiry';
-      state.activeDropdown = null;
-      state.mobileMenuOpen = false;
-    },
-    closeQuickInquiry(state) {
-      state.quickInquiryOpen = false;
-    },
-    setCookieStatus(state, action: PayloadAction<'accepted' | 'declined'>) {
-      state.cookieStatus = action.payload;
-    },
   },
 });
 
@@ -72,9 +54,6 @@ export const {
   openSearch,
   closeSearch,
   setSearchQuery,
-  openQuickInquiry,
-  closeQuickInquiry,
-  setCookieStatus,
 } = navigationSlice.actions;
 
 export default navigationSlice.reducer;

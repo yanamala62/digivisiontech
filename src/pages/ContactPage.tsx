@@ -16,6 +16,7 @@ export const ContactPage: React.FC = () => {
   const [company, setCompany] = useState('');
   const [domain, setDomain] = useState('Access Control & Time-Attendance');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -31,6 +32,7 @@ export const ContactPage: React.FC = () => {
       await sendFormEmail({
         subject: `New Website Inquiry (${domain}) - ${name.trim()}`,
         replyTo: email.trim(),
+        honeypot: website,
         fields: {
           name: name.trim(),
           email: email.trim(),
@@ -139,6 +141,16 @@ export const ContactPage: React.FC = () => {
             ) : (
               <form className="mx-inquiry-form" onSubmit={handleSubmit}>
                 <h2>Send Us an Inquiry</h2>
+                <input
+                  type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+                />
                 {error && <div className="mx-form-error">{error}</div>}
                 <div className="mx-form-grid">
                   <label>

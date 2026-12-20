@@ -98,16 +98,6 @@ export const ProductInterfaceDiagramSvg: React.FC<{
   );
 };
 
-export const MakeInIndiaBadgeSvg: React.FC = () => (
-  <img
-    src={ORIGINAL_BRAND.makeInIndiaBadge}
-    alt="Make in India"
-    width={130}
-    height={44}
-    className="mx-mii-img"
-  />
-);
-
 export const ClientLogoBadge: React.FC<{ name: string }> = ({ name }) => {
   const src = CLIENT_LOGO_IMAGES[name];
   if (src) {

@@ -51,7 +51,7 @@ export const SearchModal: React.FC = () => {
         </div>
         <div className="mx-search-results">
           {filtered.length === 0 ? (
-            <p className="mx-search-empty">No matching products, solutions, or case studies found.</p>
+            <p className="mx-search-empty">No matching products or solutions found.</p>
           ) : (
             filtered.map((item) => (
               <button key={`${item.type}-${item.path}`} type="button" className="mx-search-item" onClick={() => go(item.path)}>
