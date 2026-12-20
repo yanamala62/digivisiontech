@@ -100,7 +100,7 @@ const EXACT_SLUG_IMAGES: Record<string, string> = {
   'in-wall-plate-wifi-access-points': '/assets/networking/hospitality-mdu-wifi.jpg',
   'outdoor-wifi-and-wireless-bridges': '/assets/networking/outdoor-wifi-coverage.jpg',
   'managed-poe-network-switches': '/assets/networking/poe-surveillance-switching.jpg',
-  'multi-wan-vpn-security-gateways': '/assets/networking/scenario-business-park.jpg',
+  'multi-wan-vpn-security-gateways': '/assets/networking/multiwan-vpn-gateway.jpg',
   'sdn-cloud-and-hardware-controllers': '/assets/networking/cloud-managed-sdn.jpg',
 };
 
@@ -127,7 +127,7 @@ const VISUAL_KEY_IMAGES: Record<string, string> = {
   'wifi-wallplate': '/assets/networking/hospitality-mdu-wifi.jpg',
   'wifi-outdoor': '/assets/networking/outdoor-wifi-coverage.jpg',
   'wifi-switch': '/assets/networking/poe-surveillance-switching.jpg',
-  'wifi-gateway': '/assets/networking/cloud-managed-sdn.jpg',
+  'wifi-gateway': '/assets/networking/multiwan-vpn-gateway.jpg',
   'wifi-controller': '/assets/networking/cloud-managed-sdn.jpg',
 };
 

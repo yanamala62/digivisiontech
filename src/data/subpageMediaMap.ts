@@ -13,6 +13,8 @@ export interface SubpageMedia {
   scenarioHeading?: string;
   scenarioSubtitle?: string;
   scenarios?: DeploymentScenario[];
+  scenarioSheetImage?: string;
+  architectureVariant?: 'enterprise' | 'cloud-sdn';
 }
 
 export const NETWORKING_SCENARIOS: DeploymentScenario[] = [
@@ -519,9 +521,7 @@ export const SOLUTION_MEDIA: Record<string, SubpageMedia> = {
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Perfect for Enterprise & Multi-Site Coverage",
-    "scenarioSubtitle": "Deliver seamless roaming, VLAN isolation, and dependable connectivity across indoor and outdoor business environments.",
-    "scenarios": NETWORKING_SCENARIOS
+    "architectureVariant": "enterprise"
   },
   "high-density-campus-wifi-solution": {
     "hero": "/assets/networking/high-density-campus-wifi.jpg",
@@ -532,8 +532,8 @@ export const SOLUTION_MEDIA: Record<string, SubpageMedia> = {
     "features": [],
     "diagrams": [],
     "scenarioHeading": "Built for High-Density Campuses & Venues",
-    "scenarioSubtitle": "Designed to keep hundreds of concurrent devices connected smoothly across lecture halls, plazas, and shared spaces.",
-    "scenarios": NETWORKING_SCENARIOS
+    "scenarioSubtitle": "Designed to keep hundreds of concurrent devices connected smoothly across offices, hotels, retail, schools, auditoriums, and LAN venues.",
+    "scenarioSheetImage": "/assets/networking/scenarios-high-density.png"
   },
   "hospitality-mdu-wifi-solution": {
     "hero": "/assets/networking/hospitality-mdu-wifi.jpg",
@@ -543,9 +543,9 @@ export const SOLUTION_MEDIA: Record<string, SubpageMedia> = {
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Seamless Coverage Across Guest Rooms & Outdoor Spaces",
-    "scenarioSubtitle": "Pair discreet in-room wall-plate APs with weatherproof outdoor units for uninterrupted guest Wi-Fi everywhere on property.",
-    "scenarios": NETWORKING_SCENARIOS
+    "scenarioHeading": "Ideal for Hospitality & Multi-Dwelling Environments",
+    "scenarioSubtitle": "Discreet in-room wall-plate APs delivering private, high-speed Wi-Fi across hotels, offices, meeting rooms, apartments, villas, and dormitories.",
+    "scenarioSheetImage": "/assets/networking/scenarios-hospitality.png"
   },
   "outdoor-wireless-bridge-solution": {
     "hero": "/assets/networking/outdoor-wifi-coverage.jpg",
@@ -567,9 +567,7 @@ export const SOLUTION_MEDIA: Record<string, SubpageMedia> = {
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Centralized Control Across Every Deployment",
-    "scenarioSubtitle": "Monitor, provision, and troubleshoot switches, gateways, and indoor/outdoor access points from a single cloud dashboard.",
-    "scenarios": NETWORKING_SCENARIOS
+    "architectureVariant": "cloud-sdn"
   }
 };
 
@@ -1359,8 +1357,9 @@ export const PRODUCT_MEDIA: Record<string, SubpageMedia> = {
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Ideal Deployment Environments",
-    "scenarios": NETWORKING_SCENARIOS
+    "scenarioHeading": "Ideal High-Density Deployment Environments",
+    "scenarioSubtitle": "Built for offices, hotels & resorts, smart retail, schools, auditoriums, and gaming venues.",
+    "scenarioSheetImage": "/assets/networking/scenarios-high-density.png"
   },
   "in-wall-plate-wifi-access-points": {
     "hero": "/assets/networking/hospitality-mdu-wifi.jpg",
@@ -1369,8 +1368,9 @@ export const PRODUCT_MEDIA: Record<string, SubpageMedia> = {
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Ideal Deployment Environments",
-    "scenarios": NETWORKING_SCENARIOS
+    "scenarioHeading": "Ideal Hospitality & Multi-Room Environments",
+    "scenarioSubtitle": "Clean wall-mount Wi-Fi for hotels, offices, meeting rooms, apartments, villas, and dormitories.",
+    "scenarioSheetImage": "/assets/networking/scenarios-hospitality.png"
   },
   "outdoor-wifi-and-wireless-bridges": {
     "hero": "/assets/networking/outdoor-wifi-coverage.jpg",
@@ -1390,18 +1390,16 @@ export const PRODUCT_MEDIA: Record<string, SubpageMedia> = {
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Ideal Deployment Environments",
-    "scenarios": NETWORKING_SCENARIOS
+    "architectureVariant": "enterprise"
   },
   "multi-wan-vpn-security-gateways": {
-    "hero": "/assets/networking/cloud-managed-sdn.jpg",
+    "hero": "/assets/networking/multiwan-vpn-gateway.jpg",
     "usps": [
-      "/assets/networking/scenario-business-park.jpg"
+      "/assets/networking/multiwan-vpn-gateway.jpg"
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Ideal Deployment Environments",
-    "scenarios": NETWORKING_SCENARIOS
+    "architectureVariant": "enterprise"
   },
   "sdn-cloud-and-hardware-controllers": {
     "hero": "/assets/networking/cloud-managed-sdn.jpg",
@@ -1410,8 +1408,7 @@ export const PRODUCT_MEDIA: Record<string, SubpageMedia> = {
     ],
     "features": [],
     "diagrams": [],
-    "scenarioHeading": "Ideal Deployment Environments",
-    "scenarios": NETWORKING_SCENARIOS
+    "architectureVariant": "cloud-sdn"
   }
 };
 
