@@ -187,6 +187,16 @@ textarea {
   background: #f9fafb;
 }
 
+.mx-photo-frame.is-scene-photo {
+  padding: 0;
+  background: #0f172a;
+}
+
+.mx-card-img.cover-photo {
+  height: 100%;
+  object-fit: cover;
+}
+
 .mx-diagram-img {
   display: block;
   width: 100%;

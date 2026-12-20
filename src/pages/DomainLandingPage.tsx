@@ -4,7 +4,14 @@ import { ArrowRight } from 'lucide-react';
 import { DomainKey } from '../types/site';
 import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg } from '../components/common/MatrixIllustrations';
-import { SOLUTION_MEDIA } from '../data/subpageMediaMap';
+import { NETWORKING_SCENARIOS, SOLUTION_MEDIA } from '../data/subpageMediaMap';
+import {
+  AnimatedCoverageBanner,
+  CeilingApShowcase,
+  DuoApShowcase,
+  PaintableCoverShowcase,
+  RevealOnScroll,
+} from '../components/networking/WifiShowcaseSections';
 import './DetailPages.css';
 
 const DOMAIN_META: Record<DomainKey, { title: string; subtitle: string }> = {
@@ -82,7 +89,55 @@ export const DomainLandingPage: React.FC<{ domain: DomainKey }> = ({ domain }) =
         </div>
       </section>
 
-      {domainSolutions[0] && (
+      {domain === 'wifi-networking' && (
+        <>
+          <section className="mx-detail-section alt" data-testid="wifi-ap-showcase">
+            <div className="mx-container">
+              <CeilingApShowcase />
+              <DuoApShowcase />
+            </div>
+          </section>
+
+          <section className="mx-detail-section" data-testid="wifi-paintable-showcase">
+            <div className="mx-container">
+              <PaintableCoverShowcase />
+            </div>
+          </section>
+
+          <section className="mx-detail-section alt" data-testid="wifi-coverage-showcase">
+            <div className="mx-container">
+              <RevealOnScroll className="mx-scenarios-header">
+                <h2>Omnidirectional Outdoor &amp; Multi-Band Coverage</h2>
+                <p>
+                  Eliminate wireless dead zones across pools, courtyards, business parks, campuses,
+                  and warehouses with cloud-managed indoor/outdoor access points and PtP/PtMP bridges.
+                </p>
+              </RevealOnScroll>
+              <AnimatedCoverageBanner />
+
+              <RevealOnScroll className="mx-scenarios-header" >
+                <div style={{ marginTop: 48 }}>
+                  <h2>Perfect for Outbuilding &amp; Enterprise Wi-Fi Coverage</h2>
+                </div>
+              </RevealOnScroll>
+              <div className="mx-scenarios-grid">
+                {NETWORKING_SCENARIOS.map((sc, idx) => (
+                  <RevealOnScroll key={sc.label} delayMs={idx * 70}>
+                    <figure className="mx-scenario-card">
+                      <div className="mx-scenario-img-wrap">
+                        <img src={sc.image} alt={sc.label} className="mx-scenario-img" />
+                      </div>
+                      <figcaption className="mx-scenario-caption">{sc.label}</figcaption>
+                    </figure>
+                  </RevealOnScroll>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {domain !== 'wifi-networking' && domainSolutions[0] && (
         <section className="mx-detail-section alt">
           <div className="mx-container">
             <h2>Domain Architecture Diagram</h2>

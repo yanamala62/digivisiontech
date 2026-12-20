@@ -878,35 +878,6 @@ const SEEDS: SolutionSeed[] = [
     ],
   },
   {
-    slug: 'poe-surveillance-switching-solution',
-    domain: 'wifi-networking',
-    title: 'PoE Switches for Surveillance',
-    subtitle: 'Purpose-Built PoE+/PoE++ Switching for CCTV, NVRs & Access Control',
-    iconKey: 'poe-surveillance-switching-solution',
-    summary:
-      'Power and aggregate IP cameras, NVRs, biometric door controllers, and Wi-Fi access points over a single Cat6/Cat6A cable using managed PoE+/PoE++ switches engineered for 24×7 video surveillance uptime.',
-    extraParagraph:
-      'Features like Extend Mode for long cable runs, PoE Auto Recovery to automatically reboot frozen cameras, loop prevention, and dedicated surveillance VLANs dramatically lower maintenance overhead.',
-    offerings: [
-      {
-        title: 'PoE Auto Recovery & Long-Range Extend Mode',
-        body: 'Continuously monitor camera responsiveness and automatically power-cycle stalled endpoints—while supporting extended-distance PoE runs to perimeter poles and basements.',
-        visualKey: 'wifi-switch',
-      },
-      {
-        title: 'Non-Blocking Uplinks for Multi-Stream NVR Traffic',
-        body: 'Dedicated 10G SFP+ fiber uplinks eliminate packet drops across high-bitrate 4K IP camera streams and enterprise VMS recording servers.',
-        visualKey: 'wifi-switch',
-      },
-    ],
-    diagramNodes: [
-      { id: 'n1', label: 'IP Cameras & Readers', sublabel: 'PoE+ / PoE++ Powered', layer: 'edge' },
-      { id: 'n2', label: 'Managed PoE Switch', sublabel: 'Auto Recovery & VLAN', layer: 'controller' },
-      { id: 'n3', label: '10G SFP+ Aggregation', sublabel: 'NVR & VMS Core', layer: 'server' },
-      { id: 'n4', label: 'Security & IT Desk', sublabel: 'Uptime Monitoring', layer: 'client' },
-    ],
-  },
-  {
     slug: 'cloud-managed-sdn-networking-solution',
     domain: 'wifi-networking',
     title: 'Cloud-Managed SDN Networking',

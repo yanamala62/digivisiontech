@@ -5,6 +5,12 @@ import { useAppSelector } from '../store/hooks';
 import { ArchitectureDiagramSvg, CardIllustrationSvg, ClientLogoBadge } from '../components/common/MatrixIllustrations';
 import { DETAIL_DIAGRAMS } from '../utils/illustrationUri';
 import { SOLUTION_MEDIA } from '../data/subpageMediaMap';
+import {
+  AnimatedCoverageBanner,
+  CeilingApShowcase,
+  PaintableCoverShowcase,
+  RevealOnScroll,
+} from '../components/networking/WifiShowcaseSections';
 import './DetailPages.css';
 
 export const SolutionDetailPage: React.FC = () => {
@@ -53,7 +59,9 @@ export const SolutionDetailPage: React.FC = () => {
             <li><a href="#Overview">Overview</a></li>
             <li><a href="#WhatDigivisionOffers">What Digivision Technologies Offers</a></li>
             <li><a href="#Features">Features</a></li>
-            <li><a href="#ProcessDiagram">Process Diagram</a></li>
+            {solution.domain !== 'wifi-networking' && (
+              <li><a href="#ProcessDiagram">Process Diagram</a></li>
+            )}
             <li><a href="#Brands">Brands</a></li>
             <li><a href="#Resources">Resources</a></li>
           </ul>
@@ -72,12 +80,14 @@ export const SolutionDetailPage: React.FC = () => {
       <section id="WhatDigivisionOffers" className="mx-detail-section alt">
         <div className="mx-container">
           <h2>What Digivision Technologies Offers</h2>
-          <ArchitectureDiagramSvg
-            title={`${solution.title} Overview`}
-            nodes={solution.diagramNodes}
-            diagramKind="overview"
-            imageSrc={media?.overviewDiagram || media?.diagrams[0]}
-          />
+          {solution.domain !== 'wifi-networking' && (
+            <ArchitectureDiagramSvg
+              title={`${solution.title} Overview`}
+              nodes={solution.diagramNodes}
+              diagramKind="overview"
+              imageSrc={media?.overviewDiagram || media?.diagrams[0]}
+            />
+          )}
 
           {solution.offerings.map((off, idx) => (
             <div key={off.title} className={`mx-offering-row ${idx % 2 === 1 ? 'reverse' : ''}`}>
@@ -122,17 +132,58 @@ export const SolutionDetailPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="ProcessDiagram" className="mx-detail-section alt">
-        <div className="mx-container">
-          <h2>Process Diagram</h2>
-          <ArchitectureDiagramSvg
-            title={`${solution.title} End-to-End Flow`}
-            nodes={solution.diagramNodes}
-            diagramKind="process"
-            imageSrc={media?.diagrams[0] || media?.overviewDiagram}
-          />
-        </div>
-      </section>
+      {solution.domain !== 'wifi-networking' && (
+        <section id="ProcessDiagram" className="mx-detail-section alt">
+          <div className="mx-container">
+            <h2>Process Diagram</h2>
+            <ArchitectureDiagramSvg
+              title={`${solution.title} End-to-End Flow`}
+              nodes={solution.diagramNodes}
+              diagramKind="process"
+              imageSrc={media?.diagrams[0] || media?.overviewDiagram}
+            />
+          </div>
+        </section>
+      )}
+
+      {media?.scenarios && media.scenarios.length > 0 && (
+        <section id="DeploymentScenarios" className="mx-detail-section" data-testid="deployment-scenarios">
+          <div className="mx-container">
+            {(solution.slug === 'enterprise-office-wifi-solution' ||
+              solution.slug === 'high-density-campus-wifi-solution') && (
+              <div style={{ marginBottom: 42 }}>
+                <CeilingApShowcase compact />
+              </div>
+            )}
+            {solution.slug === 'hospitality-mdu-wifi-solution' && (
+              <div style={{ marginBottom: 42 }}>
+                <PaintableCoverShowcase />
+              </div>
+            )}
+            {solution.slug === 'outdoor-wireless-bridge-solution' && (
+              <div style={{ marginBottom: 42 }}>
+                <AnimatedCoverageBanner />
+              </div>
+            )}
+            <RevealOnScroll className="mx-scenarios-header">
+              <h2>{media.scenarioHeading || 'Deployment Scenarios'}</h2>
+              {media.scenarioSubtitle && <p>{media.scenarioSubtitle}</p>}
+            </RevealOnScroll>
+            <div className="mx-scenarios-grid">
+              {media.scenarios.map((sc, idx) => (
+                <RevealOnScroll key={sc.label} delayMs={idx * 70}>
+                  <figure className="mx-scenario-card">
+                    <div className="mx-scenario-img-wrap">
+                      <img src={sc.image} alt={sc.label} className="mx-scenario-img" />
+                    </div>
+                    <figcaption className="mx-scenario-caption">{sc.label}</figcaption>
+                  </figure>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="Brands" className="mx-detail-section">
         <div className="mx-container">

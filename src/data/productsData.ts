@@ -827,7 +827,6 @@ export const PRODUCTS_DATA: ProductItem[] = SEEDS.map((s, idx) => ({
               { title: 'High-Density Campus Wi-Fi', path: '/solution/high-density-campus-wifi-solution/' },
               { title: 'Hospitality & MDU Wi-Fi', path: '/solution/hospitality-mdu-wifi-solution/' },
               { title: 'Outdoor & Wireless Bridges', path: '/solution/outdoor-wireless-bridge-solution/' },
-              { title: 'PoE Switches for Surveillance', path: '/solution/poe-surveillance-switching-solution/' },
               { title: 'Cloud-Managed SDN Networking', path: '/solution/cloud-managed-sdn-networking-solution/' },
             ]
           : [

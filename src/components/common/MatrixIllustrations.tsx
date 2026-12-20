@@ -23,15 +23,19 @@ export const CardIllustrationSvg: React.FC<{
   imageSrc?: string;
 }> = ({ variant, label, imageSrc }) => {
   const src = imageSrc || getProductOrSolutionImage(variant);
-  const isSvg = src.toLowerCase().endsWith('.svg');
+  const lower = src.toLowerCase();
+  const isSvg = lower.endsWith('.svg');
+  const isScenePhoto = lower.startsWith('/assets/networking/') && lower.endsWith('.jpg');
   return (
-    <div className={`mx-photo-frame ${isSvg ? 'is-svg-icon' : 'is-product-photo'}`}>
+    <div
+      className={`mx-photo-frame ${isSvg ? 'is-svg-icon' : isScenePhoto ? 'is-scene-photo' : 'is-product-photo'}`}
+    >
       <img
         src={src}
         alt={label || variant}
         width={260}
         height={160}
-        className={`mx-card-img ${isSvg ? 'contain' : 'contain-photo'}`}
+        className={`mx-card-img ${isSvg ? 'contain' : isScenePhoto ? 'cover-photo' : 'contain-photo'}`}
       />
     </div>
   );

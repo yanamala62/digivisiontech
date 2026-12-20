@@ -1,10 +1,28 @@
+export interface DeploymentScenario {
+  label: string;
+  image: string;
+  description?: string;
+}
+
 export interface SubpageMedia {
   hero?: string;
   overviewDiagram?: string;
   usps: string[];
   features: string[];
   diagrams: string[];
+  scenarioHeading?: string;
+  scenarioSubtitle?: string;
+  scenarios?: DeploymentScenario[];
 }
+
+export const NETWORKING_SCENARIOS: DeploymentScenario[] = [
+  { label: "Hotel's Outdoors", image: '/assets/networking/scenario-hotel-outdoors.jpg' },
+  { label: 'Business Park', image: '/assets/networking/scenario-business-park.jpg' },
+  { label: 'Campus & Atrium', image: '/assets/networking/high-density-campus-wifi.jpg' },
+  { label: 'Farm & Estate', image: '/assets/networking/scenario-farm-estate.jpg' },
+  { label: 'Parking Lot', image: '/assets/networking/scenario-parking-lot.jpg' },
+  { label: 'Warehouse & Garage', image: '/assets/networking/scenario-warehouse-garage.jpg' },
+];
 
 export const SOLUTION_MEDIA: Record<string, SubpageMedia> = {
   "access-control-integration-solution": {
@@ -494,82 +512,64 @@ export const SOLUTION_MEDIA: Record<string, SubpageMedia> = {
     "diagrams": []
   },
   "enterprise-office-wifi-solution": {
-    "hero": "/assets/networking/product-wifi7-ceiling-ap.svg",
-    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "hero": "/assets/networking/enterprise-office-wifi.jpg",
     "usps": [
-      "/assets/networking/product-wifi7-ceiling-ap.svg",
-      "/assets/networking/product-multiwan-vpn-gateway.svg"
+      "/assets/networking/enterprise-office-wifi.jpg",
+      "/assets/networking/cloud-managed-sdn.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-architecture-diagram.svg",
-      "/assets/networking/networking-interface-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Perfect for Enterprise & Multi-Site Coverage",
+    "scenarioSubtitle": "Deliver seamless roaming, VLAN isolation, and dependable connectivity across indoor and outdoor business environments.",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "high-density-campus-wifi-solution": {
-    "hero": "/assets/networking/solution-high-density-campus-wifi.svg",
-    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "hero": "/assets/networking/high-density-campus-wifi.jpg",
     "usps": [
-      "/assets/networking/product-wifi7-ceiling-ap.svg",
-      "/assets/networking/product-managed-poe-switch.svg"
+      "/assets/networking/high-density-campus-wifi.jpg",
+      "/assets/networking/poe-surveillance-switching.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-architecture-diagram.svg",
-      "/assets/networking/networking-interface-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Built for High-Density Campuses & Venues",
+    "scenarioSubtitle": "Designed to keep hundreds of concurrent devices connected smoothly across lecture halls, plazas, and shared spaces.",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "hospitality-mdu-wifi-solution": {
-    "hero": "/assets/networking/product-wall-plate-ap.svg",
-    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "hero": "/assets/networking/hospitality-mdu-wifi.jpg",
     "usps": [
-      "/assets/networking/product-wall-plate-ap.svg",
-      "/assets/networking/product-sdn-cloud-controller.svg"
+      "/assets/networking/hospitality-mdu-wifi.jpg",
+      "/assets/networking/cloud-managed-sdn.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-architecture-diagram.svg",
-      "/assets/networking/networking-interface-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Seamless Coverage Across Guest Rooms & Outdoor Spaces",
+    "scenarioSubtitle": "Pair discreet in-room wall-plate APs with weatherproof outdoor units for uninterrupted guest Wi-Fi everywhere on property.",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "outdoor-wireless-bridge-solution": {
-    "hero": "/assets/networking/product-outdoor-wireless-bridge.svg",
-    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "hero": "/assets/networking/outdoor-wifi-coverage.jpg",
     "usps": [
-      "/assets/networking/product-outdoor-wireless-bridge.svg",
-      "/assets/networking/product-outdoor-wireless-bridge.svg"
+      "/assets/networking/outdoor-wifi-coverage.jpg",
+      "/assets/networking/scenario-parking-lot.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-architecture-diagram.svg",
-      "/assets/networking/networking-interface-diagram.svg"
-    ]
-  },
-  "poe-surveillance-switching-solution": {
-    "hero": "/assets/networking/product-managed-poe-switch.svg",
-    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
-    "usps": [
-      "/assets/networking/product-managed-poe-switch.svg",
-      "/assets/networking/product-managed-poe-switch.svg"
-    ],
-    "features": [],
-    "diagrams": [
-      "/assets/networking/networking-architecture-diagram.svg",
-      "/assets/networking/networking-interface-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Perfect for Outdoor & Outbuilding Wi-Fi Coverage",
+    "scenarioSubtitle": "Extend reliable weatherproof wireless coverage and PtP/PtMP bridge links without costly fiber trenching.",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "cloud-managed-sdn-networking-solution": {
-    "hero": "/assets/networking/product-sdn-cloud-controller.svg",
-    "overviewDiagram": "/assets/networking/networking-architecture-diagram.svg",
+    "hero": "/assets/networking/cloud-managed-sdn.jpg",
     "usps": [
-      "/assets/networking/product-sdn-cloud-controller.svg",
-      "/assets/networking/product-sdn-cloud-controller.svg"
+      "/assets/networking/cloud-managed-sdn.jpg",
+      "/assets/networking/enterprise-office-wifi.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-architecture-diagram.svg",
-      "/assets/networking/networking-interface-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Centralized Control Across Every Deployment",
+    "scenarioSubtitle": "Monitor, provision, and troubleshoot switches, gateways, and indoor/outdoor access points from a single cloud dashboard.",
+    "scenarios": NETWORKING_SCENARIOS
   }
 };
 
@@ -1352,71 +1352,66 @@ export const PRODUCT_MEDIA: Record<string, SubpageMedia> = {
     "diagrams": []
   },
   "wifi7-ceiling-mount-access-points": {
-    "hero": "/assets/networking/product-wifi7-ceiling-ap.svg",
+    "hero": "/assets/networking/enterprise-office-wifi.jpg",
     "usps": [
-      "/assets/networking/product-wifi7-ceiling-ap.svg",
-      "/assets/networking/product-sdn-cloud-controller.svg"
+      "/assets/networking/enterprise-office-wifi.jpg",
+      "/assets/networking/cloud-managed-sdn.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-interface-diagram.svg",
-      "/assets/networking/networking-architecture-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Ideal Deployment Environments",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "in-wall-plate-wifi-access-points": {
-    "hero": "/assets/networking/product-wall-plate-ap.svg",
+    "hero": "/assets/networking/hospitality-mdu-wifi.jpg",
     "usps": [
-      "/assets/networking/product-wall-plate-ap.svg"
+      "/assets/networking/hospitality-mdu-wifi.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-interface-diagram.svg",
-      "/assets/networking/networking-architecture-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Ideal Deployment Environments",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "outdoor-wifi-and-wireless-bridges": {
-    "hero": "/assets/networking/product-outdoor-wireless-bridge.svg",
+    "hero": "/assets/networking/outdoor-wifi-coverage.jpg",
     "usps": [
-      "/assets/networking/product-outdoor-wireless-bridge.svg"
+      "/assets/networking/outdoor-wifi-coverage.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-interface-diagram.svg",
-      "/assets/networking/networking-architecture-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Perfect for Outbuilding Wi-Fi Coverage",
+    "scenarioSubtitle": "Omnidirectional weatherproof wireless coverage engineered for resorts, business parks, estates, parking lots, and warehouses.",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "managed-poe-network-switches": {
-    "hero": "/assets/networking/product-managed-poe-switch.svg",
+    "hero": "/assets/networking/poe-surveillance-switching.jpg",
     "usps": [
-      "/assets/networking/product-managed-poe-switch.svg"
+      "/assets/networking/poe-surveillance-switching.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-interface-diagram.svg",
-      "/assets/networking/networking-architecture-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Ideal Deployment Environments",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "multi-wan-vpn-security-gateways": {
-    "hero": "/assets/networking/product-multiwan-vpn-gateway.svg",
+    "hero": "/assets/networking/cloud-managed-sdn.jpg",
     "usps": [
-      "/assets/networking/product-multiwan-vpn-gateway.svg"
+      "/assets/networking/scenario-business-park.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-interface-diagram.svg",
-      "/assets/networking/networking-architecture-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Ideal Deployment Environments",
+    "scenarios": NETWORKING_SCENARIOS
   },
   "sdn-cloud-and-hardware-controllers": {
-    "hero": "/assets/networking/product-sdn-cloud-controller.svg",
+    "hero": "/assets/networking/cloud-managed-sdn.jpg",
     "usps": [
-      "/assets/networking/product-sdn-cloud-controller.svg"
+      "/assets/networking/cloud-managed-sdn.jpg"
     ],
     "features": [],
-    "diagrams": [
-      "/assets/networking/networking-interface-diagram.svg",
-      "/assets/networking/networking-architecture-diagram.svg"
-    ]
+    "diagrams": [],
+    "scenarioHeading": "Ideal Deployment Environments",
+    "scenarios": NETWORKING_SCENARIOS
   }
 };
 
