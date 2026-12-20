@@ -2,7 +2,6 @@ import { createSlice } from '@reduxjs/toolkit';
 import { SOLUTIONS_DATA } from '../../data/solutionsData';
 import { PRODUCTS_DATA } from '../../data/productsData';
 import {
-  CASE_STUDIES_DATA,
   CLIENT_LOGOS,
   CLIENT_PROJECTS_DATA,
   HERO_SLIDES,
@@ -12,7 +11,6 @@ import {
   STATS_COUNTERS,
 } from '../../data/homeExtraData';
 import {
-  CaseStudyItem,
   ClientProjectItem,
   HeroSlide,
   IndustryItem,
@@ -26,7 +24,6 @@ interface CatalogState {
   solutions: SolutionItem[];
   products: ProductItem[];
   industries: IndustryItem[];
-  caseStudies: CaseStudyItem[];
   clientProjects: ClientProjectItem[];
   clientLogos: string[];
   stats: typeof STATS_COUNTERS;
@@ -39,7 +36,6 @@ const initialState: CatalogState = {
   solutions: SOLUTIONS_DATA,
   products: PRODUCTS_DATA,
   industries: INDUSTRIES_DATA,
-  caseStudies: CASE_STUDIES_DATA,
   clientProjects: CLIENT_PROJECTS_DATA,
   clientLogos: CLIENT_LOGOS,
   stats: STATS_COUNTERS,

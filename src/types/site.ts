@@ -112,19 +112,6 @@ export interface IndustryItem {
   recommendedSolutions: { title: string; path: string }[];
 }
 
-export interface CaseStudyItem {
-  id: string;
-  slug: string;
-  title: string;
-  path: string;
-  industry: string;
-  location: string;
-  summary: string;
-  challenge: string;
-  solution: string;
-  impact: string[];
-}
-
 export interface ClientProjectItem {
   id: string;
   companyName: string;
@@ -155,21 +142,4 @@ export interface InfoPageData {
     tag?: string;
     path?: string;
   }[];
-}
-
-export interface QuickInquirySubmission {
-  id: string;
-  firstName: string;
-  lastName: string;
-  companyName: string;
-  usageType: string;
-  contactNumber: string;
-  email: string;
-  city: string;
-  industry: string;
-  customerRole: 'End-customer' | 'Partner / System Integrator';
-  interests: string[];
-  inquiryDetails: string;
-  consent: boolean;
-  submittedAt: string;
 }

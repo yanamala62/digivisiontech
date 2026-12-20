@@ -1,4 +1,4 @@
-import { CaseStudyItem, ClientProjectItem, HeroSlide, IndustryItem, InfoPageData } from '../types/site';
+import { ClientProjectItem, HeroSlide, IndustryItem, InfoPageData } from '../types/site';
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
@@ -276,81 +276,6 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     summary: 'STQC-compliant surveillance and Aadhaar/biometric attendance for public sector institutions.',
     challenges: ['Public procurement compliance', 'Multi-department visitor control'],
     recommendedSolutions: [{ title: 'Make in India', path: '/about-us/make-in-india/' }],
-  },
-];
-
-export const CASE_STUDIES_DATA: CaseStudyItem[] = [
-  {
-    id: 'cs-1',
-    slug: 'prominent-ielts-exam-institute-enhances-trust-in-digivision-technologies',
-    title: 'Prominent IELTS Exam Institute Enhances Trust and Transparency Using Digivision Technologies Video Surveillance Solutions',
-    path: '/case-studies/prominent-ielts-exam-institute-enhances-trust-in-digivision-technologies/',
-    industry: 'Education',
-    location: 'Pan-India Exam Centers',
-    summary: 'High-clarity audio-video surveillance across examination halls ensuring strict test integrity and centralized audit review.',
-    challenge: 'Ensuring tamper-proof monitoring across simultaneous exam rooms with synchronized crystal-clear audio and video.',
-    solution: 'Deployed Digivision Technologies SATATYA Dome IP cameras and centralized NVRs with role-based live audit streaming.',
-    impact: ['100% exam room coverage with synchronized audio', 'Zero disputed examination audits', 'Centralized HQ oversight across centers'],
-  },
-  {
-    id: 'cs-2',
-    slug: 'digivision-video-surveillance-earns-the-trust-of-the-department-that-is-responsible-for-securing-the-nation',
-    title: 'Digivision Technologies Video Surveillance Earns the Trust of The Department That is Responsible for Securing the Nation',
-    path: '/case-studies/digivision-video-surveillance-earns-the-trust-of-the-department-that-is-responsible-for-securing-the-nation/',
-    industry: 'Defence & Paramilitary',
-    location: 'Strategic Border Installations',
-    summary: 'Indigenous STQC-ready surveillance deployment providing round-the-clock perimeter awareness in extreme terrain.',
-    challenge: 'Operating reliably in sub-zero temperatures while guaranteeing complete supply-chain cybersecurity.',
-    solution: 'Installed Make-in-India Digivision Technologies Ruggedized Bullet and PTZ IR cameras managed via hardened SATATYA VMS.',
-    impact: ['100% indigenous cyber-compliant hardware', '24/7 perimeter visibility in harsh weather', 'Instant intrusion alert escalation'],
-  },
-  {
-    id: 'cs-3',
-    slug: 'security-video-surveillance-for-prison-department-case-study',
-    title: 'Digivision Technologies Security Video Surveillance Solution protects the Prison department against inmate movements',
-    path: '/case-studies/security-video-surveillance-for-prison-department-case-study/',
-    industry: 'Government',
-    location: 'State Correctional Facilities',
-    summary: 'Vandal-resistant cameras and continuous failover recording protecting sensitive perimeter and cell-block corridors.',
-    challenge: 'Eliminating blind spots across high-security corridors while resisting tampering and physical impact.',
-    solution: 'Deployed IK10 vandal-resistant dome cameras with redundant SATATYA enterprise NVRs and tripwire analytics.',
-    impact: ['Zero blind spots across perimeter walls', 'N+1 failover recording uptime', 'Sub-second forensic clip retrieval'],
-  },
-  {
-    id: 'cs-4',
-    slug: 'surveillance-camera-system-for-diamond-marketplace',
-    title: 'A Global Marketplace Ensures Glare-free Diamond Inspections with Digivision Technologies Surveillance Camera System',
-    path: '/case-studies/surveillance-camera-system-for-diamond-marketplace/',
-    industry: 'BFSI / High-Value Trade',
-    location: 'Surat & Mumbai Bourses',
-    summary: 'Ultra-high-definition glare-free camera optics capturing fine parcel inspections with complete transaction traceability.',
-    challenge: 'Overhead showroom lighting caused severe glare during millimeter-level diamond grading inspections.',
-    solution: 'Configured Digivision Technologies WDR-tuned IP Dome cameras calibrated for inspection tables and vault corridors.',
-    impact: ['Glare-free 4K inspection recording', '90-day tamper-proof audit retention', 'Integrated vault access correlation'],
-  },
-  {
-    id: 'cs-5',
-    slug: 'indias-largest-eyewear-chain-secures-1500-retail-outlets-with-digivision-ip-cameras-and-nvrs',
-    title: 'India’s Largest Eyewear Chain Secures 1500+ Retail Outlets with Digivision Technologies IP Cameras and NVRs',
-    path: '/case-studies/indias-largest-eyewear-chain-secures-1500-retail-outlets-with-digivision-ip-cameras-and-nvrs/',
-    industry: 'Retail',
-    location: '1500+ Cities Across India',
-    summary: 'Standardized multi-store surveillance connecting 1,500+ retail showrooms to one central corporate monitoring hub.',
-    challenge: 'Managing thousands of branch devices over varied broadband links with minimal on-site IT support.',
-    solution: 'Rolled out Digivision Technologies Mini Dome cameras and compact NVRs federated under SATATYA SAMAS.',
-    impact: ['1500+ outlets monitored centrally', '45% reduction in branch WAN bandwidth', 'Automated NVR health alerts'],
-  },
-  {
-    id: 'cs-6',
-    slug: 'enterprise-vms-for-pharmaceutical-case-study',
-    title: 'A Leading Pharmaceutical Company Trusts Digivision Technologies SATATYA SAMAS – Enterprise VMS for its Centralized Video Surveillance Requirements',
-    path: '/case-studies/enterprise-vms-for-pharmaceutical-case-study/',
-    industry: 'Manufacturing / Pharma',
-    location: 'Multi-Plant Pharma Campus',
-    summary: 'FDA/GMP audit-ready surveillance and cleanroom access integration across R&D labs and manufacturing lines.',
-    challenge: 'Meeting strict pharmaceutical compliance audits across multiple cleanrooms, warehouses, and gates.',
-    solution: 'Implemented SATATYA SAMAS Enterprise VMS integrated with COSEC access control across all plants.',
-    impact: ['Full GMP/audit video traceability', 'Unified camera + door event timeline', 'Zero unplanned VMS downtime'],
   },
 ];
 

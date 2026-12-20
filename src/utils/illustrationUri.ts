@@ -1,20 +1,10 @@
 export const ORIGINAL_BRAND = {
   logo: '/assets/digivision-logo.png',
-  quoteIcon: '/wp-content/uploads/2023/07/quote-icon.svg',
-  manufacturingCenter: '/wp-content/uploads/2023/10/Manufacturing-Center-1.webp',
-  playIcon: '/wp-content/uploads/2023/07/play-icon.png',
   envelopeIcon: '/wp-content/uploads/2023/06/mt-envelope.svg',
   phoneIcon: '/wp-content/uploads/2023/06/mt-phone.svg',
-  makeInIndiaBadge: '/wp-content/uploads/2023/06/matrix-makeinindia.webp',
-  certBadges: [
-    { label: 'GeM', src: '/wp-content/uploads/2023/06/gem_logo.svg' },
-    { label: 'FSAI', src: '/wp-content/uploads/2023/06/fsai.svg' },
-    { label: 'ESAI', src: '/wp-content/uploads/2023/06/electronic-security-association-of-india.svg' },
-    { label: 'APSA', src: '/wp-content/uploads/2023/06/asian-professional.svg' },
-  ],
 };
 
-export const HERO_BANNER_IMAGES: Record<string, string> = {
+const HERO_BANNER_IMAGES: Record<string, string> = {
   'slide-1': '/assets/hero-slide-1.jpg',
   'slide-2': '/assets/hero-slide-2.webp',
   'slide-3': '/assets/digivision-brand-banner.jpg',
@@ -170,25 +160,6 @@ export const INDUSTRY_ICON_IMAGES: Record<string, string> = {
   government: '/wp-content/uploads/2023/07/government-icon.svg',
 };
 
-export const CASE_STUDY_IMAGES: Record<string, string> = {
-  'prominent-ielts-exam-institute-enhances-trust-in-digivision-technologies':
-    '/wp-content/uploads/2025/01/prominent-ielts-exam-institute.webp',
-  'digivision-video-surveillance-earns-the-trust-of-the-department-that-is-responsible-for-securing-the-nation':
-    '/wp-content/uploads/2023/08/The-Public-Security-Department-Thumbnail_img.png',
-  'security-video-surveillance-for-prison-department-case-study':
-    '/wp-content/uploads/2024/10/Matrix-security-video-surveillance.webp',
-  'surveillance-camera-system-for-diamond-marketplace':
-    '/wp-content/uploads/2025/07/global-diamond-marketplace-image.webp',
-  'indias-largest-eyewear-chain-secures-1500-retail-outlets-with-digivision-ip-cameras-and-nvrs':
-    '/wp-content/uploads/2025/01/Lenskart-Case-Study-resize.webp',
-  'enterprise-vms-for-pharmaceutical-case-study':
-    '/wp-content/uploads/2023/09/Leading-Pharmaceutical-CS-Banner.webp',
-};
-
-export function getCaseStudyImage(slug: string): string {
-  return CASE_STUDY_IMAGES[slug] || '/wp-content/uploads/2025/01/prominent-ielts-exam-institute.webp';
-}
-
 export const CLIENT_LOGO_IMAGES: Record<string, string> = {
   'CP Plus': '/assets/brands/cpplus.png',
   Hikvision: '/assets/brands/hikvision.svg',
@@ -205,12 +176,9 @@ export const STATS_ICON_IMAGES: Record<string, string> = {
   users: '/wp-content/uploads/2023/07/customers.svg',
   handshake: '/wp-content/uploads/2023/07/partners.svg',
   globe: '/wp-content/uploads/2023/07/countries.svg',
-  award: '/wp-content/uploads/2023/07/awards.svg',
 };
 
 export const MEDIA_CARD_IMAGES: Record<string, string> = {
-  'med-1': '/wp-content/uploads/2025/06/Video-image.webp',
-  'med-2': '/wp-content/uploads/2025/06/MII-Award-img.webp',
   'med-3': '/wp-content/uploads/2025/06/event-home.webp',
   'med-4': '/wp-content/uploads/2025/06/news-home.webp',
   'med-5': '/wp-content/uploads/2025/06/blogs-home.webp',
