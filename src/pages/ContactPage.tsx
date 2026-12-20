@@ -57,7 +57,7 @@ export const ContactPage: React.FC = () => {
       setMessage('');
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Unable to send inquiry right now.';
-      setError(`${msg} You can also email us directly at digivisiontech786@gmail.com.`);
+      setError(`${msg} You can also email us directly at contact@digivisiontechnologies.com.`);
     } finally {
       setSubmitting(false);
     }
@@ -95,9 +95,23 @@ export const ContactPage: React.FC = () => {
                 <strong>Andhra Pradesh:</strong> 1-41, Podalada, Razole Mandal, East Godavari - 533249, Andhra Pradesh
               </span>
             </p>
-            <a href="mailto:digivisiontech786@gmail.com" className="mx-footer-contact-row">
-              <Mail size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />
-              <span>digivisiontech786@gmail.com</span>
+            <a href="mailto:info@digivisiontechnologies.com" className="mx-footer-contact-row">
+              <Mail size={18} color="#0A6BD6" style={{ flexShrink: 0, marginTop: 3 }} />
+              <span>
+                <strong>General:</strong> info@digivisiontechnologies.com
+              </span>
+            </a>
+            <a href="mailto:contact@digivisiontechnologies.com" className="mx-footer-contact-row">
+              <Mail size={18} color="#0A6BD6" style={{ flexShrink: 0, marginTop: 3 }} />
+              <span>
+                <strong>Contact:</strong> contact@digivisiontechnologies.com
+              </span>
+            </a>
+            <a href="mailto:support@digivisiontechnologies.com" className="mx-footer-contact-row">
+              <Mail size={18} color="#0A6BD6" style={{ flexShrink: 0, marginTop: 3 }} />
+              <span>
+                <strong>Support:</strong> support@digivisiontechnologies.com
+              </span>
             </a>
             <a href="tel:+919494994834" className="mx-footer-contact-row">
               <Phone size={18} color="#0A6BD6" style={{ flexShrink: 0 }} />

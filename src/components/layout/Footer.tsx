@@ -53,9 +53,17 @@ export const Footer: React.FC = () => {
         <div className="mx-footer-grid">
           <div className="mx-footer-col">
             <h3>Contact Info</h3>
-            <a href="mailto:digivisiontech786@gmail.com" className="mx-footer-contact-row">
+            <a href="mailto:info@digivisiontechnologies.com" className="mx-footer-contact-row">
               <img src={ORIGINAL_BRAND.envelopeIcon} alt="Email" width={18} height={18} />
-              <span>digivisiontech786@gmail.com</span>
+              <span>info@digivisiontechnologies.com</span>
+            </a>
+            <a href="mailto:contact@digivisiontechnologies.com" className="mx-footer-contact-row">
+              <img src={ORIGINAL_BRAND.envelopeIcon} alt="Contact Email" width={18} height={18} />
+              <span>contact@digivisiontechnologies.com</span>
+            </a>
+            <a href="mailto:support@digivisiontechnologies.com" className="mx-footer-contact-row">
+              <img src={ORIGINAL_BRAND.envelopeIcon} alt="Support Email" width={18} height={18} />
+              <span>support@digivisiontechnologies.com</span>
             </a>
             <a href="tel:+919494994834" className="mx-footer-contact-row">
               <img src={ORIGINAL_BRAND.phoneIcon} alt="Phone" width={18} height={18} />
