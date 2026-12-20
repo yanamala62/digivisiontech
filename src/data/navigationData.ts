@@ -25,7 +25,6 @@ export const HEADER_NAV_ITEMS: NavMenuItem[] = [
           { label: 'High-Density Campus Wi-Fi', path: '/solution/high-density-campus-wifi-solution/', icon: '/assets/networking/solution-high-density-campus-wifi.svg' },
           { label: 'Hospitality & MDU Wi-Fi', path: '/solution/hospitality-mdu-wifi-solution/', icon: '/assets/networking/solution-hospitality-mdu-wifi.svg' },
           { label: 'Outdoor & Wireless Bridges', path: '/solution/outdoor-wireless-bridge-solution/', icon: '/assets/networking/solution-outdoor-wireless-bridge.svg' },
-          { label: 'PoE Switches for Surveillance', path: '/solution/poe-surveillance-switching-solution/', icon: '/assets/networking/solution-poe-surveillance-switching.svg' },
           { label: 'Cloud-Managed SDN Networking', path: '/solution/cloud-managed-sdn-networking-solution/', icon: '/assets/networking/solution-cloud-managed-sdn.svg' },
         ],
       },

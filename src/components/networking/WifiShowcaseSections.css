@@ -1,0 +1,778 @@
+/* Scroll reveal */
+.wf-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wf-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 1. Ceiling Mount AP Hero Showcase */
+.wf-ceiling-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 62%, #b5bec2 0%, #7d898e 58%, #5e6a6f 100%);
+  color: #ffffff;
+  padding: 46px 28px 34px;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(10, 20, 36, 0.14);
+}
+
+.wf-ceiling-banner.is-compact {
+  padding: 36px 24px 28px;
+}
+
+.wf-ceiling-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.wf-ceiling-copy h2,
+.mx-detail-section .wf-ceiling-copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.wf-ceiling-copy p {
+  margin: 0 auto;
+  max-width: 560px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.wf-ceiling-stage {
+  position: relative;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.wf-ceiling-ring {
+  position: absolute;
+  width: 300px;
+  height: 92px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16), transparent 72%);
+  transform: translateY(-20px) scale(0.75);
+  opacity: 0;
+  animation: wfCeilingPulse 4.2s ease-out infinite;
+  pointer-events: none;
+}
+
+.wf-ring-2 {
+  animation-delay: 1.4s;
+}
+
+.wf-ring-3 {
+  animation-delay: 2.8s;
+}
+
+@keyframes wfCeilingPulse {
+  0% {
+    transform: translateY(-18px) scale(0.72);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(-18px) scale(2.45);
+    opacity: 0;
+  }
+}
+
+.wf-ceiling-ap-unit {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 84%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: wfGentleFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes wfGentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.wf-ceiling-ap-fins {
+  width: 68%;
+  height: 28px;
+  border-radius: 60% 60% 0 0 / 100% 100% 0 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(100, 112, 118, 0.92) 0 4px,
+      rgba(222, 228, 232, 0.95) 4px 10px
+    );
+  box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.16);
+}
+
+.wf-ceiling-ap-body {
+  width: 100%;
+  height: 76px;
+  margin-top: -4px;
+  border-radius: 50% / 38% 38% 62% 62%;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f6f8 68%, #dce3e7 100%);
+  box-shadow:
+    0 24px 36px rgba(15, 23, 42, 0.28),
+    inset 0 -4px 10px rgba(100, 116, 139, 0.18),
+    inset 0 2px 4px #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-ceiling-ap-center {
+  width: 34%;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e9eef1 0%, #ffffff 100%);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-led-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.95);
+  animation: wfLedBlink 2.8s ease-in-out infinite;
+}
+
+@keyframes wfLedBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.wf-ghost-cta {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(15, 23, 42, 0.24);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.wf-ghost-cta:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+/* 2. Duo Showcase (Wall-Plate + Outdoor AP) */
+.wf-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.wf-duo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  min-height: 360px;
+  padding: 34px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(10, 20, 36, 0.14);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wf-duo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(10, 20, 36, 0.2);
+}
+
+.wf-duo-card.is-wallplate {
+  background: linear-gradient(145deg, #4b575f 0%, #6d7b82 48%, #3c464d 100%);
+}
+
+.wf-duo-card.is-outdoor {
+  background: linear-gradient(145deg, #2b3f3c 0%, #5c6d71 50%, #1f2e2e 100%);
+}
+
+.wf-duo-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.wf-duo-copy h3,
+.mx-detail-section .wf-duo-copy h3 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.wf-duo-copy p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.wf-duo-visual {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-ellipse-wave {
+  position: absolute;
+  width: 150px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.18), transparent 72%);
+  transform: scale(0.7);
+  opacity: 0;
+  animation: wfEllipseWave 3.9s ease-out infinite;
+  pointer-events: none;
+}
+
+.wf-ew-2 { animation-delay: 1.3s; }
+.wf-ew-3 { animation-delay: 2.6s; }
+
+@keyframes wfEllipseWave {
+  0% { transform: scale(0.65); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: scale(2.65); opacity: 0; }
+}
+
+.wf-wallplate-device {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 128px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ffffff 0%, #e5eaee 100%);
+  transform: perspective(600px) rotateY(-18deg);
+  box-shadow:
+    14px 18px 28px rgba(15, 23, 42, 0.4),
+    inset -3px 0 6px rgba(100, 116, 139, 0.18);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+.wf-wallplate-led {
+  width: 4px;
+  height: 12px;
+  border-radius: 99px;
+  background: #fde68a;
+  box-shadow: 0 0 8px rgba(253, 230, 138, 0.9);
+}
+
+.wf-outdoor-mount {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wf-outdoor-pole {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  width: 24px;
+  height: 185px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #94a3b8 0%, #cbd5e1 45%, #64748b 100%);
+  z-index: 0;
+}
+
+.wf-outdoor-device {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff 0%, #e5eaee 100%);
+  transform: perspective(600px) rotateY(-14deg);
+  box-shadow: 12px 16px 26px rgba(15, 23, 42, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-outdoor-frame {
+  width: 78%;
+  height: 78%;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  background: linear-gradient(145deg, #f8fafc 0%, #eef2f5 100%);
+}
+
+.wf-outdoor-cable {
+  width: 7px;
+  height: 50px;
+  margin-top: -2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #cbd5e1, #f8fafc, #94a3b8);
+}
+
+.wf-card-link {
+  position: relative;
+  z-index: 3;
+  color: #e2e8f0;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.wf-card-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* 3. Interactive Paintable Cover + Wood Panel Dot-Wave Scene */
+.wf-paint-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wf-paint-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  min-height: 360px;
+  box-shadow: 0 18px 40px rgba(10, 20, 36, 0.18);
+}
+
+.wf-paint-bg {
+  position: absolute;
+  inset: 0;
+  transition: background 0.55s ease;
+}
+
+.wf-paint-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 28px;
+  padding: 46px 44px;
+}
+
+.wf-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.wf-paint-copy h2,
+.mx-detail-section .wf-paint-copy h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.wf-paint-copy p {
+  margin: 0 0 22px;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.wf-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wf-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 20, 36, 0.3);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.wf-swatch-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(10, 20, 36, 0.48);
+}
+
+.wf-swatch-btn.is-active {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.wf-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.wf-paint-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.wf-paint-ap {
+  position: relative;
+  width: 118px;
+  height: 224px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+  box-shadow:
+    -18px 24px 36px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  transform: perspective(700px) rotateY(-12deg);
+}
+
+.wf-paint-ap-vents {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  bottom: 22px;
+  width: 10px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.22) 0 3px,
+    transparent 3px 7px
+  );
+  z-index: 3;
+}
+
+.wf-paint-coat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  border-bottom: 3px dashed rgba(255, 255, 255, 0.22);
+}
+
+.wf-paint-led {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 16px;
+  border-radius: 99px;
+  z-index: 4;
+  box-shadow: 0 0 12px rgba(254, 249, 195, 0.9);
+}
+
+.wf-paint-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 4. Architectural Wood Panel Dot-Wave Scene */
+.wf-wood-scene {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(10, 20, 36, 0.14);
+}
+
+.wf-wood-wall {
+  position: relative;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(42, 24, 12, 0.22) 0 2px,
+      transparent 2px 118px
+    ),
+    linear-gradient(110deg, #8b5a2b 0%, #a56e38 28%, #935f2e 55%, #b27b43 78%, #7d4e24 100%);
+  border-bottom: 34px solid #cbd5e1;
+}
+
+.wf-wood-room-peek {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14%;
+  background: linear-gradient(180deg, #d7dbe0 0%, #aeb4bb 100%);
+  border-right: 4px solid #9ca3af;
+}
+
+.wf-wood-panel-zone {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12%;
+}
+
+.wf-dot-wave-field {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-dot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, rgba(52, 211, 153, 0.92) 2.2px, transparent 2.6px);
+  background-size: 11px 11px;
+  -webkit-mask-image: radial-gradient(circle, transparent 16%, black 42%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 16%, black 42%, transparent 72%);
+  transform: scale(0.32);
+  opacity: 0;
+  animation: wfDotPulse 3.6s ease-out infinite;
+}
+
+.wf-dr-2 { animation-delay: 1.2s; }
+.wf-dr-3 { animation-delay: 2.4s; }
+
+.wf-dot-wave-field.is-paused .wf-dot-ring,
+.wf-coverage-pulse-layer.is-paused .wf-cov-ring {
+  animation-play-state: paused;
+}
+
+@keyframes wfDotPulse {
+  0% { transform: scale(0.28); opacity: 0; }
+  22% { opacity: 0.95; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+.wf-wood-ap {
+  position: relative;
+  z-index: 3;
+  width: 34px;
+  height: 62px;
+  border-radius: 5px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  transition: background 0.45s ease;
+}
+
+.wf-wood-ap-led {
+  width: 3px;
+  height: 8px;
+  border-radius: 99px;
+  background: #fef9c3;
+  box-shadow: 0 0 8px rgba(254, 249, 195, 0.95);
+}
+
+.wf-wood-caption {
+  position: absolute;
+  left: 18%;
+  bottom: 20px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(10, 20, 36, 0.56);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.wf-wood-caption span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+}
+
+.wf-pause-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(15, 23, 42, 0.58);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wf-pause-btn:hover {
+  background: rgba(15, 23, 42, 0.8);
+  transform: scale(1.05);
+}
+
+/* 5. Aerial Coverage Animated Ring Overlay */
+.wf-coverage-wrap {
+  margin: 24px auto 0;
+  max-width: 960px;
+}
+
+.wf-coverage-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(10, 20, 36, 0.16);
+}
+
+.wf-coverage-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.wf-coverage-pulse-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wf-cov-ring {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(52, 211, 153, 0.78);
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.35);
+  transform: scale(0.35);
+  opacity: 0;
+  animation: wfCovPulse 4.2s ease-out infinite;
+}
+
+.wf-cov-2 { animation-delay: 1.4s; }
+.wf-cov-3 { animation-delay: 2.8s; }
+
+@keyframes wfCovPulse {
+  0% { transform: scale(0.32); opacity: 0; }
+  22% { opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.wf-cov-pill {
+  position: relative;
+  z-index: 2;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(10, 20, 36, 0.62);
+  border: 1px solid rgba(52, 211, 153, 0.7);
+  color: #ecfdf5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 900px) {
+  .wf-duo-grid,
+  .wf-paint-inner {
+    grid-template-columns: 1fr;
+  }
+  .wf-paint-inner {
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .wf-swatch-row {
+    justify-content: center;
+  }
+  .wf-paint-copy p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .wf-wood-caption {
+    left: 16px;
+    right: 64px;
+  }
+  .wf-wood-room-peek {
+    display: none;
+  }
+  .wf-wood-panel-zone {
+    margin-left: 0;
+    margin-bottom: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .wf-ceiling-ring,
+  .wf-ceiling-ap-unit,
+  .wf-led-dot,
+  .wf-ellipse-wave,
+  .wf-dot-ring,
+  .wf-cov-ring {
+    animation: none;
+  }
+}

@@ -5,6 +5,12 @@ import { useAppSelector } from '../store/hooks';
 import { CardIllustrationSvg, ProductInterfaceDiagramSvg } from '../components/common/MatrixIllustrations';
 import { DETAIL_DIAGRAMS } from '../utils/illustrationUri';
 import { PRODUCT_MEDIA } from '../data/subpageMediaMap';
+import {
+  AnimatedCoverageBanner,
+  CeilingApShowcase,
+  PaintableCoverShowcase,
+  RevealOnScroll,
+} from '../components/networking/WifiShowcaseSections';
 import './DetailPages.css';
 
 export const ProductDetailPage: React.FC = () => {
@@ -57,7 +63,9 @@ export const ProductDetailPage: React.FC = () => {
             <li><a href="#USPs">USPs</a></li>
             <li><a href="#Features">Features</a></li>
             <li><a href="#Applications">Applications</a></li>
-            <li><a href="#Diagram">Diagram</a></li>
+            {product.category !== 'wifi-networking' && (
+              <li><a href="#Diagram">Diagram</a></li>
+            )}
             <li><a href="#Specifications">Specifications</a></li>
             <li><a href="#Resources">Resources</a></li>
           </ul>
@@ -70,6 +78,44 @@ export const ProductDetailPage: React.FC = () => {
           <p>{product.overview}</p>
         </div>
       </section>
+
+      {media?.scenarios && media.scenarios.length > 0 && (
+        <section id="DeploymentScenarios" className="mx-detail-section" data-testid="deployment-scenarios">
+          <div className="mx-container">
+            {product.slug === 'wifi7-ceiling-mount-access-points' && (
+              <div style={{ marginBottom: 42 }}>
+                <CeilingApShowcase compact />
+              </div>
+            )}
+            {product.slug === 'in-wall-plate-wifi-access-points' && (
+              <div style={{ marginBottom: 42 }}>
+                <PaintableCoverShowcase />
+              </div>
+            )}
+            {product.slug === 'outdoor-wifi-and-wireless-bridges' && (
+              <div style={{ marginBottom: 42 }}>
+                <AnimatedCoverageBanner />
+              </div>
+            )}
+            <RevealOnScroll className="mx-scenarios-header">
+              <h2>{media.scenarioHeading || 'Ideal Deployment Environments'}</h2>
+              {media.scenarioSubtitle && <p>{media.scenarioSubtitle}</p>}
+            </RevealOnScroll>
+            <div className="mx-scenarios-grid">
+              {media.scenarios.map((sc, idx) => (
+                <RevealOnScroll key={sc.label} delayMs={idx * 70}>
+                  <figure className="mx-scenario-card">
+                    <div className="mx-scenario-img-wrap">
+                      <img src={sc.image} alt={sc.label} className="mx-scenario-img" />
+                    </div>
+                    <figcaption className="mx-scenario-caption">{sc.label}</figcaption>
+                  </figure>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="USPs" className="mx-detail-section alt">
         <div className="mx-container">
@@ -139,52 +185,54 @@ export const ProductDetailPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="Diagram" className="mx-detail-section">
-        <div className="mx-container">
-          <h2>Interface Diagram</h2>
-          {(!media || media.diagrams.length >= 2 || media.diagrams.length === 0) && (
-            <div className="mx-tabs-bar" style={{ justifyContent: 'flex-start' }}>
-              <button
-                type="button"
-                className={`mx-tab-btn ${diagramMode === 'hardware' ? 'is-active' : ''}`}
-                onClick={() => setDiagramMode('hardware')}
-                data-testid="diagram-tab-hardware"
-              >
-                {product.slug === 'cosec-argo-face-door-controllers'
-                  ? 'Interface Diagram (Model 300)'
-                  : 'Architecture Diagram 1'}
-              </button>
-              <button
-                type="button"
-                className={`mx-tab-btn ${diagramMode === 'topology' ? 'is-active' : ''}`}
-                onClick={() => setDiagramMode('topology')}
-                data-testid="diagram-tab-topology"
-              >
-                {product.slug === 'cosec-argo-face-door-controllers'
-                  ? 'Interface Diagram (Model 210)'
-                  : 'Architecture Diagram 2'}
-              </button>
-            </div>
-          )}
-          <ProductInterfaceDiagramSvg
-            productTitle={product.shortTitle}
-            variant={product.diagramVariant}
-            mode={diagramMode}
-            imageSrc={
-              media?.diagrams.length
-                ? diagramMode === 'hardware'
-                  ? media.diagrams[0]
-                  : media.diagrams[1] || media.diagrams[0]
-                : undefined
-            }
-            badgeLabel={
-              product.slug === 'cosec-argo-face-door-controllers'
-                ? undefined
-                : 'ARCHITECTURE / INTERFACE DIAGRAM'
-            }
-          />
-        </div>
-      </section>
+      {product.category !== 'wifi-networking' && (
+        <section id="Diagram" className="mx-detail-section">
+          <div className="mx-container">
+            <h2>Interface Diagram</h2>
+            {(!media || media.diagrams.length >= 2 || media.diagrams.length === 0) && (
+              <div className="mx-tabs-bar" style={{ justifyContent: 'flex-start' }}>
+                <button
+                  type="button"
+                  className={`mx-tab-btn ${diagramMode === 'hardware' ? 'is-active' : ''}`}
+                  onClick={() => setDiagramMode('hardware')}
+                  data-testid="diagram-tab-hardware"
+                >
+                  {product.slug === 'cosec-argo-face-door-controllers'
+                    ? 'Interface Diagram (Model 300)'
+                    : 'Architecture Diagram 1'}
+                </button>
+                <button
+                  type="button"
+                  className={`mx-tab-btn ${diagramMode === 'topology' ? 'is-active' : ''}`}
+                  onClick={() => setDiagramMode('topology')}
+                  data-testid="diagram-tab-topology"
+                >
+                  {product.slug === 'cosec-argo-face-door-controllers'
+                    ? 'Interface Diagram (Model 210)'
+                    : 'Architecture Diagram 2'}
+                </button>
+              </div>
+            )}
+            <ProductInterfaceDiagramSvg
+              productTitle={product.shortTitle}
+              variant={product.diagramVariant}
+              mode={diagramMode}
+              imageSrc={
+                media?.diagrams.length
+                  ? diagramMode === 'hardware'
+                    ? media.diagrams[0]
+                    : media.diagrams[1] || media.diagrams[0]
+                  : undefined
+              }
+              badgeLabel={
+                product.slug === 'cosec-argo-face-door-controllers'
+                  ? undefined
+                  : 'ARCHITECTURE / INTERFACE DIAGRAM'
+              }
+            />
+          </div>
+        </section>
+      )}
 
       <section id="Specifications" className="mx-detail-section alt">
         <div className="mx-container">
